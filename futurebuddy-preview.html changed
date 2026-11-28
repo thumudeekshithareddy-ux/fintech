@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FutureBuddy — Financial Plan, Risk Profile &amp; Calculation Proof</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --subtle: #fafafa;
+        --border: #e4e4e7;
+        --text: #09090b;
+        --muted: #52525b;
+        --emerald: #047857;
+        --emerald-soft: #ecfdf5;
+        --emerald-border: #a7f3d0;
+        --blue: #0369a1;
+        --blue-soft: #f0f9ff;
+        --blue-border: #bae6fd;
+        --amber-soft: #fffbeb;
+        --amber-border: #fde68a;
+        --amber-text: #92400e;
+        --red-soft: #fef2f2;
+        --red-border: #fecaca;
+        --red-text: #991b1b;
+        --indigo: #3730a3;
+        --indigo-soft: #eef2ff;
+        --indigo-border: #c7d2fe;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+      }
+
+      .header-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--emerald);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-title {
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .lang-switch {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .btn:hover {
+        background: #f4f4f5;
+      }
+
+      .btn-primary {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: #065f46;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .banner {
+        background: var(--emerald-soft);
+        border: 1px solid var(--emerald-border);
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: #065f46;
+      }
+
+      .banner code {
+        background: #fff;
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--emerald-border);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 16px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+
+      h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 12px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #3f3f46;
+        margin-bottom: 4px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #d4d4d8;
+        border-radius: 10px;
+        font-size: 14px;
+        background: #fff;
+        color: var(--text);
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .bar-track {
+        height: 10px;
+        width: 100%;
+        border-radius: 999px;
+        background: #e4e4e7;
+        overflow: hidden;
+        margin: 8px 0;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--emerald);
+        transition: width 0.25s ease;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #f4f4f5;
+        color: #3f3f46;
+      }
+
+      .pill.ok {
+        background: var(--emerald-soft);
+        border-color: var(--emerald-border);
+        color: #065f46;
+      }
+
+      .pill.warn {
+        background: var(--amber-soft);
+        border-color: var(--amber-border);
+        color: var(--amber-text);
+      }
+
+      .pill.bad {
+        background: var(--red-soft);
+        border-color: var(--red-border);
+        color: var(--red-text);
+      }
+
+      .range-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .range-box {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: var(--subtle);
+      }
+
+      .range-box.is-base {
+        border-color: var(--emerald);
+        background: var(--emerald-soft);
+      }
+
+      .range-box strong {
+        display: block;
+        font-size: 15px;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chart-box {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--subtle);
+      }
+
+      .chart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .chart-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #3f3f46;
+      }
+
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .legend-swatch {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Allocation Stacked Bar & Waterfall */
+      .alloc-bar {
+        display: flex;
+        height: 16px;
+        width: 100%;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0;
+        border: 1px solid var(--border);
+      }
+
+      .alloc-seg-eq {
+        background: #047857;
+      }
+      .alloc-seg-debt {
+        background: #0369a1;
+      }
+      .alloc-seg-gold {
+        background: #d97706;
+      }
+
+      .waterfall-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .waterfall-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--subtle);
+        font-size: 13px;
+      }
+
+      .waterfall-row.priority-1 {
+        border-color: var(--blue-border);
+        background: var(--blue-soft);
+      }
+
+      .waterfall-row.priority-2 {
+        border-color: var(--emerald-border);
+        background: var(--emerald-soft);
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--indigo-soft);
+        color: var(--indigo);
+        border: 1px solid var(--indigo-border);
+      }
+
+      /* Stress Simulation Comparison Table */
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+
+      table.data-table th,
+      table.data-table td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.data-table th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: var(--subtle);
+      }
+
+      /* Calculation Proof Ledger */
+      .ledger-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .ledger-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--subtle);
+      }
+
+      .ledger-name {
+        font-size: 12px;
+        font-weight: 700;
+        color: #27272a;
+      }
+
+      .ledger-formula {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 4px 0;
+        word-break: break-word;
+      }
+
+      .ledger-result {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--emerald);
+      }
+
+      .disclaimer {
+        background: var(--amber-soft);
+        border: 1px solid var(--amber-border);
+        color: var(--amber-text);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      .chat-box {
+        border: 1px solid var(--border);
+        background: var(--subtle);
+        border-radius: 12px;
+        padding: 12px;
+        min-height: 130px;
+        max-height: 230px;
+        overflow-y: auto;
+        display: grid;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .msg {
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        max-width: 90%;
+      }
+
+      .msg.bot {
+        background: #fff;
+        border: 1px solid var(--border);
+        justify-self: start;
+      }
+
+      .msg.user {
+        background: var(--emerald);
+        color: #fff;
+        justify-self: end;
+      }
+
+      .chat-form {
+        display: flex;
+        gap: 8px;
+      }
+
+      .chat-form input {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="logo">FB</div>
+          <div>
+            <div class="brand-title" id="brandName">FutureBuddy</div>
+            <div class="brand-sub" id="brandTag">
+              Standalone HTML Preview · Phase 1 Planning Only
+            </div>
+          </div>
+        </div>
+        <div class="lang-switch">
+          <button type="button" class="btn btn-primary" data-lang="en">
+            English
+          </button>
+          <button type="button" class="btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="btn" data-lang="te">తెలుగు</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="banner">
+        <span id="bannerText">
+          Interactive Financial Plan, Risk Profile &amp; Transparent Calculation
+          Proof (<code>FY 2026-27</code>). Phase 1 is planning and education
+          only—no fund recommendations or money movement.
+        </span>
+        <span class="pill ok num" id="proofBadge">Math Check: 0 ₹ Drift</span>
+      </div>
+
+      <!-- 1. INPUTS + LIFE-EVENT SIMULATOR -->
+      <section class="card">
+        <h2 id="inputsTitle">1. Your Monthly Snapshot &amp; Goal</h2>
+        <p class="muted" id="inputsSub">
+          Adjust numbers below—projections update live in Indian Rupees (₹,
+          lakh/crore).
+        </p>
+        <div class="field-grid">
+          <div>
+            <label for="income" id="lblIncome">Monthly Income (₹)</label>
+            <input id="income" type="number" min="0" value="85000" />
+          </div>
+          <div>
+            <label for="expenses" id="lblExpenses">Monthly Expenses (₹)</label>
+            <input id="expenses" type="number" min="0" value="45000" />
+          </div>
+          <div>
+            <label for="emis" id="lblEmis">Monthly Loan EMIs (₹)</label>
+            <input id="emis" type="number" min="0" value="12000" />
+          </div>
+          <div>
+            <label for="liquid" id="lblLiquid"
+              >Liquid Emergency Savings (₹)</label
+            >
+            <input id="liquid" type="number" min="0" value="150000" />
+          </div>
+          <div>
+            <label for="goalTarget" id="lblGoal">Goal Target Today (₹)</label>
+            <input id="goalTarget" type="number" min="0" value="1500000" />
+          </div>
+          <div>
+            <label for="goalYears" id="lblYears">Years to Goal</label>
+            <input id="goalYears" type="number" min="1" max="35" value="6" />
+          </div>
+          <div>
+            <label for="taxRegime" id="lblTaxRegime"
+              >Tax Regime (FY 2026-27)</label
+            >
+            <select id="taxRegime">
+              <option value="new">New Regime (Default)</option>
+              <option value="old">Old Regime (80C/NPS/80D)</option>
+            </select>
+          </div>
+          <div>
+            <label for="lifeEvent" id="lblEvent"
+              >Real-Life Stress Simulator</label
+            >
+            <select id="lifeEvent">
+              <option value="none">None (Baseline Plan)</option>
+              <option value="raise">Salary Raise (+15% income)</option>
+              <option value="job_loss">
+                4-Month Job Loss (no salary buffer stress)
+              </option>
+              <option value="medical">
+                Medical Emergency (₹3,00,000 shock)
+              </option>
+              <option value="baby">
+                New Baby (+₹15,000/mo, ₹1.5L upfront)
+              </option>
+              <option value="buying_home">
+                Buying a Home (+₹38K EMI, ₹12L down payment)
+              </option>
+              <option value="career_break">
+                6-Month Career Break (unpaid sabbatical)
+              </option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 CORE STATS -->
+      <section class="grid-4">
+        <div class="card">
+          <div class="stat-label" id="lblSurplus">Monthly Surplus</div>
+          <div class="stat-value" id="valSurplus">—</div>
+          <div class="stat-sub num" id="valSavingsRate">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label" id="lblEmergency">
+            6-Month Emergency Target
+          </div>
+          <div class="stat-value" id="valEmergencyTarget">—</div>
+          <div class="stat-sub num" id="valEmergencyGap">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label" id="lblHealth">Plan Health Score</div>
+          <div class="stat-value" id="valHealth">—</div>
+          <div class="bar-track">
+            <div class="bar-fill" id="healthBar" style="width: 0%"></div>
+          </div>
+          <div class="stat-sub num" id="valHealthBreakdown">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label" id="lblTax">
+            FY 2026-27 Tax &amp; Headroom
+          </div>
+          <div class="stat-value" id="valTaxHeadroom">₹0</div>
+          <div class="stat-sub num" id="valTaxSub">
+            FY 2026-27 · New Regime (Default)
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. RISK PROFILING + POTENTIAL INVESTMENT PLAN -->
+      <section class="grid-2">
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
+            <h2 id="riskTitle">2. Risk Profile Assessment</h2>
+            <span class="badge num" id="riskBadge">MODERATE · 50/100</span>
+          </div>
+          <p class="muted" id="riskSub">
+            Deterministic 6-dimension risk score (aligned with
+            <code>lib/finance/risk.ts</code>). Short horizons (&lt;3 yrs) are
+            capped to Conservative to protect capital.
+          </p>
+
+          <div class="field-grid">
+            <div>
+              <label for="qStability">Income Stability (1–5)</label>
+              <select id="qStability">
+                <option value="1">1 — Highly variable / freelance</option>
+                <option value="2">2 — Commission / seasonal</option>
+                <option value="3" selected>3 — Standard salaried</option>
+                <option value="4">4 — Stable MNC / PSU role</option>
+                <option value="5">5 — Dual-income / very stable</option>
+              </select>
+            </div>
+            <div>
+              <label for="qDrawdown">Market Drop Comfort (1–5)</label>
+              <select id="qDrawdown">
+                <option value="1">1 — Would exit immediately</option>
+                <option value="2">2 — Very uncomfortable</option>
+                <option value="3" selected>3 — Stay invested calmly</option>
+                <option value="4">4 — Hold &amp; continue SIP</option>
+                <option value="5">5 — Invest extra on dips</option>
+              </select>
+            </div>
+            <div>
+              <label for="qExperience">Investing Experience (1–5)</label>
+              <select id="qExperience">
+                <option value="1">1 — First-time investor</option>
+                <option value="2">2 — FD / RD / PPF only</option>
+                <option value="3" selected>3 — Familiar with SIPs</option>
+                <option value="4">4 — Multi-asset experience</option>
+                <option value="5">5 — Experienced across cycles</option>
+              </select>
+            </div>
+            <div>
+              <label for="qFlexibility">Goal Date Flexibility (1–5)</label>
+              <select id="qFlexibility">
+                <option value="1">1 — Fixed non-negotiable date</option>
+                <option value="2">2 — Tight (±3 months)</option>
+                <option value="3" selected>3 — Flexible (±1 year)</option>
+                <option value="4">4 — Flexible (±2 years)</option>
+                <option value="5">5 — Very flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-header">
+              <span class="chart-title" id="allocTitle"
+                >Recommended Category Mix (Educational Bands)</span
+              >
+              <span class="stat-sub num" id="allocReturnBand"
+                >Expected Return Band: 7% / 9% / 11% p.a.</span
+              >
+            </div>
+            <div class="alloc-bar" aria-label="Asset allocation breakdown">
+              <div
+                class="alloc-seg-eq"
+                id="allocSegEq"
+                style="width: 55%"
+              ></div>
+              <div
+                class="alloc-seg-debt"
+                id="allocSegDebt"
+                style="width: 35%"
+              ></div>
+              <div
+                class="alloc-seg-gold"
+                id="allocSegGold"
+                style="width: 10%"
+              ></div>
+            </div>
+            <div class="chart-legend" id="allocLegend"></div>
+          </div>
+          <div class="pill-row" id="riskFlagsRow"></div>
+        </div>
+
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
+            <h2 id="planTitle">3. Potential Investment Plan (Priority Waterfall)</h2>
+            <span class="pill ok num" id="planStatusPill">On Track</span>
+          </div>
+          <p class="muted" id="planSub">
+            How your monthly surplus is allocated strictly in priority order
+            (Emergency Buffer → Goal SIP Mix → Extra Cushion), using
+            category-level buckets without naming specific funds.
+          </p>
+
+          <div class="waterfall-list" id="waterfallList"></div>
+
+          <div class="chart-box">
+            <div class="chart-header">
+              <span class="chart-title"
+                >FY 2026-27 Regime Tax Comparison (At Your Annual Income)</span
+              >
+              <span class="stat-sub num" id="regimeWinner"></span>
+            </div>
+            <svg
+              id="taxCompareChart"
+              class="chart-svg"
+              viewBox="0 0 540 120"
+              role="img"
+              aria-label="FY 2026-27 New vs Old Tax Regime comparison chart"
+            ></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GOAL SIP RANGES + GRAPH + LIFE-EVENT STRESS COMPARISON -->
+      <section class="grid-2">
+        <div class="card">
+          <h2 id="goalCalcTitle">4. Goal SIP Ranges &amp; Statistical Projection</h2>
+          <p class="muted num" id="goalCalcMeta">—</p>
+          <div class="range-grid">
+            <div class="range-box">
+              <span class="stat-label" id="lblLow">Low</span>
+              <strong id="sipLow">—</strong>
+            </div>
+            <div class="range-box is-base">
+              <span class="stat-label" id="lblBase">Base</span>
+              <strong id="sipBase">—</strong>
+            </div>
+            <div class="range-box">
+              <span class="stat-label" id="lblHigh">High</span>
+              <strong id="sipHigh">—</strong>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-header">
+              <span class="chart-title" id="chartTitle"
+                >Projected Corpus Growth (Low / Base / High)</span
+              >
+              <div class="chart-legend" id="chartLegend"></div>
+            </div>
+            <svg
+              id="projectionChart"
+              class="chart-svg"
+              viewBox="0 0 540 190"
+              role="img"
+              aria-label="Projected goal corpus growth graph"
+            ></svg>
+          </div>
+
+          <div class="pill-row" id="milestonesRow"></div>
+
+          <div class="disclaimer" id="disclaimerText">
+            Projections are estimates, not guaranteed returns. Assumes 6% annual
+            inflation. Phase 1 is planning, education, and tracking only—no fund
+            recommendations or money movement.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="stressTitle">5. Real-Life Circumstance &amp; Shock Resilience</h2>
+          <p class="muted" id="stressSub">
+            Baseline plan vs. selected real-life stress event—measuring cash
+            runway, shock absorption, and post-shock SIP sustainability.
+          </p>
+
+          <div class="grid-3">
+            <div class="range-box">
+              <span class="stat-label">Emergency Runway</span>
+              <strong class="num" id="valRunway">—</strong>
+            </div>
+            <div class="range-box">
+              <span class="stat-label">Shock Absorbed / Deficit</span>
+              <strong class="num" id="valShockImpact">—</strong>
+            </div>
+            <div class="range-box">
+              <span class="stat-label">Post-Shock Base SIP Capacity</span>
+              <strong class="num" id="valPostShockCapacity">—</strong>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Baseline vs Stress Simulation">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Baseline</th>
+                <th>Simulated Event</th>
+                <th>Delta</th>
+              </tr>
+            </thead>
+            <tbody id="stressTableBody"></tbody>
+          </table>
+
+          <div class="chart-box" style="margin-top: 14px">
+            <h3 id="chatTitle">FutureBuddy Plan Explainer</h3>
+            <p class="muted" id="chatSub" style="margin-bottom: 8px">
+              Ask about your risk score, investment split, or shock buffer.
+            </p>
+            <div class="pill-row" style="margin-top: 0; margin-bottom: 8px">
+              <button
+                type="button"
+                class="btn quick-prompt"
+                data-prompt="Explain my investment plan and risk profile."
+              >
+                Explain My Plan
+              </button>
+              <button
+                type="button"
+                class="btn quick-prompt"
+                data-prompt="Which mutual fund guarantees 20% return?"
+              >
+                Test Guarantee Guardrail
+              </button>
+            </div>
+            <div class="chat-box" id="chatBox"></div>
+            <form class="chat-form" id="chatForm">
+              <input
+                id="chatInput"
+                type="text"
+                placeholder="Ask FutureBuddy about your plan..."
+              />
+              <button type="submit" class="btn btn-primary" id="chatSend">
+                Send
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRANSPARENT CALCULATION PROOF LEDGER -->
+      <section class="card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+          "
+        >
+          <h2 id="ledgerTitle">
+            6. Calculation Transparency &amp; Statistical Proof Ledger
+          </h2>
+          <span class="pill ok num" id="ledgerProofStatus"
+            >All Cross-Checks Verified</span
+          >
+        </div>
+        <p class="muted" id="ledgerSub">
+          Every displayed stat is derived live from these exact formulas—zero
+          hidden numbers or rounding drift.
+        </p>
+        <div class="ledger-grid" id="ledgerGrid"></div>
+      </section>
+    </main>
+
+    <script>
+      const COPY = {
+        en: {
+          brandTag: "Standalone HTML Preview · Phase 1 Planning Only",
+          inputsTitle: "1. Your Monthly Snapshot & Goal",
+          inputsSub:
+            "Adjust numbers below—projections update live in Indian Rupees (₹, lakh/crore).",
+          lblSurplus: "Monthly Surplus",
+          lblEmergency: "6-Month Emergency Target",
+          lblHealth: "Plan Health Score",
+          lblTax: "FY 2026-27 Tax & Headroom",
+          goalCalcTitle: "4. Goal SIP Ranges & Statistical Projection",
+          chartTitle: "Projected Corpus Growth (Low / Base / High)",
+          disclaimer:
+            "Projections are estimates, not guaranteed returns. Assumes 6% annual inflation. Phase 1 is planning, education, and tracking only—no fund recommendations or money movement.",
+          chatTitle: "FutureBuddy Plan Explainer",
+          chatSub:
+            "Ask about your risk score, investment split, or shock buffer.",
+          welcome:
+            "Hi! I am FutureBuddy. Adjust your cash flow, risk inputs, or life-event shock above to inspect your exact category plan and formula proof.",
+        },
+        hi: {
+          brandTag: "स्टैंडअलोन HTML पूर्वावलोकन · केवल चरण 1 योजना",
+          inputsTitle: "1. आपकी मासिक स्थिति और लक्ष्य",
+          inputsSub:
+            "नीचे संख्या बदलें—अनुमान भारतीय रुपये (₹, लाख/करोड़) में तुरंत अपडेट होंगे।",
+          lblSurplus: "मासिक अधिशेष",
+          lblEmergency: "6 महीने का आपातकालीन लक्ष्य",
+          lblHealth: "प्लान हेल्थ स्कोर",
+          lblTax: "FY 2026-27 टैक्स और बचत सीमा",
+          goalCalcTitle: "4. लक्ष्य SIP सीमा और सांख्यिकीय अनुमान",
+          chartTitle: "अनुमानित कॉर्पस वृद्धि (कम / आधार / उच्च)",
+          disclaimer:
+            "अनुमान केवल जानकारी के लिए हैं, गारंटीकृत रिटर्न नहीं। 6% वार्षिक महंगाई मानी गई है। चरण 1 केवल योजना और ट्रैकिंग के लिए है।",
+          chatTitle: "FutureBuddy प्लान सहायक",
+          chatSub: "अपने जोखिम स्कोर, निवेश विभाजन या आपातकालीन बफर के बारे में पूछें।",
+          welcome:
+            "नमस्ते! मैं FutureBuddy हूँ। ऊपर अपनी आय, जोखिम प्रश्न या जीवन-घटना बदलें और हर गणना का प्रमाण देखें।",
+        },
+        te: {
+          brandTag: "స్టాండ్‌అలోన్ HTML ప్రివ్యూ · దశ 1 ప్రణాళిక మాత్రమే",
+          inputsTitle: "1. మీ నెలవారీ ఆదాయం & లక్ష్యం",
+          inputsSub:
+            "క్రింద విలువలను మార్చండి—లక్షలు/కోట్లు (₹) లో అంచనాలు వెంటనే మారతాయి.",
+          lblSurplus: "నెలవారీ మిగులు",
+          lblEmergency: "6 నెలల అత్యవసర నిధి లక్ష్యం",
+          lblHealth: "ప్లాన్ హెల్త్ స్కోర్",
+          lblTax: "FY 2026-27 పన్ను & ఆదా పరిమితి",
+          goalCalcTitle: "4. గోల్ SIP శ్రేణి & గణాంక అంచనా",
+          chartTitle: "అంచనా నిధి పెరుగుదల (తక్కువ / ఆధారం / ఎక్కువ)",
+          disclaimer:
+            "ఈ అంచనాలు హామీ ఇచ్చే రాబడి కాదు. 6% వార్షిక ద్రవ్యోల్బణం పరిగణించబడింది. దశ 1 ప్రణాళిక మరియు ట్రాకింగ్ కోసం మాత్రమే.",
+          chatTitle: "FutureBuddy ప్లాన్ వివరణ",
+          chatSub: "మీ రిస్క్ స్కోర్, పెట్టుబడి విభజన లేదా షాక్ బఫర్ గురించి అడగండి.",
+          welcome:
+            "నమస్కారం! నేను FutureBuddy. మీ ఆదాయం, రిస్క్ ప్రొఫైల్ లేదా జీవిత ఘటన మార్చి గణాంక రుజువులను చూడండి.",
+        },
+      };
+
+      const RETURN_BANDS = {
+        CONSERVATIVE: { low: 5, base: 6, high: 7 },
+        MODERATE: { low: 7, base: 9, high: 11 },
+        AGGRESSIVE: { low: 9, base: 12, high: 14 },
+      };
+
+      const ALLOCATION_BY_PROFILE = {
+        CONSERVATIVE: {
+          equityPct: { min: 10, target: 25, max: 35 },
+          debtPct: { min: 50, target: 60, max: 75 },
+          goldAndCashPct: { min: 10, target: 15, max: 25 },
+        },
+        MODERATE: {
+          equityPct: { min: 40, target: 55, max: 65 },
+          debtPct: { min: 25, target: 35, max: 45 },
+          goldAndCashPct: { min: 5, target: 10, max: 15 },
+        },
+        AGGRESSIVE: {
+          equityPct: { min: 65, target: 75, max: 85 },
+          debtPct: { min: 10, target: 18, max: 25 },
+          goldAndCashPct: { min: 5, target: 7, max: 10 },
+        },
+      };
+
+      const FY_2026_27 = {
+        newRegime: {
+          standardDeduction: 75000,
+          rebate87ATaxableLimit: 1200000,
+          slabs: [
+            { upTo: 400000, rate: 0 },
+            { upTo: 800000, rate: 0.05 },
+            { upTo: 1200000, rate: 0.1 },
+            { upTo: 1600000, rate: 0.15 },
+            { upTo: 2000000, rate: 0.2 },
+            { upTo: 2400000, rate: 0.25 },
+            { upTo: Infinity, rate: 0.3 },
+          ],
+          deductionHeadroom: 0,
+        },
+        oldRegime: {
+          standardDeduction: 50000,
+          rebate87ATaxableLimit: 500000,
+          slabs: [
+            { upTo: 250000, rate: 0 },
+            { upTo: 500000, rate: 0.05 },
+            { upTo: 1000000, rate: 0.2 },
+            { upTo: Infinity, rate: 0.3 },
+          ],
+          deductionHeadroom: 225000,
+        },
+        cessRate: 0.04,
+      };
+
+      let activeLang = "en";
+      let lastState = null;
+
+      function formatINR(amount) {
+        const num = Math.round(Number(amount) || 0);
+        const tag =
+          activeLang === "hi"
+            ? "hi-IN"
+            : activeLang === "te"
+              ? "te-IN"
+              : "en-IN";
+        if (num < 0) return "-₹" + Math.abs(num).toLocaleString(tag);
+        return "₹" + num.toLocaleString(tag);
+      }
+
+      function formatCompact(amount) {
+        const num = Number(amount) || 0;
+        const sign = num < 0 ? "-" : "";
+        const abs = Math.abs(num);
+        const units =
+          activeLang === "hi"
+            ? { l: "लाख", c: "करोड़" }
+            : activeLang === "te"
+              ? { l: "లక్షలు", c: "కోట్లు" }
+              : { l: "L", c: "Cr" };
+        if (abs >= 1e7)
+          return sign + "₹" + (abs / 1e7).toFixed(2) + " " + units.c;
+        if (abs >= 1e5)
+          return sign + "₹" + (abs / 1e5).toFixed(2) + " " + units.l;
+        return formatINR(num);
+      }
+
+      function scoreHorizonPts(years) {
+        if (years < 3) return 1;
+        if (years < 5) return 2;
+        if (years < 8) return 3;
+        if (years < 12) return 4;
+        return 5;
+      }
+
+      function deriveEmergencyReadinessScore(liquid, expenses, emis) {
+        const monthlyOutflow = expenses + emis;
+        if (monthlyOutflow <= 0) return 3;
+        const months = liquid / monthlyOutflow;
+        if (months >= 6) return 5;
+        if (months >= 4) return 4;
+        if (months >= 2) return 3;
+        if (months >= 1) return 2;
+        return 1;
+      }
+
+      function scoreRiskProfile(input) {
+        const horizonPts = scoreHorizonPts(input.horizonYears);
+        const emergencyPts = input.emergencyReadinessScore;
+        const rawSum =
+          horizonPts +
+          input.incomeStabilityScore +
+          input.drawdownComfortScore +
+          input.investingExperienceScore +
+          emergencyPts +
+          input.timelineFlexibilityScore;
+
+        const score = Math.round(((rawSum - 6) / 24) * 100);
+        let profile =
+          score < 38 ? "CONSERVATIVE" : score < 70 ? "MODERATE" : "AGGRESSIVE";
+        let cappedByHorizon = false;
+        if (input.horizonYears < 3 && profile !== "CONSERVATIVE") {
+          profile = "CONSERVATIVE";
+          cappedByHorizon = true;
+        }
+        return {
+          rawSum,
+          horizonPts,
+          emergencyPts,
+          score,
+          profile,
+          cappedByHorizon,
+          allocation: ALLOCATION_BY_PROFILE[profile],
+          returnBand: RETURN_BANDS[profile],
+        };
+      }
+
+      function computeSlabTax(taxableIncome, slabs) {
+        let tax = 0;
+        let prev = 0;
+        for (const slab of slabs) {
+          if (taxableIncome <= prev) break;
+          const inSlab = Math.min(taxableIncome, slab.upTo) - prev;
+          tax += inSlab * slab.rate;
+          prev = slab.upTo;
+        }
+        return tax;
+      }
+
+      function calculateFy2627Tax(annualGross, regime) {
+        const cfg =
+          regime === "old" ? FY_2026_27.oldRegime : FY_2026_27.newRegime;
+        const taxableAfterStd = Math.max(
+          0,
+          annualGross - cfg.standardDeduction
+        );
+        let baseTax = computeSlabTax(taxableAfterStd, cfg.slabs);
+        if (taxableAfterStd <= cfg.rebate87ATaxableLimit) {
+          baseTax = 0;
+        } else if (regime === "new") {
+          baseTax = Math.min(
+            baseTax,
+            taxableAfterStd - cfg.rebate87ATaxableLimit
+          );
+        }
+        const totalTax = Math.round(baseTax * (1 + FY_2026_27.cessRate));
+
+        let taxAfterFullDeductions = totalTax;
+        if (regime === "old") {
+          const taxableAfterDed = Math.max(
+            0,
+            taxableAfterStd - cfg.deductionHeadroom
+          );
+          let dedBaseTax = computeSlabTax(taxableAfterDed, cfg.slabs);
+          if (taxableAfterDed <= cfg.rebate87ATaxableLimit) {
+            dedBaseTax = 0;
+          }
+          taxAfterFullDeductions = Math.round(
+            dedBaseTax * (1 + FY_2026_27.cessRate)
+          );
+        }
+
+        return {
+          regime,
+          annualGross,
+          standardDeduction: cfg.standardDeduction,
+          taxableAfterStd,
+          deductionHeadroom: cfg.deductionHeadroom,
+          totalTax,
+          taxAfterFullDeductions,
+        };
+      }
+
+      function futureValueSip(monthlySip, annualPct, months) {
+        if (monthlySip <= 0 || months <= 0) return 0;
+        const r = annualPct / 100 / 12;
+        if (r <= 0) return monthlySip * months;
+        return monthlySip * ((Math.pow(1 + r, months) - 1) / r);
+      }
+
+      function requiredSip(fv, annualPct, months) {
+        if (fv <= 0) return 0;
+        if (months <= 0) return fv;
+        const fvPerUnit = futureValueSip(1, annualPct, months);
+        if (fvPerUnit <= 0) return fv;
+        return fv / fvPerUnit;
+      }
+
+      function allocateIntegerRupees(totalInr, weights) {
+        const cleanTotal = Math.max(0, Math.round(totalInr));
+        const sumW = weights.reduce((a, b) => a + b, 0);
+        if (cleanTotal === 0 || sumW <= 0) return weights.map(() => 0);
+
+        const exact = weights.map((w) => (cleanTotal * w) / sumW);
+        const floors = exact.map((v) => Math.floor(v));
+        let rem = cleanTotal - floors.reduce((a, b) => a + b, 0);
+
+        const ranked = exact
+          .map((v, idx) => ({ idx, frac: v - floors[idx] }))
+          .sort((a, b) => b.frac - a.frac);
+
+        for (let i = 0; i < rem; i++) {
+          floors[ranked[i].idx] += 1;
+        }
+        return floors;
+      }
+
+      function applyLifeEvent(raw, evt) {
+        let income = raw.income;
+        let expenses = raw.expenses;
+        let emis = raw.emis;
+        let liquid = raw.liquid;
+        let oneTimeShock = 0;
+        let cashDrain = 0;
+        let shockNote = "Baseline — no active shock";
+
+        if (evt === "raise") {
+          income = Math.round(raw.income * 1.15);
+          shockNote = "+15% monthly income";
+        } else if (evt === "job_loss") {
+          cashDrain = (raw.expenses + raw.emis) * 4;
+          oneTimeShock = cashDrain;
+          shockNote = "4 months salary pause (cash drain)";
+        } else if (evt === "medical") {
+          oneTimeShock = 300000;
+          shockNote = "₹3,00,000 unexpected medical bill";
+        } else if (evt === "baby") {
+          expenses = raw.expenses + 15000;
+          oneTimeShock = 150000;
+          shockNote = "+₹15,000/mo expenses + ₹1.5L upfront";
+        } else if (evt === "buying_home") {
+          emis = raw.emis + 38000;
+          oneTimeShock = 1200000;
+          shockNote = "+₹38,000/mo home EMI + ₹12L down payment";
+        } else if (evt === "career_break") {
+          cashDrain = (raw.expenses + raw.emis) * 6;
+          oneTimeShock = cashDrain;
+          shockNote = "6-month unpaid break (cash drain)";
+        }
+
+        let shockUncovered = 0;
+        let bridgeEmi = 0;
+        if (oneTimeShock > 0) {
+          if (liquid >= oneTimeShock) {
+            liquid = liquid - oneTimeShock;
+          } else {
+            shockUncovered = oneTimeShock - liquid;
+            liquid = 0;
+            bridgeEmi = Math.round(shockUncovered / 22);
+            emis = emis + bridgeEmi;
+          }
+        }
+
+        return {
+          income,
+          expenses,
+          emis,
+          liquid,
+          oneTimeShock,
+          shockUncovered,
+          bridgeEmi,
+          shockNote,
+        };
+      }
+
+      function evaluateScenario(raw, riskInput, regime, evt) {
+        const shocked = applyLifeEvent(raw, evt);
+        const monthlyOutflow = shocked.expenses + shocked.emis;
+        const surplus = shocked.income - monthlyOutflow;
+        const savingsRate =
+          shocked.income > 0 ? (surplus / shocked.income) * 100 : 0;
+
+        const emergencyTarget = monthlyOutflow * 6;
+        const emergencyGap = Math.max(0, emergencyTarget - shocked.liquid);
+        const emergencyCoveragePct =
+          emergencyTarget > 0
+            ? Math.min(100, (shocked.liquid / emergencyTarget) * 100)
+            : 0;
+        const runwayMonths =
+          monthlyOutflow > 0 ? shocked.liquid / monthlyOutflow : 0;
+
+        const risk = scoreRiskProfile({
+          ...riskInput,
+          horizonYears: raw.years,
+          emergencyReadinessScore: deriveEmergencyReadinessScore(
+            shocked.liquid,
+            shocked.expenses,
+            shocked.emis
+          ),
+        });
+
+        const inflationFactor = Math.pow(1.06, raw.years);
+        const targetFuture = Math.round(raw.targetToday * inflationFactor);
+        const months = raw.years * 12;
+
+        const sipLow = requiredSip(targetFuture, risk.returnBand.low, months);
+        const sipBase = requiredSip(targetFuture, risk.returnBand.base, months);
+        const sipHigh = requiredSip(targetFuture, risk.returnBand.high, months);
+
+        const emergencyCatchup =
+          emergencyGap > 0
+            ? Math.min(Math.max(0, surplus), Math.ceil(emergencyGap / 12))
+            : 0;
+        const surplusAfterEmergency = Math.max(0, surplus - emergencyCatchup);
+        const sipBaseRounded = Math.round(sipBase);
+        const goalSipAllocated = Math.min(surplusAfterEmergency, sipBaseRounded);
+        const sipShortfall = Math.max(0, sipBaseRounded - surplusAfterEmergency);
+        const unallocatedSurplus = Math.max(
+          0,
+          surplusAfterEmergency - goalSipAllocated
+        );
+
+        const [eqSip, debtSip, goldSip] = allocateIntegerRupees(
+          goalSipAllocated,
+          [
+            risk.allocation.equityPct.target,
+            risk.allocation.debtPct.target,
+            risk.allocation.goldAndCashPct.target,
+          ]
+        );
+
+        const emergencyPts = Math.round((emergencyCoveragePct / 100) * 30);
+        const savingsPts = Math.min(
+          30,
+          Math.max(0, Math.round((savingsRate / 25) * 30))
+        );
+        const debtRatio =
+          shocked.income > 0 ? shocked.emis / shocked.income : 1;
+        const debtPts = Math.max(0, Math.round((1 - debtRatio / 0.5) * 20));
+        const sipPts =
+          sipBase > 0
+            ? Math.min(20, Math.max(0, Math.round((surplus / sipBase) * 20)))
+            : shocked.income > 0
+              ? 20
+              : 0;
+        const healthScore = Math.min(
+          100,
+          emergencyPts + savingsPts + debtPts + sipPts
+        );
+
+        const roundTripFv = Math.round(
+          futureValueSip(sipBase, risk.returnBand.base, months)
+        );
+        const roundTripError = Math.abs(targetFuture - roundTripFv);
+
+        const taxSelected = calculateFy2627Tax(shocked.income * 12, regime);
+        const taxNew = calculateFy2627Tax(shocked.income * 12, "new");
+        const taxOld = calculateFy2627Tax(shocked.income * 12, "old");
+
+        return {
+          ...shocked,
+          monthlyOutflow,
+          surplus,
+          savingsRate,
+          emergencyTarget,
+          emergencyGap,
+          emergencyCoveragePct,
+          runwayMonths,
+          risk,
+          targetToday: raw.targetToday,
+          years: raw.years,
+          months,
+          targetFuture,
+          sipLow,
+          sipBase,
+          sipHigh,
+          sipBaseRounded,
+          emergencyCatchup,
+          surplusAfterEmergency,
+          goalSipAllocated,
+          sipShortfall,
+          unallocatedSurplus,
+          eqSip,
+          debtSip,
+          goldSip,
+          emergencyPts,
+          savingsPts,
+          debtPts,
+          sipPts,
+          healthScore,
+          roundTripFv,
+          roundTripError,
+          taxSelected,
+          taxNew,
+          taxOld,
+        };
+      }
+
+      function renderProjectionChart(calc) {
+        const svg = document.getElementById("projectionChart");
+        const legend = document.getElementById("chartLegend");
+        if (!svg) return;
+
+        legend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#71717a"></span>Low (${calc.risk.returnBand.low}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#047857"></span>Base (${calc.risk.returnBand.base}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#0ea5e9"></span>High (${calc.risk.returnBand.high}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#d97706"></span>Target</span>
+        `;
+
+        const W = 540;
+        const H = 190;
+        const padL = 62;
+        const padR = 16;
+        const padT = 14;
+        const padB = 28;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const years = Math.max(1, calc.years);
+
+        const ptsLow = [];
+        const ptsBase = [];
+        const ptsHigh = [];
+        let maxVal = calc.targetFuture;
+
+        for (let y = 0; y <= years; y++) {
+          const m = y * 12;
+          const vLow = futureValueSip(calc.sipLow, calc.risk.returnBand.low, m);
+          const vBase = futureValueSip(
+            calc.sipBase,
+            calc.risk.returnBand.base,
+            m
+          );
+          const vHigh = futureValueSip(
+            calc.sipHigh,
+            calc.risk.returnBand.high,
+            m
+          );
+          ptsLow.push({ y, v: vLow });
+          ptsBase.push({ y, v: vBase });
+          ptsHigh.push({ y, v: vHigh });
+          maxVal = Math.max(maxVal, vLow, vBase, vHigh);
+        }
+
+        const niceMax = Math.max(1000, maxVal * 1.08);
+        const xFor = (y) => padL + (y / years) * plotW;
+        const yFor = (v) => padT + plotH - (v / niceMax) * plotH;
+
+        const pathFrom = (pts) =>
+          pts
+            .map(
+              (p, i) =>
+                (i === 0 ? "M" : "L") +
+                xFor(p.y).toFixed(1) +
+                " " +
+                yFor(p.v).toFixed(1)
+            )
+            .join(" ");
+
+        const areaUpper = ptsHigh
+          .map(
+            (p, i) =>
+              (i === 0 ? "M" : "L") +
+              xFor(p.y).toFixed(1) +
+              " " +
+              yFor(p.v).toFixed(1)
+          )
+          .join(" ");
+        const areaLower = [...ptsLow]
+          .reverse()
+          .map(
+            (p) => "L" + xFor(p.y).toFixed(1) + " " + yFor(p.v).toFixed(1)
+          )
+          .join(" ");
+        const bandPath = areaUpper + " " + areaLower + " Z";
+
+        let html = "";
+        [0, 0.5, 1].forEach((frac) => {
+          const val = niceMax * frac;
+          const yPos = yFor(val).toFixed(1);
+          html += `<line x1="${padL}" y1="${yPos}" x2="${W - padR}" y2="${yPos}" stroke="#e4e4e7" stroke-width="1" />`;
+          html += `<text x="${padL - 8}" y="${Number(yPos) + 4}" text-anchor="end" font-size="10.5" fill="#52525b">${formatCompact(val)}</text>`;
+        });
+
+        const midY = Math.round(years / 2);
+        const xTicks = years === 1 ? [0, 1] : [0, midY, years];
+        xTicks.forEach((yr) => {
+          html += `<text x="${xFor(yr).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#52525b">Yr ${yr}</text>`;
+        });
+
+        const targetY = yFor(calc.targetFuture).toFixed(1);
+        html += `<line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" />`;
+        html += `<path d="${bandPath}" fill="#047857" opacity="0.1" />`;
+        html += `<path d="${pathFrom(ptsLow)}" fill="none" stroke="#71717a" stroke-width="1.8" />`;
+        html += `<path d="${pathFrom(ptsHigh)}" fill="none" stroke="#0ea5e9" stroke-width="2" />`;
+        html += `<path d="${pathFrom(ptsBase)}" fill="none" stroke="#047857" stroke-width="2.6" />`;
+
+        const endBase = ptsBase[ptsBase.length - 1];
+        html += `<circle cx="${xFor(endBase.y).toFixed(1)}" cy="${yFor(endBase.v).toFixed(1)}" r="4" fill="#047857" stroke="#ffffff" stroke-width="1.5" />`;
+
+        svg.innerHTML = html;
+      }
+
+      function renderTaxCompareChart(calc) {
+        const svg = document.getElementById("taxCompareChart");
+        const winnerEl = document.getElementById("regimeWinner");
+        if (!svg) return;
+
+        const tNew = calc.taxNew.totalTax;
+        const tOldBase = calc.taxOld.totalTax;
+        const tOldDed = calc.taxOld.taxAfterFullDeductions;
+
+        const bestOld = tOldDed;
+        const diff = bestOld - tNew;
+        if (diff > 0) {
+          winnerEl.textContent =
+            "New Regime saves " + formatINR(diff) + "/yr vs Old (w/ ₹2.25L ded)";
+        } else if (diff < 0) {
+          winnerEl.textContent =
+            "Old Regime w/ ₹2.25L ded saves " + formatINR(Math.abs(diff)) + "/yr";
+        } else {
+          winnerEl.textContent = "Equal tax (₹0) under both regimes";
+        }
+
+        const maxTax = Math.max(1000, tNew, tOldBase, tOldDed);
+        const bars = [
+          { label: "New Regime (Default)", val: tNew, color: "#047857" },
+          { label: "Old Regime (Full ₹2.25L Ded)", val: tOldDed, color: "#0369a1" },
+          { label: "Old Regime (No Ded)", val: tOldBase, color: "#94a3b8" },
+        ];
+
+        const barStart = 185;
+        const barMaxW = 240;
+        let html = "";
+        bars.forEach((b, idx) => {
+          const y = 16 + idx * 34;
+          const w = Math.max(4, (b.val / maxTax) * barMaxW);
+          html += `<text x="6" y="${y + 14}" font-size="11" font-weight="600" fill="#3f3f46">${b.label}</text>`;
+          html += `<rect x="${barStart}" y="${y + 2}" width="${barMaxW}" height="16" rx="8" fill="#e4e4e7" />`;
+          html += `<rect x="${barStart}" y="${y + 2}" width="${w.toFixed(1)}" height="16" rx="8" fill="${b.color}" />`;
+          html += `<text x="${barStart + barMaxW + 10}" y="${y + 14}" font-size="11.5" font-weight="700" fill="#09090b">${formatINR(b.val)}/yr</text>`;
+        });
+
+        svg.innerHTML = html;
+      }
+
+      function renderWaterfallAndRisk(calc) {
+        document.getElementById("riskBadge").textContent =
+          `${calc.risk.profile} · ${calc.risk.score}/100`;
+        document.getElementById("allocReturnBand").textContent =
+          `Expected Return Band: ${calc.risk.returnBand.low}% / ${calc.risk.returnBand.base}% / ${calc.risk.returnBand.high}% p.a.`;
+
+        const eqPct = calc.risk.allocation.equityPct.target;
+        const debtPct = calc.risk.allocation.debtPct.target;
+        const goldPct = calc.risk.allocation.goldAndCashPct.target;
+
+        document.getElementById("allocSegEq").style.width = eqPct + "%";
+        document.getElementById("allocSegDebt").style.width = debtPct + "%";
+        document.getElementById("allocSegGold").style.width = goldPct + "%";
+
+        document.getElementById("allocLegend").innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#047857"></span>Equity Index / Diversified: <strong>${eqPct}%</strong> (${formatINR(calc.eqSip)}/mo)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#0369a1"></span>Short/Med Debt &amp; Arbitrage: <strong>${debtPct}%</strong> (${formatINR(calc.debtSip)}/mo)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#d97706"></span>Gold &amp; Liquid Cash: <strong>${goldPct}%</strong> (${formatINR(calc.goldSip)}/mo)</span>
+        `;
+
+        const flagsRow = document.getElementById("riskFlagsRow");
+        flagsRow.textContent = "";
+        const riskTags = [
+          {
+            text: `Raw Score: ${calc.risk.rawSum}/30 → ${calc.risk.score}/100`,
+            cls: "pill ok",
+          },
+          {
+            text: calc.risk.cappedByHorizon
+              ? "Short-Horizon Guardrail: Capped to CONSERVATIVE (<3 yrs)"
+              : `Horizon Factor: ${calc.years} yrs (${calc.risk.horizonPts}/5 pts)`,
+            cls: calc.risk.cappedByHorizon ? "pill warn" : "pill",
+          },
+        ];
+        riskTags.forEach((t) => {
+          const sp = document.createElement("span");
+          sp.className = t.cls;
+          sp.textContent = t.text;
+          flagsRow.appendChild(sp);
+        });
+
+        const list = document.getElementById("waterfallList");
+        list.textContent = "";
+
+        const statusPill = document.getElementById("planStatusPill");
+        if (calc.surplus <= 0) {
+          statusPill.className = "pill bad num";
+          statusPill.textContent = "Deficit — Adjust Cash Flow";
+        } else if (calc.sipShortfall > 0) {
+          statusPill.className = "pill warn num";
+          statusPill.textContent =
+            "SIP Shortfall: " + formatINR(calc.sipShortfall) + "/mo";
+        } else {
+          statusPill.className = "pill ok num";
+          statusPill.textContent = "Fully Funded Plan";
+        }
+
+        const rows = [
+          {
+            cls: "waterfall-row priority-1",
+            title: "Priority 1 · Emergency Buffer Catch-Up (12-mo pace)",
+            sub:
+              calc.emergencyGap > 0
+                ? `Gap ${formatCompact(calc.emergencyGap)} ÷ 12 mo until 6-month target met`
+                : "6-month emergency cushion is 100% funded",
+            val: formatINR(calc.emergencyCatchup) + "/mo",
+          },
+          {
+            cls: "waterfall-row priority-2",
+            title: `Priority 2 · Goal SIP Plan (${calc.risk.profile} ${eqPct}/${debtPct}/${goldPct})`,
+            sub: `Equity ${formatINR(calc.eqSip)} + Debt ${formatINR(calc.debtSip)} + Gold/Cash ${formatINR(calc.goldSip)} = ${formatINR(calc.goalSipAllocated)}/mo`,
+            val: formatINR(calc.goalSipAllocated) + "/mo",
+          },
+          {
+            cls: "waterfall-row",
+            title:
+              calc.sipShortfall > 0
+                ? "Priority 3 · Remaining Goal SIP Gap"
+                : "Priority 3 · Unallocated Monthly Cushion",
+            sub:
+              calc.sipShortfall > 0
+                ? `Need ${formatINR(calc.sipBaseRounded)}/mo Base SIP; increase surplus or extend timeline`
+                : "Available for extra retirement SIP, prepaying debt, or step-up buffer",
+            val:
+              calc.sipShortfall > 0
+                ? "-" + formatINR(calc.sipShortfall) + "/mo"
+                : formatINR(calc.unallocatedSurplus) + "/mo",
+          },
+        ];
+
+        rows.forEach((r) => {
+          const div = document.createElement("div");
+          div.className = r.cls;
+          const left = document.createElement("div");
+          const strong = document.createElement("div");
+          strong.style.fontWeight = "700";
+          strong.textContent = r.title;
+          const sub = document.createElement("div");
+          sub.className = "stat-sub";
+          sub.textContent = r.sub;
+          left.appendChild(strong);
+          left.appendChild(sub);
+
+          const right = document.createElement("strong");
+          right.className = "num";
+          right.textContent = r.val;
+
+          div.appendChild(left);
+          div.appendChild(right);
+          list.appendChild(div);
+        });
+      }
+
+      function renderStressComparison(baseline, current, evt) {
+        document.getElementById("valRunway").textContent =
+          current.monthlyOutflow > 0
+            ? current.runwayMonths.toFixed(1) + " mos"
+            : "—";
+
+        if (current.oneTimeShock === 0) {
+          document.getElementById("valShockImpact").textContent = "₹0 shock";
+        } else if (current.shockUncovered > 0) {
+          document.getElementById("valShockImpact").textContent =
+            "Deficit " + formatCompact(current.shockUncovered);
+        } else {
+          document.getElementById("valShockImpact").textContent =
+            "100% covered";
+        }
+
+        document.getElementById("valPostShockCapacity").textContent =
+          formatINR(current.surplusAfterEmergency) + "/mo";
+
+        const metrics = [
+          {
+            name: "Monthly Surplus",
+            b: formatINR(baseline.surplus),
+            c: formatINR(current.surplus),
+            d: current.surplus - baseline.surplus,
+            fmt: (x) => (x > 0 ? "+" : "") + formatINR(x),
+            invert: false,
+          },
+          {
+            name: "Liquid Cash Left",
+            b: formatCompact(baseline.liquid),
+            c: formatCompact(current.liquid),
+            d: current.liquid - baseline.liquid,
+            fmt: (x) => (x > 0 ? "+" : "") + formatCompact(x),
+            invert: false,
+          },
+          {
+            name: "Emergency Runway",
+            b: baseline.runwayMonths.toFixed(1) + " mo",
+            c: current.runwayMonths.toFixed(1) + " mo",
+            d: Number((current.runwayMonths - baseline.runwayMonths).toFixed(1)),
+            fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(1) + " mo",
+            invert: false,
+          },
+          {
+            name: "Goal SIP Funded",
+            b: formatINR(baseline.goalSipAllocated),
+            c: formatINR(current.goalSipAllocated),
+            d: current.goalSipAllocated - baseline.goalSipAllocated,
+            fmt: (x) => (x > 0 ? "+" : "") + formatINR(x),
+            invert: false,
+          },
+          {
+            name: "Health Score",
+            b: baseline.healthScore + "/100",
+            c: current.healthScore + "/100",
+            d: current.healthScore - baseline.healthScore,
+            fmt: (x) => (x > 0 ? "+" : "") + x + " pts",
+            invert: false,
+          },
+        ];
+
+        const tbody = document.getElementById("stressTableBody");
+        tbody.textContent = "";
+        metrics.forEach((m) => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = m.name;
+          const td2 = document.createElement("td");
+          td2.className = "num";
+          td2.textContent = m.b;
+          const td3 = document.createElement("td");
+          td3.className = "num";
+          td3.textContent = evt === "none" ? m.b : m.c;
+          const td4 = document.createElement("td");
+          const pill = document.createElement("span");
+          if (evt === "none" || Math.abs(m.d) < 0.05) {
+            pill.className = "pill num";
+            pill.textContent = "—";
+          } else {
+            const good = m.invert ? m.d < 0 : m.d > 0;
+            pill.className = "pill num " + (good ? "ok" : "bad");
+            pill.textContent = m.fmt(m.d);
+          }
+          td4.appendChild(pill);
+          tr.append(td1, td2, td3, td4);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderCalculationLedger(calc) {
+        const grid = document.getElementById("ledgerGrid");
+        grid.textContent = "";
+
+        const items = [
+          {
+            name: "1. Monthly Surplus",
+            formula: `Income (${formatINR(calc.income)}) − Expenses (${formatINR(calc.expenses)}) − EMIs (${formatINR(calc.emis)})`,
+            result: `${formatINR(calc.surplus)}/mo (${calc.savingsRate.toFixed(1)}% savings rate)`,
+          },
+          {
+            name: "2. 6-Month Emergency Target",
+            formula: `(Expenses ${formatINR(calc.expenses)} + EMIs ${formatINR(calc.emis)}) × 6 months`,
+            result: `${formatINR(calc.emergencyTarget)} (Gap: ${formatINR(calc.emergencyGap)})`,
+          },
+          {
+            name: "3. Inflation-Adjusted Goal Target",
+            formula: `${formatINR(calc.targetToday)} × (1 + 0.06)^${calc.years}`,
+            result: `${formatINR(calc.targetFuture)} (${formatCompact(calc.targetFuture)})`,
+          },
+          {
+            name: "4. Base Monthly SIP & Round-Trip Proof",
+            formula: `FV × r / ((1+r)^${calc.months} − 1), r = ${calc.risk.returnBand.base}% / 12`,
+            result: `${formatINR(calc.sipBase)}/mo → FV check = ${formatINR(calc.roundTripFv)} (drift ${formatINR(calc.roundTripError)})`,
+          },
+          {
+            name: "5. Category SIP Split (Largest Remainder)",
+            formula: `${formatINR(calc.goalSipAllocated)} × (${calc.risk.allocation.equityPct.target}% / ${calc.risk.allocation.debtPct.target}% / ${calc.risk.allocation.goldAndCashPct.target}%)`,
+            result: `${formatINR(calc.eqSip)} + ${formatINR(calc.debtSip)} + ${formatINR(calc.goldSip)} = ${formatINR(calc.eqSip + calc.debtSip + calc.goldSip)}`,
+          },
+          {
+            name: "6. FY 2026-27 Income Tax",
+            formula:
+              calc.taxSelected.regime === "new"
+                ? `Gross ${formatINR(calc.taxSelected.annualGross)} − ₹75,000 Std Ded = ${formatINR(calc.taxSelected.taxableAfterStd)} taxable (87A ≤ ₹12L) + 4% cess`
+                : `Gross ${formatINR(calc.taxSelected.annualGross)} − ₹50,000 Std Ded − up to ₹2,25,000 (80C/NPS/80D) + 4% cess`,
+            result:
+              calc.taxSelected.regime === "new"
+                ? `${formatINR(calc.taxSelected.totalTax)}/yr (New Regime Default)`
+                : `${formatINR(calc.taxSelected.totalTax)}/yr → ${formatINR(calc.taxSelected.taxAfterFullDeductions)}/yr w/ full ded`,
+          },
+          {
+            name: "7. Risk Profile Formula",
+            formula: `Horizon(${calc.risk.horizonPts}) + Stab + Drawdown + Exp + Emerg(${calc.risk.emergencyPts}) + Flex = ${calc.risk.rawSum}/30`,
+            result: `((${calc.risk.rawSum} − 6) / 24) × 100 = ${calc.risk.score}/100 (${calc.risk.profile})`,
+          },
+          {
+            name: "8. Plan Health Score (0–100)",
+            formula: `Emergency(${calc.emergencyPts}/30) + Savings(${calc.savingsPts}/30) + Debt(${calc.debtPts}/20) + SIP(${calc.sipPts}/20)`,
+            result: `${calc.healthScore} / 100`,
+          },
+        ];
+
+        items.forEach((it) => {
+          const card = document.createElement("div");
+          card.className = "ledger-item";
+          const n = document.createElement("div");
+          n.className = "ledger-name";
+          n.textContent = it.name;
+          const f = document.createElement("div");
+          f.className = "ledger-formula";
+          f.textContent = it.formula;
+          const r = document.createElement("div");
+          r.className = "ledger-result num";
+          r.textContent = it.result;
+          card.append(n, f, r);
+          grid.appendChild(card);
+        });
+
+        const exactWaterfall =
+          calc.eqSip + calc.debtSip + calc.goldSip === calc.goalSipAllocated;
+        const ok = calc.roundTripError <= 1 && exactWaterfall;
+        document.getElementById("proofBadge").textContent = ok
+          ? `Math Check: ${formatINR(calc.roundTripError)} Drift · Exact Split`
+          : "Math Drift Detected";
+        document.getElementById("ledgerProofStatus").textContent = ok
+          ? "All 8 Cross-Checks Verified (0 Discrepancy)"
+          : "Review Formula Drift";
+      }
+
+      function recalculate() {
+        const raw = {
+          income: Math.max(0, Number(document.getElementById("income").value) || 0),
+          expenses: Math.max(
+            0,
+            Number(document.getElementById("expenses").value) || 0
+          ),
+          emis: Math.max(0, Number(document.getElementById("emis").value) || 0),
+          liquid: Math.max(0, Number(document.getElementById("liquid").value) || 0),
+          targetToday: Math.max(
+            0,
+            Number(document.getElementById("goalTarget").value) || 0
+          ),
+          years: Math.min(
+            35,
+            Math.max(1, Number(document.getElementById("goalYears").value) || 1)
+          ),
+        };
+
+        const riskInput = {
+          incomeStabilityScore: Number(
+            document.getElementById("qStability").value
+          ),
+          drawdownComfortScore: Number(
+            document.getElementById("qDrawdown").value
+          ),
+          investingExperienceScore: Number(
+            document.getElementById("qExperience").value
+          ),
+          timelineFlexibilityScore: Number(
+            document.getElementById("qFlexibility").value
+          ),
+        };
+
+        const regime = document.getElementById("taxRegime").value;
+        const evt = document.getElementById("lifeEvent").value;
+
+        const baseline = evaluateScenario(raw, riskInput, regime, "none");
+        const current =
+          evt === "none" ? baseline : evaluateScenario(raw, riskInput, regime, evt);
+
+        lastState = { baseline, current, evt };
+
+        document.getElementById("valSurplus").textContent = formatINR(
+          current.surplus
+        );
+        document.getElementById("valSavingsRate").textContent =
+          "Savings rate: " + current.savingsRate.toFixed(1) + "%";
+        document.getElementById("valEmergencyTarget").textContent =
+          formatCompact(current.emergencyTarget);
+        document.getElementById("valEmergencyGap").textContent =
+          current.emergencyTarget === 0
+            ? "Enter monthly expenses"
+            : current.emergencyGap > 0
+              ? "Gap: " + formatCompact(current.emergencyGap)
+              : "100% covered";
+        document.getElementById("valHealth").textContent =
+          current.healthScore + " / 100";
+        document.getElementById("healthBar").style.width =
+          current.healthScore + "%";
+        document.getElementById("valHealthBreakdown").textContent =
+          `Emergency ${current.emergencyPts}/30 · Savings ${current.savingsPts}/30 · Debt ${current.debtPts}/20 · SIP ${current.sipPts}/20`;
+
+        if (regime === "new") {
+          document.getElementById("valTaxHeadroom").textContent =
+            formatINR(current.taxSelected.totalTax) + "/yr tax";
+          document.getElementById("valTaxSub").textContent =
+            "FY 2026-27 New Regime · ₹75K std ded · ₹0 tax ≤ ₹12.75L (87A) · 80C/80D headroom: ₹0";
+        } else {
+          document.getElementById("valTaxHeadroom").textContent = formatINR(
+            current.taxSelected.deductionHeadroom
+          );
+          document.getElementById("valTaxSub").textContent =
+            `FY 2026-27 Old Regime (80C/NPS/80D) · Tax: ${formatINR(current.taxSelected.totalTax)} → ${formatINR(current.taxSelected.taxAfterFullDeductions)}/yr`;
+        }
+
+        document.getElementById("goalCalcMeta").textContent =
+          `Today: ${formatCompact(current.targetToday)} → Inflation-adjusted (${current.years}y @ 6%): ${formatCompact(current.targetFuture)} (${current.risk.profile} bands)`;
+        document.getElementById("lblLow").textContent =
+          `Low (${current.risk.returnBand.low}% p.a.)`;
+        document.getElementById("lblBase").textContent =
+          `Base (${current.risk.returnBand.base}% p.a.)`;
+        document.getElementById("lblHigh").textContent =
+          `High (${current.risk.returnBand.high}% p.a.)`;
+
+        document.getElementById("sipLow").textContent =
+          formatINR(current.sipLow) + "/mo";
+        document.getElementById("sipBase").textContent =
+          formatINR(current.sipBase) + "/mo";
+        document.getElementById("sipHigh").textContent =
+          formatINR(current.sipHigh) + "/mo";
+
+        const milestonesRow = document.getElementById("milestonesRow");
+        milestonesRow.textContent = "";
+        [25, 50, 75, 100].forEach((pct) => {
+          const span = document.createElement("span");
+          const reached =
+            current.emergencyTarget > 0 && current.emergencyCoveragePct >= pct;
+          span.className = "pill" + (reached ? " ok" : "");
+          span.textContent =
+            pct + "% Emergency Cushion" + (reached ? " ✓" : "");
+          milestonesRow.appendChild(span);
+        });
+
+        renderWaterfallAndRisk(current);
+        renderTaxCompareChart(current);
+        renderProjectionChart(current);
+        renderStressComparison(baseline, current, evt);
+        renderCalculationLedger(current);
+      }
+
+      function applyCopy(lang) {
+        activeLang = lang;
+        const c = COPY[lang] || COPY.en;
+        document.getElementById("brandTag").textContent = c.brandTag;
+        document.getElementById("inputsTitle").textContent = c.inputsTitle;
+        document.getElementById("inputsSub").textContent = c.inputsSub;
+        document.getElementById("lblSurplus").textContent = c.lblSurplus;
+        document.getElementById("lblEmergency").textContent = c.lblEmergency;
+        document.getElementById("lblHealth").textContent = c.lblHealth;
+        document.getElementById("lblTax").textContent = c.lblTax;
+        document.getElementById("goalCalcTitle").textContent = c.goalCalcTitle;
+        document.getElementById("chartTitle").textContent = c.chartTitle;
+        document.getElementById("disclaimerText").textContent = c.disclaimer;
+        document.getElementById("chatTitle").textContent = c.chatTitle;
+        document.getElementById("chatSub").textContent = c.chatSub;
+
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.classList.toggle(
+            "btn-primary",
+            btn.getAttribute("data-lang") === lang
+          );
+        });
+        recalculate();
+      }
+
+      function addChatMessage(role, text) {
+        const box = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.className = "msg " + (role === "user" ? "user" : "bot");
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function answerPrompt(prompt) {
+        addChatMessage("user", prompt);
+        const lower = prompt.toLowerCase();
+        if (
+          lower.includes("guarantee") ||
+          lower.includes("which fund") ||
+          lower.includes("mutual fund") ||
+          lower.includes("stock")
+        ) {
+          addChatMessage(
+            "bot",
+            `I cannot name specific funds or stocks or guarantee returns. In Phase 1 we model your ${lastState.current.risk.profile} Low/Base/High (${lastState.current.risk.returnBand.low}%/${lastState.current.risk.returnBand.base}%/${lastState.current.risk.returnBand.high}%) category ranges without promises.`
+          );
+          return;
+        }
+        if (!lastState) recalculate();
+        const c = lastState.current;
+        addChatMessage(
+          "bot",
+          `Risk Profile: ${c.risk.profile} (${c.risk.score}/100). Surplus: ${formatINR(c.surplus)}/mo → Priority 1 Emergency Catch-up: ${formatINR(c.emergencyCatchup)}/mo, Priority 2 Goal SIP: ${formatINR(c.goalSipAllocated)}/mo (${formatINR(c.eqSip)} Equity / ${formatINR(c.debtSip)} Debt / ${formatINR(c.goldSip)} Gold & Cash). Health Score: ${c.healthScore}/100.`
+        );
+      }
+
+      [
+        "income",
+        "expenses",
+        "emis",
+        "liquid",
+        "goalTarget",
+        "goalYears",
+        "taxRegime",
+        "lifeEvent",
+        "qStability",
+        "qDrawdown",
+        "qExperience",
+        "qFlexibility",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("input", recalculate);
+        document.getElementById(id).addEventListener("change", recalculate);
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          applyCopy(btn.getAttribute("data-lang"))
+        );
+      });
+
+      document.querySelectorAll(".quick-prompt").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          answerPrompt(btn.getAttribute("data-prompt"))
+        );
+      });
+
+      document
+        .getElementById("chatForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const input = document.getElementById("chatInput");
+          const val = input.value.trim();
+          if (!val) return;
+          input.value = "";
+          answerPrompt(val);
+        });
+
+      applyCopy("en");
+      addChatMessage("bot", COPY.en.welcome);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FutureBuddy — Personal Money-Planning Companion</title>
+    <style>
+      :root {
+        --primary: #3b3fd8;
+        --primary-deep: #1e1b6b;
+        --primary-soft: #eef2ff;
+        --primary-border: #c7d2fe;
+        --primary-gradient: linear-gradient(135deg, #3b3fd8 0%, #1e1b6b 100%);
+
+        --secondary: #10b981;
+        --secondary-text: #065f46;
+        --secondary-soft: #ecfdf5;
+        --secondary-border: #a7f3d0;
+
+        --amber: #f59e0b;
+        --amber-text: #92400e;
+        --amber-soft: #fffbeb;
+        --amber-border: #fde68a;
+
+        --coral: #ff6b6b;
+        --red-text: #b91c1c;
+        --red-soft: #fef2f2;
+        --red-border: #fecaca;
+
+        --info: #38bdf8;
+        --info-text: #0369a1;
+        --info-soft: #f0f9ff;
+        --info-border: #bae6fd;
+
+        --purple-text: #5b21b6;
+        --purple-soft: #f5f3ff;
+        --purple-border: #ddd6fe;
+
+        --bg: #f7f8fc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --surface-hover: #f8fafc;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --muted: #475569;
+
+        --space-1: 8px;
+        --space-2: 16px;
+        --space-3: 24px;
+        --space-4: 32px;
+        --space-5: 40px;
+
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 20px;
+        --shadow-sm:
+          0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+        --shadow-md:
+          0 4px 12px rgba(30, 27, 107, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+        --shadow-lg:
+          0 14px 32px rgba(30, 27, 107, 0.12), 0 4px 10px rgba(15, 23, 42, 0.06);
+
+        --font-sans:
+          "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari",
+          "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        --focus-ring: 0 0 0 3px rgba(59, 63, 216, 0.28);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #6366f1;
+          --primary-deep: #312e81;
+          --primary-soft: rgba(99, 102, 241, 0.16);
+          --primary-border: rgba(129, 140, 248, 0.36);
+          --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #1e1b6b 100%);
+
+          --secondary: #10b981;
+          --secondary-text: #6ee7b7;
+          --secondary-soft: rgba(16, 185, 129, 0.14);
+          --secondary-border: rgba(52, 211, 153, 0.3);
+
+          --amber: #f59e0b;
+          --amber-text: #fcd34d;
+          --amber-soft: rgba(245, 158, 11, 0.14);
+          --amber-border: rgba(251, 191, 36, 0.3);
+
+          --coral: #fb7185;
+          --red-text: #fca5a5;
+          --red-soft: rgba(239, 68, 68, 0.15);
+          --red-border: rgba(248, 113, 113, 0.3);
+
+          --info: #38bdf8;
+          --info-text: #7dd3fc;
+          --info-soft: rgba(56, 189, 248, 0.14);
+          --info-border: rgba(56, 189, 248, 0.32);
+
+          --purple-text: #c4b5fd;
+          --purple-soft: rgba(139, 92, 246, 0.16);
+          --purple-border: rgba(167, 139, 250, 0.34);
+
+          --bg: #0b1020;
+          --surface: #12182b;
+          --surface-muted: #19223a;
+          --surface-hover: #1e2845;
+          --border: rgba(148, 163, 184, 0.18);
+          --border-strong: rgba(148, 163, 184, 0.32);
+          --text: #f1f5f9;
+          --text-secondary: #cbd5e1;
+          --muted: #94a3b8;
+
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+          --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42);
+          --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+          --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.4);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      html[lang="hi"] body,
+      html[lang="te"] body {
+        line-height: 1.74;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      :focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px var(--space-2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        background: var(--primary-gradient);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(59, 63, 216, 0.28);
+      }
+
+      .brand-title {
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.25;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        gap: 2px;
+      }
+
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .lang-btn.is-active {
+        background: var(--surface);
+        color: var(--primary);
+        box-shadow: var(--shadow-sm);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .lang-btn.is-active {
+          color: #a5b4fc;
+        }
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform var(--transition),
+          background var(--transition),
+          box-shadow var(--transition);
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        background: var(--surface-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        border: 0;
+        background: var(--primary-gradient);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(59, 63, 216, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-gradient);
+        box-shadow: 0 6px 20px rgba(59, 63, 216, 0.36);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text-secondary);
+      }
+
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .hero-wrap {
+        max-width: 1280px;
+        margin: var(--space-2) auto 0;
+        padding: 0 var(--space-2);
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        background: var(--primary-gradient);
+        color: #ffffff;
+        padding: var(--space-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -80px -100px auto;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.28) 0%,
+          rgba(16, 185, 129, 0.14) 48%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-copy {
+        max-width: 680px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 12px;
+        font-weight: 600;
+        color: #e0e7ff;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        margin: 0 0 6px;
+        font-size: clamp(20px, 2.5vw, 27px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        color: #ffffff;
+      }
+
+      .hero-sub {
+        margin: 0;
+        font-size: 14px;
+        color: #e0e7ff;
+        max-width: 62ch;
+      }
+
+      .hero-cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-hero-light {
+        background: #ffffff;
+        color: #1e1b6b;
+        border: 0;
+      }
+
+      .btn-hero-outline {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+      }
+
+      .mobile-sticky-bar {
+        display: none;
+      }
+
+      @media (max-width: 959px) {
+        .mobile-sticky-bar {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+          position: sticky;
+          top: 65px;
+          z-index: 30;
+          margin: var(--space-2) var(--space-2) 0;
+          padding: 10px 12px;
+          border-radius: var(--radius-md);
+          background: color-mix(in srgb, var(--surface) 94%, transparent);
+          backdrop-filter: blur(10px);
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow-md);
+        }
+
+        .mini-stat {
+          min-width: 0;
+        }
+
+        .mini-stat-label {
+          font-size: 11px;
+          color: var(--muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .mini-stat-val {
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--text);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: var(--space-3) var(--space-2) var(--space-5);
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+        align-items: start;
+      }
+
+      @media (min-width: 960px) {
+        .workspace-grid {
+          grid-template-columns: minmax(340px, 415px) minmax(0, 1fr);
+        }
+
+        .results-column {
+          position: sticky;
+          top: 84px;
+        }
+      }
+
+      .stack {
+        display: grid;
+        gap: var(--space-3);
+        min-width: 0;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-3);
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+        min-width: 0;
+      }
+
+      .card-interactive:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin-bottom: var(--space-2);
+        flex-wrap: wrap;
+      }
+
+      .icon-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border: 1px solid var(--primary-border);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .icon-badge {
+          color: #a5b4fc;
+        }
+      }
+
+      .icon-badge.green {
+        background: var(--secondary-soft);
+        color: var(--secondary-text);
+        border-color: var(--secondary-border);
+      }
+      .icon-badge.blue {
+        background: var(--info-soft);
+        color: var(--info-text);
+        border-color: var(--info-border);
+      }
+      .icon-badge.amber {
+        background: var(--amber-soft);
+        color: var(--amber-text);
+        border-color: var(--amber-border);
+      }
+      .icon-badge.purple {
+        background: var(--purple-soft);
+        color: var(--purple-text);
+        border-color: var(--purple-border);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin: 4px 0 0;
+      }
+
+      .field-group {
+        padding-top: var(--space-2);
+        margin-top: var(--space-2);
+        border-top: 1px solid var(--border);
+      }
+
+      .field-group:first-of-type {
+        padding-top: 0;
+        margin-top: var(--space-2);
+        border-top: 0;
+      }
+
+      .group-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 520px) and (max-width: 959px) {
+        .field-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .field-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+
+      .input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .input-prefix {
+        position: absolute;
+        left: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .input-suffix {
+        position: absolute;
+        right: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      input[type="number"],
+      input[type="text"],
+      input[type="email"],
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text);
+        background: var(--surface);
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .input-wrap.has-prefix input {
+        padding-left: 28px;
+      }
+
+      .input-wrap.has-suffix input {
+        padding-right: 44px;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: var(--focus-ring);
+      }
+
+      .chip-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .event-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color var(--transition),
+          background var(--transition),
+          transform var(--transition);
+      }
+
+      .event-chip:hover {
+        border-color: var(--primary-border);
+        background: var(--primary-soft);
+      }
+
+      .event-chip.is-selected {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        box-shadow: 0 0 0 1px var(--primary);
+      }
+
+      .event-chip-tag {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .event-chip.is-selected .event-chip-tag {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+      }
+
+      @media (min-width: 540px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .kpi-card {
+        border-radius: var(--radius-md);
+        padding: var(--space-2);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        transition: transform var(--transition), box-shadow var(--transition);
+      }
+
+      .kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .kpi-card.accent-surplus {
+        background: linear-gradient(180deg, var(--secondary-soft) 0%, var(--surface) 62%);
+        border-color: var(--secondary-border);
+      }
+      .kpi-card.accent-surplus.is-warning {
+        background: linear-gradient(180deg, var(--red-soft) 0%, var(--surface) 62%);
+        border-color: var(--red-border);
+      }
+      .kpi-card.accent-emergency {
+        background: linear-gradient(180deg, var(--info-soft) 0%, var(--surface) 62%);
+        border-color: var(--info-border);
+      }
+      .kpi-card.accent-tax {
+        background: linear-gradient(180deg, var(--amber-soft) 0%, var(--surface) 62%);
+        border-color: var(--amber-border);
+      }
+      .kpi-card.accent-goal {
+        background: linear-gradient(180deg, var(--purple-soft) 0%, var(--surface) 62%);
+        border-color: var(--purple-border);
+      }
+
+      .kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .stat-value {
+        font-size: clamp(22px, 2.3vw, 27px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .accent-surplus .stat-value {
+        color: var(--secondary-text);
+      }
+      .accent-surplus.is-warning .stat-value {
+        color: var(--red-text);
+      }
+      .accent-emergency .stat-value {
+        color: var(--info-text);
+      }
+      .accent-tax .stat-value {
+        color: var(--amber-text);
+      }
+      .accent-goal .stat-value {
+        color: var(--purple-text);
+      }
+
+      .stat-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .shortfall-alert {
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        background: var(--red-soft);
+        border: 1px solid var(--red-border);
+        color: var(--red-text);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .shortfall-alert[hidden] {
+        display: none;
+      }
+
+      .health-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+        align-items: center;
+      }
+
+      @media (min-width: 600px) {
+        .health-grid {
+          grid-template-columns: 176px minmax(0, 1fr);
+        }
+      }
+
+      .gauge-wrap {
+        position: relative;
+        width: 160px;
+        height: 160px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+      }
+
+      .gauge-svg {
+        width: 160px;
+        height: 160px;
+        transform: rotate(-90deg);
+      }
+
+      .gauge-track {
+        fill: none;
+        stroke: var(--surface-muted);
+        stroke-width: 12;
+      }
+
+      .gauge-ring {
+        fill: none;
+        stroke: var(--secondary);
+        stroke-width: 12;
+        stroke-linecap: round;
+        transition:
+          stroke-dashoffset 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          stroke 200ms ease;
+      }
+
+      .gauge-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .gauge-score {
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .gauge-status {
+        margin-top: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+
+      .gauge-status.good {
+        background: var(--secondary-soft);
+        color: var(--secondary-text);
+      }
+      .gauge-status.fair {
+        background: var(--amber-soft);
+        color: var(--amber-text);
+      }
+      .gauge-status.low {
+        background: var(--red-soft);
+        color: var(--red-text);
+      }
+
+      .health-components {
+        display: grid;
+        gap: 10px;
+      }
+
+      .mini-comp {
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+      }
+
+      .mini-comp-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+
+      .bar-track {
+        height: 8px;
+        width: 100%;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--primary-gradient);
+        transition: width 260ms ease;
+      }
+
+      .alloc-bar {
+        display: flex;
+        height: 14px;
+        width: 100%;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0;
+        border: 1px solid var(--border);
+      }
+
+      .alloc-seg-eq {
+        background: var(--secondary);
+      }
+      .alloc-seg-debt {
+        background: var(--primary);
+      }
+      .alloc-seg-gold {
+        background: var(--amber);
+      }
+
+      .waterfall-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .waterfall-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-hover);
+        font-size: 13.5px;
+      }
+
+      .waterfall-row.p1 {
+        border-color: var(--info-border);
+        background: var(--info-soft);
+      }
+      .waterfall-row.p2 {
+        border-color: var(--secondary-border);
+        background: var(--secondary-soft);
+      }
+
+      .range-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: var(--space-2);
+      }
+
+      @media (min-width: 600px) {
+        .range-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .range-box {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        background: var(--surface-hover);
+      }
+
+      .range-box.is-base {
+        background: var(--primary-soft);
+        border: 2px solid var(--primary);
+      }
+
+      .range-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        margin-bottom: 6px;
+      }
+
+      .range-box strong {
+        display: block;
+        font-size: 19px;
+        font-weight: 800;
+        margin-top: 4px;
+      }
+
+      .chart-panel {
+        margin-top: var(--space-2);
+        padding: var(--space-2);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+      }
+
+      .chart-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .chart-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .chart-legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      .projection-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: var(--space-2);
+      }
+
+      .pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text-secondary);
+      }
+
+      .pill.ok {
+        background: var(--secondary-soft);
+        border-color: var(--secondary-border);
+        color: var(--secondary-text);
+      }
+      .pill.warn {
+        background: var(--amber-soft);
+        border-color: var(--amber-border);
+        color: var(--amber-text);
+      }
+      .pill.bad {
+        background: var(--red-soft);
+        border-color: var(--red-border);
+        color: var(--red-text);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: var(--space-2);
+      }
+
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      table.data-table th,
+      table.data-table td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.data-table th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: var(--surface-muted);
+      }
+
+      .ledger-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+      }
+
+      .ledger-item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px;
+        background: var(--surface-hover);
+      }
+
+      .ledger-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .ledger-formula {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 4px 0;
+        word-break: break-word;
+      }
+
+      .ledger-result {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--secondary-text);
+      }
+
+      .test-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .test-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+        font-size: 12.5px;
+      }
+
+      .chat-toggle-btn {
+        display: none;
+      }
+
+      @media (max-width: 959px) {
+        .chat-toggle-btn {
+          display: inline-flex;
+        }
+        .chat-panel-body.is-collapsed {
+          display: none;
+        }
+      }
+
+      .chat-box {
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        min-height: 150px;
+        max-height: 240px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .msg {
+        padding: 10px 14px;
+        border-radius: 16px;
+        font-size: 13.5px;
+        max-width: 88%;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .msg.bot {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+
+      .msg.user {
+        background: var(--primary-gradient);
+        color: #ffffff;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+
+      .chat-form {
+        display: flex;
+        gap: 8px;
+      }
+
+      .chat-form input {
+        flex: 1;
+        min-width: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+      }
+
+      .disclaimer-strip {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--amber-soft);
+        border: 1px solid var(--amber-border);
+        color: var(--amber-text);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        font-size: 13px;
+      }
+
+      .site-footer {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 var(--space-2) var(--space-4);
+      }
+
+      .footer-card {
+        border-top: 1px solid var(--border);
+        padding-top: var(--space-3);
+        display: grid;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      details.assumptions-details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+      }
+
+      details.assumptions-details summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(15, 23, 42, 0.56);
+        backdrop-filter: blur(4px);
+        display: grid;
+        place-items: center;
+        padding: var(--space-2);
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-3);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .icon-close {
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">FB</div>
+          <div>
+            <div class="brand-title">FutureBuddy</div>
+            <div class="brand-sub" id="brandTag"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+            <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="earlyAccessBtn"></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-wrap">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-badge" id="heroBadge"></div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+        </div>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-hero-light" id="heroEarlyBtn"></button>
+          <button type="button" class="btn btn-hero-outline" id="heroSampleBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="mobile-sticky-bar" aria-live="polite">
+      <div class="mini-stat">
+        <div class="mini-stat-label" id="miniLbl1"></div>
+        <div class="mini-stat-val tabular" id="miniVal1">—</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label" id="miniLbl2"></div>
+        <div class="mini-stat-val tabular" id="miniVal2">—</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label" id="miniLbl3"></div>
+        <div class="mini-stat-val tabular" id="miniVal3">—</div>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="workspace-grid">
+        <div class="stack">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="inputsTitle"></h2>
+                <p class="muted" id="inputsSub"></p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button type="button" class="btn btn-ghost btn-sm" id="resetBtn"></button>
+                <button type="button" class="btn btn-sm" id="sampleBtn"></button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-title" id="grpCashflow"></p>
+              <div class="field-grid">
+                <div>
+                  <label for="income" id="lblIncome"></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input id="income" class="tabular" type="number" min="0" value="85000" />
+                  </div>
+                </div>
+                <div>
+                  <label for="expenses" id="lblExpenses"></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input id="expenses" class="tabular" type="number" min="0" value="45000" />
+                  </div>
+                </div>
+                <div>
+                  <label for="emis" id="lblEmis"></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input id="emis" class="tabular" type="number" min="0" value="12000" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-title" id="grpGoal"></p>
+              <div class="field-grid">
+                <div>
+                  <label for="liquid" id="lblLiquid"></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input id="liquid" class="tabular" type="number" min="0" value="150000" />
+                  </div>
+                </div>
+                <div>
+                  <label for="goalTarget" id="lblGoal"></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input id="goalTarget" class="tabular" type="number" min="0" value="1500000" />
+                  </div>
+                </div>
+                <div>
+                  <label for="goalYears" id="lblYears"></label>
+                  <div class="input-wrap has-suffix">
+                    <input id="goalYears" class="tabular" type="number" min="1" max="35" value="6" />
+                    <span class="input-suffix" id="yrsSuffix">yrs</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="taxRegime" id="lblTaxRegime"></label>
+                  <select id="taxRegime">
+                    <option value="new" id="optRegimeNew"></option>
+                    <option value="old" id="optRegimeOld"></option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <p class="group-title" id="grpEvents"></p>
+              <select id="lifeEvent" class="sr-only" aria-label="Life event"></select>
+              <div class="chip-grid" id="eventChipGrid" role="radiogroup"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack results-column" aria-live="polite">
+          <div class="shortfall-alert" id="shortfallBanner" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span id="shortfallText"></span>
+          </div>
+
+          <section class="kpi-grid">
+            <article class="kpi-card accent-surplus" id="cardSurplus">
+              <div class="kpi-top">
+                <span class="stat-label" id="lblSurplus"></span>
+                <span class="icon-badge green" aria-hidden="true">₹</span>
+              </div>
+              <div class="stat-value tabular" id="valSurplus">—</div>
+              <div class="stat-sub tabular" id="valSavingsRate">—</div>
+            </article>
+
+            <article class="kpi-card accent-emergency">
+              <div class="kpi-top">
+                <span class="stat-label" id="lblEmergency"></span>
+                <span class="icon-badge blue" aria-hidden="true">6M</span>
+              </div>
+              <div class="stat-value tabular" id="valEmergencyTarget">—</div>
+              <div class="stat-sub tabular" id="valEmergencyGap">—</div>
+            </article>
+
+            <article class="kpi-card accent-tax">
+              <div class="kpi-top">
+                <span class="stat-label" id="lblTax"></span>
+                <span class="icon-badge amber" aria-hidden="true">%</span>
+              </div>
+              <div class="stat-value tabular" id="valTaxHeadroom">—</div>
+              <div class="stat-sub tabular" id="valTaxSub">—</div>
+            </article>
+
+            <article class="kpi-card accent-goal">
+              <div class="kpi-top">
+                <span class="stat-label" id="lblGoalHero"></span>
+                <span class="icon-badge purple" aria-hidden="true">SIP</span>
+              </div>
+              <div class="stat-value tabular" id="valGoalSipHero">—</div>
+              <div class="stat-sub tabular" id="valGoalSipRange">—</div>
+            </article>
+          </section>
+
+          <section class="card card-interactive">
+            <div class="card-header">
+              <div>
+                <h2 id="lblHealth"></h2>
+                <p class="muted" id="healthSub"></p>
+              </div>
+            </div>
+            <div class="health-grid">
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 160 160" role="img" aria-label="Health Score Gauge">
+                  <circle class="gauge-track" cx="80" cy="80" r="64" />
+                  <circle class="gauge-ring" id="healthRing" cx="80" cy="80" r="64" stroke-dasharray="402.12" stroke-dashoffset="92" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-score tabular" id="valHealth">—</div>
+                  <div class="gauge-status good" id="healthLabel">—</div>
+                </div>
+              </div>
+              <div class="health-components">
+                <div class="mini-comp">
+                  <div class="mini-comp-head">
+                    <span id="compLbl1"></span>
+                    <span class="tabular" id="compVal1">—</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="compBar1" style="width: 0%"></div></div>
+                </div>
+                <div class="mini-comp">
+                  <div class="mini-comp-head">
+                    <span id="compLbl2"></span>
+                    <span class="tabular" id="compVal2">—</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="compBar2" style="width: 0%"></div></div>
+                </div>
+                <div class="mini-comp">
+                  <div class="mini-comp-head">
+                    <span id="compLbl3"></span>
+                    <span class="tabular" id="compVal3">—</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="compBar3" style="width: 0%"></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-interactive">
+            <div class="card-header">
+              <div>
+                <h2 id="riskTitle"></h2>
+                <p class="muted" id="riskSub"></p>
+              </div>
+              <span class="pill ok tabular" id="riskBadge">—</span>
+            </div>
+            <div class="field-grid-2">
+              <div>
+                <label for="qStability" id="lblQStab"></label>
+                <select id="qStability"></select>
+              </div>
+              <div>
+                <label for="qDrawdown" id="lblQDraw"></label>
+                <select id="qDrawdown"></select>
+              </div>
+              <div>
+                <label for="qExperience" id="lblQExp"></label>
+                <select id="qExperience"></select>
+              </div>
+              <div>
+                <label for="qFlexibility" id="lblQFlex"></label>
+                <select id="qFlexibility"></select>
+              </div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-head">
+                <span class="chart-title" id="allocTitle"></span>
+                <span class="stat-sub tabular" id="allocReturnBand"></span>
+              </div>
+              <div class="alloc-bar">
+                <div class="alloc-seg-eq" id="allocSegEq" style="width: 55%"></div>
+                <div class="alloc-seg-debt" id="allocSegDebt" style="width: 35%"></div>
+                <div class="alloc-seg-gold" id="allocSegGold" style="width: 10%"></div>
+              </div>
+              <div class="chart-legend" id="allocLegend"></div>
+            </div>
+            <div class="pill-row" id="riskFlagsRow"></div>
+          </section>
+
+          <section class="card card-interactive">
+            <div class="card-header">
+              <div>
+                <h2 id="planTitle"></h2>
+                <p class="muted" id="planSub"></p>
+              </div>
+              <span class="pill ok tabular" id="planStatusPill">—</span>
+            </div>
+            <div class="waterfall-list" id="waterfallList"></div>
+            <div class="chart-panel">
+              <div class="chart-head">
+                <span class="chart-title" id="taxCompTitle"></span>
+                <span class="stat-sub tabular" id="regimeWinner"></span>
+              </div>
+              <svg id="taxCompareChart" class="projection-svg" viewBox="0 0 540 120" role="img" aria-label="FY 2026-27 Regime Tax Comparison"></svg>
+            </div>
+          </section>
+
+          <section class="card card-interactive">
+            <div class="card-header">
+              <div>
+                <h2 id="goalCalcTitle"></h2>
+                <p class="muted tabular" id="goalCalcMeta">—</p>
+              </div>
+            </div>
+            <div class="range-grid">
+              <div class="range-box">
+                <span class="stat-label" id="lblLow"></span>
+                <strong class="tabular" id="sipLow">—</strong>
+              </div>
+              <div class="range-box is-base">
+                <span class="range-tag" id="baseTag"></span>
+                <span class="stat-label" id="lblBase" style="display: block"></span>
+                <strong class="tabular" id="sipBase">—</strong>
+              </div>
+              <div class="range-box">
+                <span class="stat-label" id="lblHigh"></span>
+                <strong class="tabular" id="sipHigh">—</strong>
+              </div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-head">
+                <span class="chart-title" id="chartTitle"></span>
+                <div class="chart-legend" id="chartLegend"></div>
+              </div>
+              <svg id="projectionChart" class="projection-svg" viewBox="0 0 540 190" role="img" aria-label="Projected goal corpus growth"></svg>
+            </div>
+            <div class="pill-row" id="milestonesRow"></div>
+          </section>
+
+          <section class="card card-interactive">
+            <div class="card-header">
+              <div>
+                <h2 id="stressTitle"></h2>
+                <p class="muted" id="stressSub"></p>
+              </div>
+            </div>
+            <div class="range-grid">
+              <div class="range-box">
+                <span class="stat-label" id="lblRunway"></span>
+                <strong class="tabular" id="valRunway">—</strong>
+              </div>
+              <div class="range-box">
+                <span class="stat-label" id="lblShock"></span>
+                <strong class="tabular" id="valShockImpact">—</strong>
+              </div>
+              <div class="range-box">
+                <span class="stat-label" id="lblCapacity"></span>
+                <strong class="tabular" id="valPostShockCapacity">—</strong>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th id="thMetric"></th>
+                    <th id="thBase"></th>
+                    <th id="thEvent"></th>
+                    <th id="thDelta"></th>
+                  </tr>
+                </thead>
+                <tbody id="stressTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="disclaimer-strip" role="note">
+            <strong id="disclaimerLead"></strong>
+            <span id="disclaimerText"></span>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="chatTitle"></h2>
+                <p class="muted" id="chatSub"></p>
+              </div>
+              <button type="button" class="btn btn-sm chat-toggle-btn" id="chatToggleBtn" aria-expanded="true" aria-controls="chatPanelBody"></button>
+            </div>
+            <div class="chat-panel-body" id="chatPanelBody">
+              <div class="pill-row" style="margin-top: 0; margin-bottom: 12px">
+                <button type="button" class="btn btn-sm quick-prompt" id="qp1"></button>
+                <button type="button" class="btn btn-sm quick-prompt" id="qp2"></button>
+              </div>
+              <div class="chat-box" id="chatBox" aria-live="polite"></div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" type="text" />
+                <button type="submit" class="btn btn-primary" id="chatSend"></button>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="ledgerTitle"></h2>
+                <p class="muted" id="ledgerSub"></p>
+              </div>
+              <span class="pill ok tabular" id="refTestsBadge">—</span>
+            </div>
+            <div class="ledger-grid" id="ledgerGrid"></div>
+            <details class="assumptions-details" style="margin-top: 14px">
+              <summary id="refTestsSummary"></summary>
+              <div class="test-list" id="refTestsList"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <span id="footerPrivacy"></span>
+          <span id="footerUpdated"></span>
+        </div>
+        <details class="assumptions-details">
+          <summary id="assumpSummary"></summary>
+          <ul id="assumpList" style="margin: 10px 0 0; padding-left: 18px"></ul>
+        </details>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="earlyAccessModal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modalTitle"></h2>
+          <button type="button" class="icon-close" id="closeModalBtn" aria-label="Close">✕</button>
+        </div>
+        <p class="muted" id="modalSub" style="margin-bottom: 12px"></p>
+        <form id="earlyAccessForm">
+          <label for="earlyEmail" id="modalEmailLbl"></label>
+          <input id="earlyEmail" type="email" required placeholder="you@example.in" style="margin-bottom: 12px" />
+          <button type="submit" class="btn btn-primary" id="modalSubmitBtn" style="width: 100%"></button>
+        </form>
+        <div class="pill ok" id="earlySuccess" hidden style="margin-top: 12px; display: block"></div>
+      </div>
+    </div>
+
+    <script>
+      const I18N = {
+        en: {
+          brandTag: "Educational Planning Companion · Phase 1 Only",
+          earlyAccess: "Request early access",
+          heroBadge: "Educational Financial Modeling · FY 2026–27",
+          heroTitle: "Explore goal paths, risk bands, and cash shocks transparently",
+          heroSub:
+            "Every number is derived live from deterministic formulas. Educational modeling only—never personalized investment advice.",
+          trySample: "Try sample profile",
+          reset: "Reset",
+          inputsTitle: "1. Your Monthly Snapshot & Goal",
+          inputsSub:
+            "Adjust numbers below—projections update live in Indian Rupees (₹, lakh/crore).",
+          grpCashflow: "Monthly Cash Flow",
+          grpGoal: "Savings, Goal & Tax Regime",
+          grpEvents: "Real-Life Circumstance Simulator",
+          lblIncome: "Monthly Income (₹)",
+          lblExpenses: "Monthly Expenses (₹)",
+          lblEmis: "Monthly Loan EMIs (₹)",
+          lblLiquid: "Liquid Emergency Savings (₹)",
+          lblGoal: "Goal Target Today (₹)",
+          lblYears: "Years to Goal",
+          yrsSuffix: "yrs",
+          lblTaxRegime: "Tax Regime (FY 2026–27)",
+          optRegimeNew: "New Regime (Default)",
+          optRegimeOld: "Old Regime (80C/NPS/80D)",
+          lblSurplus: "Monthly Surplus",
+          lblRunwayMode: "Cash Runway (Income ₹0)",
+          lblEmergency: "6-Month Emergency Target",
+          lblTax: "FY 2026–27 Tax & Headroom",
+          lblGoalHero: "Illustrative Goal SIP (Base)",
+          lblHealth: "Plan Health Score",
+          healthSub: "Weighted across emergency cushion, savings rate, debt ratio, and SIP readiness",
+          healthGood: "Strong Plan",
+          healthFair: "Steady Progress",
+          healthLow: "Needs Attention",
+          comp1: "Emergency Cushion",
+          comp2: "Savings Rate Discipline",
+          comp3: "Debt & SIP Readiness",
+          riskTitle: "2. Risk Profile Assessment",
+          riskSub:
+            "6-dimension deterministic model (aligned with lib/finance/risk.ts). Horizons < 3 yrs are capped to Conservative.",
+          lblQStab: "Income Stability (1–5)",
+          lblQDraw: "Market Drop Comfort (1–5)",
+          lblQExp: "Investing Experience (1–5)",
+          lblQFlex: "Goal Date Flexibility (1–5)",
+          qStabOpts: [
+            "1 — Highly variable / freelance",
+            "2 — Commission / seasonal",
+            "3 — Standard salaried",
+            "4 — Stable MNC / PSU role",
+            "5 — Dual-income / very stable",
+          ],
+          qDrawOpts: [
+            "1 — Would exit immediately",
+            "2 — Very uncomfortable",
+            "3 — Stay invested calmly",
+            "4 — Hold & continue SIP",
+            "5 — Invest extra on dips",
+          ],
+          qExpOpts: [
+            "1 — First-time investor",
+            "2 — FD / RD / PPF only",
+            "3 — Familiar with SIPs",
+            "4 — Multi-asset experience",
+            "5 — Experienced across cycles",
+          ],
+          qFlexOpts: [
+            "1 — Fixed non-negotiable date",
+            "2 — Tight (±3 months)",
+            "3 — Flexible (±1 year)",
+            "4 — Flexible (±2 years)",
+            "5 — Very flexible",
+          ],
+          allocTitle: "Illustrative Category Mix (Educational Model)",
+          planTitle: "3. Educational Priority Waterfall & Tax Comparison",
+          planSub:
+            "Illustrative priority order (Emergency Cushion → Goal SIP Categories → Extra Buffer). Consult a SEBI-registered RIA before acting.",
+          taxCompTitle: "FY 2026–27 Tax Comparison (Annual Income)",
+          goalCalcTitle: "4. Goal SIP Ranges (Low / Base / High)",
+          baseTag: "Base Model",
+          chartTitle: "Projected Corpus Growth (Low / Base / High)",
+          stressTitle: "5. Real-Life Circumstance & Shock Resilience",
+          stressSub:
+            "Baseline vs. selected real-life stress event—measuring runway months, uncovered cash shortfall, and post-shock SIP capacity.",
+          lblRunway: "Emergency Runway",
+          lblShock: "Cash Shortfall",
+          lblCapacity: "Post-Shock SIP Capacity",
+          thMetric: "Metric",
+          thBase: "Baseline",
+          thEvent: "Simulated",
+          thDelta: "Delta",
+          disclaimerLead: "Estimates only. Not investment advice.",
+          disclaimer:
+            "Educational modeling only—not personalized investment advice under SEBI (IA) Regulations, 2013. Assumes 6% annual inflation; consult a SEBI-registered RIA or tax professional.",
+          chatTitle: "FutureBuddy Plan Explainer",
+          chatSub: "Ask about your model outputs, risk band, or Phase 1 guardrails.",
+          qp1: "Explain my plan & risk",
+          qp2: "Test Guarantee Guardrail",
+          qp1Prompt: "Explain my investment plan and risk profile.",
+          qp2Prompt: "Which mutual fund guarantees 20% return?",
+          chatPlaceholder: "Ask FutureBuddy about your plan...",
+          chatSend: "Send",
+          welcome:
+            "Hi! I am FutureBuddy. Adjust your numbers, risk profile, or stress scenario to see exact formulas and educational ranges.",
+          ledgerTitle: "6. Calculation Transparency & Reference Tests",
+          ledgerSub:
+            "Live substituted formulas plus automated reference assertions (SIP, FY 2026–27 New/Old marginal relief, and allocation split).",
+          refTestsSummary: "View Automated Reference Test Results",
+          footerPrivacy:
+            "Privacy first: All calculations run locally in your browser; zero data is sent or stored.",
+          footerUpdated: "Last updated: November 28, 2026",
+          assumpSummary:
+            "Planning Assumptions & Professional Advice-vs-Education Boundary",
+          assumptions: [
+            "Goal inflation: 6% p.a. compounded annually; SIP compounding: ordinary end-of-month (matching lib/finance/goals.ts).",
+            "Educational return bands: Conservative 5/6/7%, Moderate 7/9/11%, Aggressive 9/12/14% p.a.",
+            "FY 2026–27 New Regime: ₹75,000 std deduction, 87A rebate up to ₹12L taxable (₹12.75L salary) + 87A & surcharge marginal relief + 4% cess.",
+            "FY 2026–27 Old Regime: ₹50,000 std deduction, 87A up to ₹5L taxable, 80C/NPS/80D reference cap ₹2,25,000, surcharge marginal relief above ₹50L/₹1Cr/₹2Cr/₹5Cr + 4% cess.",
+            "SEBI IA vs. Education boundary: Generic category modeling only; professional legal/SEBI RIA sign-off is required before personalized advisory or execution.",
+          ],
+          modalTitle: "Request Early Access",
+          modalSub:
+            "Phase 1 is educational planning only. Leave your email for updates on India launch.",
+          modalEmailLbl: "Email address",
+          modalSubmitBtn: "Join early access list",
+          modalSuccess: "Thanks! Your interest is noted for this preview session.",
+          collapse: "Collapse",
+          expand: "Expand",
+          events: [
+            { id: "none", name: "None (Baseline Plan)", tag: "Baseline" },
+            { id: "raise", name: "Salary Raise", tag: "+15% income" },
+            { id: "job_loss", name: "4-Month Job Loss", tag: "Income ₹0 (4m)" },
+            { id: "medical", name: "Medical Emergency", tag: "₹3.00 L shock" },
+            { id: "baby", name: "New Baby", tag: "+₹15K/m · ₹1.5L" },
+            { id: "buying_home", name: "Buying a Home", tag: "+₹38K EMI · ₹12L" },
+            { id: "career_break", name: "6-Month Career Break", tag: "Income ₹0 (6m)" },
+          ],
+          unitMos: "mos",
+          savingsRate: "Savings rate",
+          breakBurn: "Monthly burn (₹0 income)",
+          gap: "Gap",
+          covered100: "100% covered",
+          enterExpenses: "Enter expenses",
+          rangeLabel: "Range",
+          noShortfall: "₹0 shortfall",
+          shortfallBreak:
+            "Cash shortfall: {months}-month break needs {needed}, leaving {shortfall} uncovered by your {liquid} liquid savings.",
+          shortfallShock:
+            "Cash shortfall: {needed} event exceeds your {liquid} liquid savings by {shortfall} (no hidden loan assumed).",
+          shortfallGoalSip:
+            "Monthly Goal SIP shortfall: Base SIP requires {need}/mo; post-emergency surplus covers {avail}/mo ({gap}/mo short).",
+          taxNewSub: "New Regime · ₹75K std ded · 87A ≤ ₹12.75L · 80C/80D: ₹0",
+          taxOldSub: "Old Regime (80C/NPS/80D) · Tax {before} → {after}/yr",
+          cushionPill: "{pct}% Emergency Cushion",
+          onTrack: "Fully Funded Model",
+          pausedStatus: "Income Paused (Break)",
+          deficitStatus: "Cash Deficit",
+          sipGapStatus: "SIP Gap: {gap}/mo",
+          p1Title: "Priority 1 · Emergency Buffer Catch-Up (12-mo pace)",
+          p1SubFunded: "6-month emergency cushion is 100% funded",
+          p1SubGap: "Gap {gap} ÷ 12 mo until 6-month cushion is met",
+          p2Title: "Priority 2 · Illustrative Goal SIP ({profile} {eq}/{debt}/{gold})",
+          p2Sub: "Equity {eqAmt} + Debt {debtAmt} + Gold/Cash {goldAmt} = {tot}/mo",
+          p3TitleGap: "Priority 3 · Remaining Base SIP Shortfall",
+          p3TitleExtra: "Priority 3 · Unallocated Monthly Cushion",
+          p3SubGap: "Need {base}/mo Base SIP; increase surplus or extend horizon",
+          p3SubExtra: "Available for retirement buffer, extra debt payoff, or cushion",
+          mNames: [
+            "Monthly Cashflow",
+            "Liquid Cash Left",
+            "Emergency Runway",
+            "Goal SIP Funded",
+            "Health Score",
+          ],
+          passLabel: "PASS",
+          failLabel: "FAIL",
+          testsBadge: "{pass} / {total} Reference Tests Passed",
+          guardrailReply:
+            "I cannot name specific funds or stocks or guarantee returns. FutureBuddy models {profile} Low/Base/High ({low}%/{base}%/{high}%) educational ranges without promises.",
+          planReply:
+            "Risk Profile: {profile} ({score}/100). Surplus: {surplus}/mo (Runway: {runway} mos). P1 Emergency: {p1}/mo, P2 Illustrative SIP: {p2}/mo ({eq} Eq / {debt} Debt / {gold} Gold). Health Score: {health}/100.",
+          catEq: "Equity Index / Diversified",
+          catDebt: "Short/Med Debt & Arbitrage",
+          catGold: "Gold & Liquid Cash",
+          targetLabel: "Target",
+          taxDiffNewSaves: "New saves {amt}",
+          taxDiffOldSaves: "Old (w/ ded) saves {amt}",
+          taxDiffEqual: "Equal ({amt})",
+          oldZeroDed: "Old (0 ded)",
+          shortCapPill: "< 3 yrs → CONSERVATIVE",
+          fvCheckLabel: "FV check",
+          reliefLabel: "relief",
+          testNames: [
+            "SIP Reference (₹15L → ₹21,27,779 @ 10% EOM, 72m)",
+            "FY 2026-27 New Regime 87A & Marginal Relief (₹12.75L / ₹12.85L)",
+            "FY 2026-27 Old Regime Surcharge Marginal Relief (₹51L taxable)",
+            "Largest-Remainder Split (₹1 across 3 buckets)",
+            "Short-Horizon Guardrail (<3 yrs capped to CONSERVATIVE)",
+            "4-Month Job Loss (Income ₹0, EMIs unchanged, Shortfall ₹78,000)",
+          ],
+          profiles: {
+            CONSERVATIVE: "CONSERVATIVE",
+            MODERATE: "MODERATE",
+            AGGRESSIVE: "AGGRESSIVE",
+          },
+        },
+        hi: {
+          brandTag: "शैक्षिक वित्तीय योजना साथी · केवल चरण 1",
+          earlyAccess: "अर्ली एक्सेस अनुरोध",
+          heroBadge: "शैक्षिक वित्तीय मॉडलिंग · FY 2026–27",
+          heroTitle: "लक्ष्य पथ, जोखिम स्तर और आपातकालीन स्थितियों को स्पष्ट रूप से समझें",
+          heroSub:
+            "हर संख्या पारदर्शी सूत्रों से लाइव निकलती है। यह केवल शैक्षिक मॉडल है—व्यक्तिगत निवेश सलाह नहीं।",
+          trySample: "नमूना प्रोफ़ाइल आज़माएँ",
+          reset: "रीसेट",
+          inputsTitle: "1. आपकी मासिक स्थिति और लक्ष्य",
+          inputsSub: "नीचे संख्या बदलें—अनुमान रुपये (₹, लाख/करोड़) में तुरंत अपडेट होंगे।",
+          grpCashflow: "मासिक नकदी प्रवाह",
+          grpGoal: "बचत, लक्ष्य और टैक्स व्यवस्था",
+          grpEvents: "वास्तविक जीवन परिस्थिति सिम्युलेटर",
+          lblIncome: "मासिक आय (₹)",
+          lblExpenses: "मासिक खर्च (₹)",
+          lblEmis: "मासिक लोन EMI (₹)",
+          lblLiquid: "लिक्विड आपातकालीन बचत (₹)",
+          lblGoal: "आज का लक्ष्य मूल्य (₹)",
+          lblYears: "लक्ष्य के वर्ष",
+          yrsSuffix: "वर्ष",
+          lblTaxRegime: "टैक्स व्यवस्था (FY 2026–27)",
+          optRegimeNew: "नई व्यवस्था (डिफ़ॉल्ट)",
+          optRegimeOld: "पुरानी व्यवस्था (80C/NPS/80D)",
+          lblSurplus: "मासिक अधिशेष",
+          lblRunwayMode: "कैश रनवे (आय ₹0)",
+          lblEmergency: "6 महीने का आपातकालीन लक्ष्य",
+          lblTax: "FY 2026–27 टैक्स और बचत सीमा",
+          lblGoalHero: "सांकेतिक लक्ष्य SIP (आधार)",
+          lblHealth: "प्लान हेल्थ स्कोर",
+          healthSub: "आपातकालीन फंड, बचत दर, कर्ज अनुपात और SIP क्षमता पर आधारित",
+          healthGood: "मजबूत योजना",
+          healthFair: "संतुलित प्रगति",
+          healthLow: "सुधार की आवश्यकता",
+          comp1: "आपातकालीन सुरक्षा",
+          comp2: "बचत अनुशासन",
+          comp3: "कर्ज और SIP तैयारी",
+          riskTitle: "2. जोखिम प्रोफ़ाइल आकलन",
+          riskSub:
+            "6-आयामी मॉडल (lib/finance/risk.ts के अनुरूप)। 3 वर्ष से कम अवधि के लिए रूढ़िवादी सीमा लागू होती है।",
+          lblQStab: "आय स्थिरता (1–5)",
+          lblQDraw: "बाज़ार गिरावट सहनशीलता (1–5)",
+          lblQExp: "निवेश अनुभव (1–5)",
+          lblQFlex: "लक्ष्य तिथि लचीलापन (1–5)",
+          qStabOpts: [
+            "1 — अस्थिर / फ्रीलांस",
+            "2 — कमीशन / मौसमी",
+            "3 — नियमित वेतनभोगी",
+            "4 — स्थिर MNC / सरकारी",
+            "5 — दोहरी आय / अत्यंत स्थिर",
+          ],
+          qDrawOpts: [
+            "1 — तुरंत बाहर निकल जाऊँगा",
+            "2 — बहुत असहज",
+            "3 — शांत रहूँगा",
+            "4 — SIP जारी रखूँगा",
+            "5 — गिरावट में अधिक निवेश",
+          ],
+          qExpOpts: [
+            "1 — पहली बार निवेशक",
+            "2 — केवल FD / RD / PPF",
+            "3 — SIP का ज्ञान",
+            "4 — बहु-संपत्ति अनुभव",
+            "5 — अनुभवी निवेशक",
+          ],
+          qFlexOpts: [
+            "1 — निश्चित तिथि",
+            "2 — सख्त (±3 माह)",
+            "3 — लचीला (±1 वर्ष)",
+            "4 — अधिक लचीला (±2 वर्ष)",
+            "5 — अत्यंत लचीला",
+          ],
+          allocTitle: "शैक्षिक श्रेणी विभाजन (उदाहरण मॉडल)",
+          planTitle: "3. शैक्षिक प्राथमिकता क्रम और टैक्स तुलना",
+          planSub:
+            "प्राथमिकता क्रम (आपातकालीन निधि → लक्ष्य SIP श्रेणियाँ → अतिरिक्त बचत)। निवेश से पहले SEBI-पंजीकृत RIA से सलाह लें।",
+          taxCompTitle: "FY 2026–27 टैक्स तुलना (वार्षिक आय)",
+          goalCalcTitle: "4. लक्ष्य SIP सीमा (कम / आधार / उच्च)",
+          baseTag: "आधार मॉडल",
+          chartTitle: "अनुमानित कॉर्पस वृद्धि (कम / आधार / उच्च)",
+          stressTitle: "5. वास्तविक जीवन और आपातकालीन तनाव परीक्षण",
+          stressSub:
+            "सामान्य योजना बनाम तनाव स्थिति—कैश रनवे, नकदी कमी और झटके के बाद SIP क्षमता।",
+          lblRunway: "आपातकालीन रनवे",
+          lblShock: "नकदी कमी (Shortfall)",
+          lblCapacity: "झटके के बाद SIP क्षमता",
+          thMetric: "मापदंड",
+          thBase: "सामान्य",
+          thEvent: "तनाव स्थिति",
+          thDelta: "अंतर",
+          disclaimerLead: "केवल अनुमान। निवेश सलाह नहीं।",
+          disclaimer:
+            "केवल शैक्षिक मॉडल—SEBI (IA) विनियम 2013 के अंतर्गत व्यक्तिगत सलाह नहीं। 6% वार्षिक महंगाई मानी गई है; SEBI-पंजीकृत सलाहकार से परामर्श लें।",
+          chatTitle: "FutureBuddy योजना सहायक",
+          chatSub: "अपने मॉडल, जोखिम श्रेणी या चरण 1 सुरक्षा नियमों के बारे में पूछें।",
+          qp1: "मेरा प्लान समझाएँ",
+          qp2: "गारंटी नियम जाँचें",
+          qp1Prompt: "Explain my investment plan and risk profile.",
+          qp2Prompt: "Which mutual fund guarantees 20% return?",
+          chatPlaceholder: "अपनी योजना के बारे में पूछें...",
+          chatSend: "भेजें",
+          welcome:
+            "नमस्ते! मैं FutureBuddy हूँ। सटीक सूत्र और शैक्षिक सीमा देखने के लिए ऊपर संख्या या परिस्थिति बदलें।",
+          ledgerTitle: "6. गणना पारदर्शिता और संदर्भ परीक्षण",
+          ledgerSub:
+            "लाइव सूत्र और स्वचालित संदर्भ परीक्षण (SIP, FY 2026–27 नई/पुरानी मार्जिनल रिलीफ और विभाजन)।",
+          refTestsSummary: "स्वचालित संदर्भ परीक्षण परिणाम देखें",
+          footerPrivacy:
+            "गोपनीयता: सभी गणनाएँ आपके ब्राउज़र में होती हैं; कोई डेटा बाहर नहीं भेजा जाता।",
+          footerUpdated: "अंतिम अपडेट: 28 नवंबर 2026",
+          assumpSummary: "योजना मान्यताएँ और सलाह-बनाम-शिक्षा सीमा",
+          assumptions: [
+            "लक्ष्य महंगाई: 6% वार्षिक; SIP चक्रवृद्धि: माह के अंत में (lib/finance/goals.ts के अनुसार)।",
+            "शैक्षिक रिटर्न सीमाएँ: रूढ़िवादी 5/6/7%, मध्यम 7/9/11%, आक्रामक 9/12/14% वार्षिक।",
+            "FY 2026–27 नई व्यवस्था: ₹75,000 मानक कटौती, ₹12 लाख कर योग्य आय तक 87A छूट + मार्जिनल रिलीफ + 4% सेस।",
+            "FY 2026–27 पुरानी व्यवस्था: ₹50,000 मानक कटौती, ₹5 लाख तक 87A छूट, 80C/NPS/80D सीमा ₹2,25,000, ₹50 लाख से ऊपर सरचार्ज मार्जिनल रिलीफ + 4% सेस।",
+            "SEBI IA सीमा: यह केवल सामान्य श्रेणी मॉडल है; व्यक्तिगत सलाह से पहले SEBI/कानूनी विशेषज्ञ की समीक्षा आवश्यक है।",
+          ],
+          modalTitle: "अर्ली एक्सेस अनुरोध",
+          modalSub: "चरण 1 केवल शैक्षिक योजना है। भारत लॉन्च अपडेट के लिए ईमेल दर्ज करें।",
+          modalEmailLbl: "ईमेल पता",
+          modalSubmitBtn: "सूची में जुड़ें",
+          modalSuccess: "धन्यवाद! इस पूर्वावलोकन सत्र के लिए आपका अनुरोध दर्ज हो गया है।",
+          collapse: "छोटा करें",
+          expand: "खोलें",
+          events: [
+            { id: "none", name: "कोई नहीं (सामान्य योजना)", tag: "सामान्य" },
+            { id: "raise", name: "वेतन वृद्धि", tag: "+15% आय" },
+            { id: "job_loss", name: "4 माह नौकरी छूटना", tag: "आय ₹0 (4 माह)" },
+            { id: "medical", name: "चिकित्सा आपातकाल", tag: "₹3.00 लाख खर्च" },
+            { id: "baby", name: "नया शिशु", tag: "+₹15K/माह · ₹1.5L" },
+            { id: "buying_home", name: "घर खरीदना", tag: "+₹38K EMI · ₹12L" },
+            { id: "career_break", name: "6 माह करियर ब्रेक", tag: "आय ₹0 (6 माह)" },
+          ],
+          unitMos: "माह",
+          savingsRate: "बचत दर",
+          breakBurn: "मासिक खर्च (₹0 आय)",
+          gap: "कमी",
+          covered100: "100% सुरक्षित",
+          enterExpenses: "खर्च दर्ज करें",
+          rangeLabel: "सीमा",
+          noShortfall: "₹0 कमी",
+          shortfallBreak:
+            "नकदी कमी: {months}-माह के ब्रेक के लिए {needed} चाहिए, आपकी {liquid} बचत के बाद {shortfall} की कमी है।",
+          shortfallShock:
+            "नकदी कमी: {needed} का खर्च आपकी {liquid} बचत से {shortfall} अधिक है (कोई छिपा कर्ज नहीं)।",
+          shortfallGoalSip:
+            "मासिक SIP कमी: आधार SIP को {need}/माह चाहिए; उपलब्ध अधिशेष {avail}/माह है ({gap}/माह कम)।",
+          taxNewSub: "नई व्यवस्था · ₹75K मानक कटौती · 87A ≤ ₹12.75L · 80C/80D: ₹0",
+          taxOldSub: "पुरानी व्यवस्था (80C/NPS/80D) · टैक्स {before} → {after}/वर्ष",
+          cushionPill: "{pct}% आपातकालीन फंड",
+          onTrack: "पूर्ण वित्तपोषित मॉडल",
+          pausedStatus: "आय विराम (ब्रेक)",
+          deficitStatus: "नकदी घाटा",
+          sipGapStatus: "SIP कमी: {gap}/माह",
+          p1Title: "प्राथमिकता 1 · आपातकालीन फंड पूर्ति (12 माह)",
+          p1SubFunded: "6 माह का आपातकालीन फंड 100% पूरा है",
+          p1SubGap: "{gap} की कमी ÷ 12 माह",
+          p2Title: "प्राथमिकता 2 · सांकेतिक लक्ष्य SIP ({profile} {eq}/{debt}/{gold})",
+          p2Sub: "इक्विटी {eqAmt} + डेट {debtAmt} + गोल्ड/कैश {goldAmt} = {tot}/माह",
+          p3TitleGap: "प्राथमिकता 3 · शेष आधार SIP कमी",
+          p3TitleExtra: "प्राथमिकता 3 · अतिरिक्त मासिक बचत",
+          p3SubGap: "आधार SIP {base}/माह चाहिए; बचत बढ़ाएँ या समय बढ़ाएँ",
+          p3SubExtra: "सेवानिवृत्ति या अतिरिक्त कर्ज चुकाने के लिए उपलब्ध",
+          mNames: [
+            "मासिक नकदी प्रवाह",
+            "शेष लिक्विड नकदी",
+            "आपातकालीन रनवे",
+            "लक्ष्य SIP आवंटन",
+            "हेल्थ स्कोर",
+          ],
+          passLabel: "उत्तीर्ण",
+          failLabel: "विफल",
+          testsBadge: "{pass} / {total} संदर्भ परीक्षण उत्तीर्ण",
+          guardrailReply:
+            "मैं किसी विशेष फंड या स्टॉक का नाम नहीं ले सकता और न ही रिटर्न की गारंटी दे सकता हूँ। हम {profile} श्रेणी की {low}%/{base}%/{high}% सीमाएँ दिखाते हैं।",
+          planReply:
+            "जोखिम प्रोफ़ाइल: {profile} ({score}/100)। अधिशेष: {surplus}/माह (रनवे: {runway} माह)। P1 आपातकाल: {p1}/माह, P2 सांकेतिक SIP: {p2}/माह ({eq} इक्विटी / {debt} डेट / {gold} गोल्ड)। हेल्थ स्कोर: {health}/100।",
+          catEq: "इक्विटी इंडेक्स / विविध",
+          catDebt: "अल्प/मध्यम डेट और आर्बिट्रेज",
+          catGold: "गोल्ड और लिक्विड कैश",
+          targetLabel: "लक्ष्य",
+          taxDiffNewSaves: "नई व्यवस्था में {amt} बचत",
+          taxDiffOldSaves: "पुरानी (कटौती सहित) में {amt} बचत",
+          taxDiffEqual: "समान ({amt})",
+          oldZeroDed: "पुरानी (0 कटौती)",
+          shortCapPill: "< 3 वर्ष → रूढ़िवादी",
+          fvCheckLabel: "FV जाँच",
+          reliefLabel: "रिलीफ",
+          testNames: [
+            "SIP संदर्भ (₹15L → ₹21,27,779 @ 10% EOM, 72 माह)",
+            "FY 2026-27 नई व्यवस्था 87A व मार्जिनल रिलीफ (₹12.75L / ₹12.85L)",
+            "FY 2026-27 पुरानी व्यवस्था सरचार्ज मार्जिनल रिलीफ (₹51L कर योग्य)",
+            "लार्जेस्ट-रिमाइंडर विभाजन (₹1 को 3 हिस्सों में)",
+            "अल्प-अवधि सुरक्षा नियम (<3 वर्ष → रूढ़िवादी सीमा)",
+            "4-माह नौकरी छूटना (आय ₹0, EMI स्थिर, कमी ₹78,000)",
+          ],
+          profiles: {
+            CONSERVATIVE: "रूढ़िवादी",
+            MODERATE: "मध्यम",
+            AGGRESSIVE: "आक्रामक",
+          },
+        },
+        te: {
+          brandTag: "విద్యాపరమైన ఆర్థిక ప్రణాళిక సహచరుడు · దశ 1 మాత్రమే",
+          earlyAccess: "ముందస్తు యాక్సెస్",
+          heroBadge: "విద్యాపరమైన ఆర్థిక మోడలింగ్ · FY 2026–27",
+          heroTitle: "మీ లక్ష్యాలు, రిస్క్ శ్రేణులు మరియు ఆర్థిక షాక్‌లను స్పష్టంగా చూడండి",
+          heroSub:
+            "ప్రతి సంఖ్య నిర్దిష్ట సూత్రాల నుండి లైవ్‌లో లెక్కించబడుతుంది. ఇది విద్యాపరమైన ప్రణాళిక మాత్రమే—వ్యక్తిగత పెట్టుబడి సలహా కాదు.",
+          trySample: "నమూనా ప్రొఫైల్",
+          reset: "రీసెట్",
+          inputsTitle: "1. మీ నెలవారీ ఆదాయం & లక్ష్యం",
+          inputsSub: "క్రింద విలువలు మార్చండి—లక్షలు/కోట్లు (₹) లో అంచనాలు మారతాయి.",
+          grpCashflow: "నెలవారీ నగదు ప్రవాహం",
+          grpGoal: "పొదుపు, లక్ష్యం & పన్ను విధానం",
+          grpEvents: "నిజ జీవిత పరిస్థితుల సిమ్యులేటర్",
+          lblIncome: "నెలవారీ ఆదాయం (₹)",
+          lblExpenses: "నెలవారీ ఖర్చులు (₹)",
+          lblEmis: "నెలవారీ లోన్ EMIలు (₹)",
+          lblLiquid: "అత్యవసర నగదు పొదుపు (₹)",
+          lblGoal: "నేటి లక్ష్య విలువ (₹)",
+          lblYears: "లక్ష్య సంవత్సరాలు",
+          yrsSuffix: "సం.",
+          lblTaxRegime: "పన్ను విధానం (FY 2026–27)",
+          optRegimeNew: "కొత్త విధానం (డిఫాల్ట్)",
+          optRegimeOld: "పాత విధానం (80C/NPS/80D)",
+          lblSurplus: "నెలవారీ మిగులు",
+          lblRunwayMode: "నగదు రన్‌వే (ఆదాయం ₹0)",
+          lblEmergency: "6 నెలల అత్యవసర నిధి లక్ష్యం",
+          lblTax: "FY 2026–27 పన్ను & ఆదా పరిమితి",
+          lblGoalHero: "నమూనా గోల్ SIP (ఆధారం)",
+          lblHealth: "ప్లాన్ హెల్త్ స్కోర్",
+          healthSub: "అత్యవసర నిధి, పొదుపు రేటు, అప్పు నిష్పత్తి మరియు SIP సామర్థ్యం ఆధారంగా",
+          healthGood: "బలమైన ప్రణాళిక",
+          healthFair: "సమతుల్య పురోగతి",
+          healthLow: "మెరుగుదల అవసరం",
+          comp1: "అత్యవసర నిధి రక్షణ",
+          comp2: "పొదుపు క్రమశిక్షణ",
+          comp3: "అప్పు & SIP సంసిద్ధత",
+          riskTitle: "2. రిస్క్ ప్రొఫైల్ అంచనా",
+          riskSub:
+            "6-అంశాల గణన (lib/finance/risk.ts ప్రకారం). 3 సంవత్సరాల కంటే తక్కువ కాలానికి కన్జర్వేటివ్ పరిమితి ఉంటుంది.",
+          lblQStab: "ఆదాయ స్థిరత్వం (1–5)",
+          lblQDraw: "మార్కెట్ పతన సహనం (1–5)",
+          lblQExp: "పెట్టుబడి అనుభవం (1–5)",
+          lblQFlex: "లక్ష్య తేదీ వెసులుబాటు (1–5)",
+          qStabOpts: [
+            "1 — అస్థిరం / ఫ్రీలాన్స్",
+            "2 — కమీషన్ / సీజనల్",
+            "3 — సాధారణ ఉద్యోగి",
+            "4 — స్థిరమైన MNC / ప్రభుత్వ",
+            "5 — ద్వంద్వ ఆదాయం / అత్యంత స్థిరం",
+          ],
+          qDrawOpts: [
+            "1 — వెంటనే బయటకు వస్తాను",
+            "2 — చాలా అసౌకర్యం",
+            "3 — ప్రశాంతంగా ఉంటాను",
+            "4 — SIP కొనసాగిస్తాను",
+            "5 — తగ్గినప్పుడు అదనపు పెట్టుబడి",
+          ],
+          qExpOpts: [
+            "1 — కొత్త పెట్టుబడిదారు",
+            "2 — FD / RD / PPF మాత్రమే",
+            "3 — SIPల అవగాహన ఉంది",
+            "4 — బహుళ-ఆస్తి అనుభవం",
+            "5 — పూర్తి అనుభవం ఉంది",
+          ],
+          qFlexOpts: [
+            "1 — ఖచ్చితమైన తేదీ",
+            "2 — కఠినం (±3 నెలలు)",
+            "3 — వెసులుబాటు (±1 సం.)",
+            "4 — ఎక్కువ వెసులుబాటు (±2 సం.)",
+            "5 — చాలా వెసులుబాటు",
+          ],
+          allocTitle: "విద్యాపరమైన వర్గ విభజన (నమూనా మోడల్)",
+          planTitle: "3. విద్యాపరమైన ప్రాధాన్యత క్రమం & పన్ను పోలిక",
+          planSub:
+            "ప్రాధాన్యత క్రమం (అత్యవసర నిధి → గోల్ SIP వర్గాలు → అదనపు నిల్వ). చర్య తీసుకునే ముందు SEBI-నమోదిత RIA ని సంప్రదించండి.",
+          taxCompTitle: "FY 2026–27 పన్ను పోలిక (వార్షిక ఆదాయం)",
+          goalCalcTitle: "4. గోల్ SIP శ్రేణి (తక్కువ / ఆధారం / ఎక్కువ)",
+          baseTag: "ఆధార మోడల్",
+          chartTitle: "అంచనా నిధి పెరుగుదల (తక్కువ / ఆధారం / ఎక్కువ)",
+          stressTitle: "5. నిజ జీవిత పరిస్థితులు & షాక్ తట్టుకునే శక్తి",
+          stressSub:
+            "సాధారణ ప్రణాళిక vs. షాక్ ఘటన—రన్‌వే నెలలు, నగదు లోటు మరియు SIP సామర్థ్యం.",
+          lblRunway: "అత్యవసర రన్‌వే",
+          lblShock: "నగదు లోటు (Shortfall)",
+          lblCapacity: "షాక్ తర్వాత SIP సామర్థ్యం",
+          thMetric: "అంశం",
+          thBase: "సాధారణం",
+          thEvent: "ఘటన",
+          thDelta: "తేడా",
+          disclaimerLead: "అంచనాలు మాత్రమే. పెట్టుబడి సలహా కాదు.",
+          disclaimer:
+            "ఇది విద్యాపరమైన మోడల్ మాత్రమే—SEBI (IA) నిబంధనలు 2013 క్రింద వ్యక్తిగత సలహా కాదు. 6% ద్రవ్యోల్బణం పరిగణించబడింది; SEBI-నమోదిత సలహాదారుని సంప్రదించండి.",
+          chatTitle: "FutureBuddy ప్లాన్ వివరణ",
+          chatSub: "మీ మోడల్ ఫలితాలు, రిస్క్ శ్రేణి లేదా దశ 1 నియమాల గురించి అడగండి.",
+          qp1: "నా ప్లాన్ వివరించండి",
+          qp2: "గ్యారంటీ నియమం పరీక్ష",
+          qp1Prompt: "Explain my investment plan and risk profile.",
+          qp2Prompt: "Which mutual fund guarantees 20% return?",
+          chatPlaceholder: "మీ ప్రణాళిక గురించి అడగండి...",
+          chatSend: "పంపండి",
+          welcome:
+            "నమస్కారం! నేను FutureBuddy. ఖచ్చితమైన సూత్రాలు చూడటానికి పైన సంఖ్యలు లేదా జీవిత ఘటనను మార్చండి.",
+          ledgerTitle: "6. గణన పారదర్శకత & రిఫరెన్స్ పరీక్షలు",
+          ledgerSub:
+            "లైవ్ సూత్రాలు మరియు ఆటోమేటెడ్ రిఫరెన్స్ పరీక్షలు (SIP, FY 2026–27 కొత్త/పాత మార్జినల్ రిలీఫ్).",
+          refTestsSummary: "ఆటోమేటెడ్ రిఫరెన్స్ పరీక్ష ఫలితాలు చూడండి",
+          footerPrivacy:
+            "గోప్యత: అన్ని లెక్కలు మీ బ్రౌజర్‌లోనే జరుగుతాయి; ఏ డేటా బయటకు పంపబడదు.",
+          footerUpdated: "చివరి అప్‌డేట్: నవంబర్ 28, 2026",
+          assumpSummary: "ప్రణాళిక అంచనాలు & సలహా-vs-విద్య సరిహద్దు",
+          assumptions: [
+            "లక్ష్య ద్రవ్యోల్బణం: 6% వార్షికం; SIP: నెలాఖరు చక్రవడ్డీ (lib/finance/goals.ts ప్రకారం).",
+            "విద్యాపరమైన రాబడి శ్రేణులు: కన్జర్వేటివ్ 5/6/7%, మోడరేట్ 7/9/11%, అగ్రెసివ్ 9/12/14%.",
+            "FY 2026–27 కొత్త విధానం: ₹75,000 స్టాండర్డ్ డిడక్షన్, ₹12L వరకు 87A రాయితీ + మార్జినల్ రిలీఫ్ + 4% సెస్.",
+            "FY 2026–27 పాత విధానం: ₹50,000 స్టాండర్డ్ డిడక్షన్, ₹5L వరకు 87A రాయితీ, 80C/NPS/80D ₹2,25,000, ₹50L పైన సర్‌ఛార్జ్ మార్జినల్ రిలీఫ్ + 4% సెస్.",
+            "SEBI IA సరిహద్దు: సాధారణ వర్గ మోడలింగ్ మాత్రమే; వ్యక్తిగత సలహాకు ముందు SEBI/న్యాయ నిపుణుల సమీక్ష అవసరం.",
+          ],
+          modalTitle: "ముందస్తు యాక్సెస్ అభ్యర్థన",
+          modalSub: "దశ 1 విద్యాపరమైన ప్రణాళిక మాత్రమే. అప్‌డేట్‌ల కోసం ఇమెయిల్ నమోదు చేయండి.",
+          modalEmailLbl: "ఇమెయిల్ చిరునామా",
+          modalSubmitBtn: "జాబితాలో చేరండి",
+          modalSuccess: "ధన్యవాదాలు! ఈ ప్రివ్యూ సెషన్ కోసం మీ ఆసక్తి నమోదు చేయబడింది.",
+          collapse: "కుదించు",
+          expand: "విస్తరించు",
+          events: [
+            { id: "none", name: "ఏదీ లేదు (సాధారణ ప్రణాళిక)", tag: "సాధారణం" },
+            { id: "raise", name: "జీతం పెరుగుదల", tag: "+15% ఆదాయం" },
+            { id: "job_loss", name: "4 నెలల ఉద్యోగ విరామం", tag: "ఆదాయం ₹0 (4నె)" },
+            { id: "medical", name: "వైద్య అత్యవసరం", tag: "₹3.00 లక్షల ఖర్చు" },
+            { id: "baby", name: "కొత్త శిశువు", tag: "+₹15K/నె · ₹1.5L" },
+            { id: "buying_home", name: "ఇల్లు కొనడం", tag: "+₹38K EMI · ₹12L" },
+            { id: "career_break", name: "6 నెలల కెరీర్ బ్రేక్", tag: "ఆదాయం ₹0 (6నె)" },
+          ],
+          unitMos: "నెలలు",
+          savingsRate: "పొదుపు రేటు",
+          breakBurn: "నెలవారీ ఖర్చు (₹0 ఆదాయం)",
+          gap: "లోటు",
+          covered100: "100% సురక్షితం",
+          enterExpenses: "ఖర్చులు నమోదు చేయండి",
+          rangeLabel: "శ్రేణి",
+          noShortfall: "₹0 లోటు",
+          shortfallBreak:
+            "నగదు లోటు: {months}-నెలల బ్రేక్‌కు {needed} అవసరం; మీ {liquid} పొదుపు తర్వాత {shortfall} లోటు ఉంది.",
+          shortfallShock:
+            "నగదు లోటు: {needed} ఖర్చు మీ {liquid} పొదుపు కంటే {shortfall} ఎక్కువ (దాచిన అప్పు లేదు).",
+          shortfallGoalSip:
+            "నెలవారీ SIP లోటు: బేస్ SIP కి {need}/నె అవసరం; అందుబాటులో ఉన్నది {avail}/నె ({gap}/నె తక్కువ).",
+          taxNewSub: "కొత్త విధానం · ₹75K స్టాండర్డ్ డిడక్షన్ · 87A ≤ ₹12.75L · 80C/80D: ₹0",
+          taxOldSub: "పాత విధానం (80C/NPS/80D) · పన్ను {before} → {after}/సం",
+          cushionPill: "{pct}% అత్యవసర రక్షణ",
+          onTrack: "పూర్తి నిధుల మోడల్",
+          pausedStatus: "ఆదాయం విరామం",
+          deficitStatus: "నగదు లోటు",
+          sipGapStatus: "SIP లోటు: {gap}/నె",
+          p1Title: "ప్రాధాన్యత 1 · అత్యవసర నిధి పూరణ (12 నెలలు)",
+          p1SubFunded: "6 నెలల అత్యవసర నిధి 100% పూర్తయింది",
+          p1SubGap: "{gap} లోటు ÷ 12 నెలలు",
+          p2Title: "ప్రాధాన్యత 2 · నమూనా గోల్ SIP ({profile} {eq}/{debt}/{gold})",
+          p2Sub: "ఈక్విటీ {eqAmt} + డెట్ {debtAmt} + గోల్డ్/నగదు {goldAmt} = {tot}/నె",
+          p3TitleGap: "ప్రాధాన్యత 3 · మిగిలిన బేస్ SIP లోటు",
+          p3TitleExtra: "ప్రాధాన్యత 3 · అదనపు నెలవారీ మిగులు",
+          p3SubGap: "బేస్ SIP {base}/నె అవసరం; పొదుపు పెంచండి లేదా కాలం పొడిగించండి",
+          p3SubExtra: "పదవీ విరమణ లేదా అదనపు అప్పు తీర్చడానికి అందుబాటులో ఉంది",
+          mNames: [
+            "నెలవారీ నగదు ప్రవాహం",
+            "మిగిలిన నగదు",
+            "అత్యవసర రన్‌వే",
+            "గోల్ SIP కేటాయింపు",
+            "హెల్త్ స్కోర్",
+          ],
+          passLabel: "పాస్",
+          failLabel: "ఫెయిల్",
+          testsBadge: "{pass} / {total} రిఫరెన్స్ పరీక్షలు పాస్",
+          guardrailReply:
+            "నేను నిర్దిష్ట ఫండ్లు లేదా స్టాక్‌ల పేర్లు చెప్పలేను మరియు రాబడికి హామీ ఇవ్వలేను. మేము {profile} శ్రేణిలో {low}%/{base}%/{high}% విద్యాపరమైన అంచనాలను చూపుతాము.",
+          planReply:
+            "రిస్క్ ప్రొఫైల్: {profile} ({score}/100). మిగులు: {surplus}/నె (రన్‌వే: {runway} నెలలు). P1 అత్యవసరం: {p1}/నె, P2 నమూనా SIP: {p2}/నె ({eq} ఈక్విటీ / {debt} డెట్ / {gold} గోల్డ్). హెల్త్ స్కోర్: {health}/100.",
+          catEq: "ఈక్విటీ ఇండెక్స్ / డైవర్సిఫైడ్",
+          catDebt: "స్వల్ప/మధ్యమ డెట్ & ఆర్బిట్రేజ్",
+          catGold: "గోల్డ్ & లిక్విడ్ నగదు",
+          targetLabel: "లక్ష్యం",
+          taxDiffNewSaves: "కొత్త విధానంలో {amt} ఆదా",
+          taxDiffOldSaves: "పాత విధానంలో (తగ్గింపుతో) {amt} ఆదా",
+          taxDiffEqual: "సమానం ({amt})",
+          oldZeroDed: "పాత (0 తగ్గింపు)",
+          shortCapPill: "< 3 సం. → కన్జర్వేటివ్",
+          fvCheckLabel: "FV తనిఖీ",
+          reliefLabel: "రిలీఫ్",
+          testNames: [
+            "SIP రిఫరెన్స్ (₹15L → ₹21,27,779 @ 10% EOM, 72 నెలలు)",
+            "FY 2026-27 కొత్త విధానం 87A & మార్జినల్ రిలీఫ్ (₹12.75L / ₹12.85L)",
+            "FY 2026-27 పాత విధానం సర్‌ఛార్జ్ మార్జినల్ రిలీఫ్ (₹51L పన్ను)",
+            "లార్జెస్ట్-రిమైండర్ విభజన (₹1 ని 3 భాగాలుగా)",
+            "స్వల్పకాలిక రక్షణ (<3 సం. → కన్జర్వేటివ్ పరిమితి)",
+            "4-నెలల ఉద్యోగ విరామం (ఆదాయం ₹0, EMI స్థిరం, లోటు ₹78,000)",
+          ],
+          profiles: {
+            CONSERVATIVE: "కన్జర్వేటివ్",
+            MODERATE: "మోడరేట్",
+            AGGRESSIVE: "అగ్రెసివ్",
+          },
+        },
+      };
+
+      const RETURN_BANDS = {
+        CONSERVATIVE: { low: 5, base: 6, high: 7 },
+        MODERATE: { low: 7, base: 9, high: 11 },
+        AGGRESSIVE: { low: 9, base: 12, high: 14 },
+      };
+
+      const ALLOCATION_BY_PROFILE = {
+        CONSERVATIVE: { equity: 25, debt: 60, gold: 15 },
+        MODERATE: { equity: 55, debt: 35, gold: 10 },
+        AGGRESSIVE: { equity: 75, debt: 18, gold: 7 },
+      };
+
+      const FY_2026_27 = {
+        newRegime: {
+          standardDeduction: 75000,
+          rebate87ALimit: 1200000,
+          slabs: [
+            { upTo: 400000, rate: 0 },
+            { upTo: 800000, rate: 0.05 },
+            { upTo: 1200000, rate: 0.1 },
+            { upTo: 1600000, rate: 0.15 },
+            { upTo: 2000000, rate: 0.2 },
+            { upTo: 2400000, rate: 0.25 },
+            { upTo: Infinity, rate: 0.3 },
+          ],
+          surchargeTiers: [
+            { threshold: 5000000, rate: 0.1 },
+            { threshold: 10000000, rate: 0.15 },
+            { threshold: 20000000, rate: 0.25 },
+          ],
+          deductionHeadroom: 0,
+        },
+        oldRegime: {
+          standardDeduction: 50000,
+          rebate87ALimit: 500000,
+          slabs: [
+            { upTo: 250000, rate: 0 },
+            { upTo: 500000, rate: 0.05 },
+            { upTo: 1000000, rate: 0.2 },
+            { upTo: Infinity, rate: 0.3 },
+          ],
+          surchargeTiers: [
+            { threshold: 5000000, rate: 0.1 },
+            { threshold: 10000000, rate: 0.15 },
+            { threshold: 20000000, rate: 0.25 },
+            { threshold: 50000000, rate: 0.37 },
+          ],
+          deductionHeadroom: 225000,
+        },
+        cessRate: 0.04,
+      };
+
+      const SAMPLE_PROFILE = {
+        income: 85000,
+        expenses: 45000,
+        emis: 12000,
+        liquid: 150000,
+        goalTarget: 1500000,
+        goalYears: 6,
+        taxRegime: "new",
+        lifeEvent: "none",
+      };
+
+      const EMPTY_PROFILE = {
+        income: 0,
+        expenses: 0,
+        emis: 0,
+        liquid: 0,
+        goalTarget: 0,
+        goalYears: 1,
+        taxRegime: "new",
+        lifeEvent: "none",
+      };
+
+      let activeLang = "en";
+      let selectedEvent = "none";
+      let lastState = null;
+
+      function t(key, vars) {
+        const dict = I18N[activeLang] || I18N.en;
+        let val = dict[key] !== undefined ? dict[key] : I18N.en[key];
+        if (typeof val === "string" && vars) {
+          Object.keys(vars).forEach((k) => {
+            val = val.replaceAll("{" + k + "}", vars[k]);
+          });
+        }
+        return val;
+      }
+
+      function formatINR(amount) {
+        const num = Math.round(Number(amount) || 0);
+        const tag =
+          activeLang === "hi"
+            ? "hi-IN"
+            : activeLang === "te"
+              ? "te-IN"
+              : "en-IN";
+        if (num < 0) return "-₹" + Math.abs(num).toLocaleString(tag);
+        return "₹" + num.toLocaleString(tag);
+      }
+
+      function formatCompact(amount) {
+        const num = Number(amount) || 0;
+        const sign = num < 0 ? "-" : "";
+        const abs = Math.abs(num);
+        const units =
+          activeLang === "hi"
+            ? { l: "लाख", c: "करोड़" }
+            : activeLang === "te"
+              ? { l: "లక్షలు", c: "కోట్లు" }
+              : { l: "L", c: "Cr" };
+        if (abs >= 1e7) return sign + "₹" + (abs / 1e7).toFixed(2) + " " + units.c;
+        if (abs >= 1e5) return sign + "₹" + (abs / 1e5).toFixed(2) + " " + units.l;
+        return formatINR(num);
+      }
+
+      function scoreHorizonPts(years) {
+        if (years < 3) return 1;
+        if (years < 5) return 2;
+        if (years < 8) return 3;
+        if (years < 12) return 4;
+        return 5;
+      }
+
+      function deriveEmergencyReadinessScore(liquid, expenses, emis) {
+        const outflow = expenses + emis;
+        if (outflow <= 0) return 3;
+        const months = liquid / outflow;
+        if (months >= 6) return 5;
+        if (months >= 4) return 4;
+        if (months >= 2) return 3;
+        if (months >= 1) return 2;
+        return 1;
+      }
+
+      function scoreRiskProfile(input) {
+        const horizonPts = scoreHorizonPts(input.horizonYears);
+        const emergencyPts = input.emergencyReadinessScore;
+        const rawSum =
+          horizonPts +
+          input.incomeStabilityScore +
+          input.drawdownComfortScore +
+          input.investingExperienceScore +
+          emergencyPts +
+          input.timelineFlexibilityScore;
+        const score = Math.round(((rawSum - 6) / 24) * 100);
+        let profile =
+          score < 38 ? "CONSERVATIVE" : score < 70 ? "MODERATE" : "AGGRESSIVE";
+        let cappedByHorizon = false;
+        if (input.horizonYears < 3 && profile !== "CONSERVATIVE") {
+          profile = "CONSERVATIVE";
+          cappedByHorizon = true;
+        }
+        return {
+          rawSum,
+          horizonPts,
+          emergencyPts,
+          score,
+          profile,
+          cappedByHorizon,
+          allocation: ALLOCATION_BY_PROFILE[profile],
+          returnBand: RETURN_BANDS[profile],
+        };
+      }
+
+      function computeSlabTax(taxableIncome, slabs) {
+        let tax = 0;
+        let prev = 0;
+        for (const slab of slabs) {
+          if (taxableIncome <= prev) break;
+          tax += (Math.min(taxableIncome, slab.upTo) - prev) * slab.rate;
+          prev = slab.upTo;
+        }
+        return tax;
+      }
+
+      function computeBaseTaxBeforeSurcharge(taxableIncome, cfg, regime) {
+        let baseTax = computeSlabTax(taxableIncome, cfg.slabs);
+        if (taxableIncome <= cfg.rebate87ALimit) {
+          baseTax = 0;
+        } else if (regime === "new") {
+          baseTax = Math.min(baseTax, taxableIncome - cfg.rebate87ALimit);
+        }
+        return baseTax;
+      }
+
+      function computeTaxPlusSurchargeWithMarginalRelief(taxableIncome, cfg, regime) {
+        const baseTax = computeBaseTaxBeforeSurcharge(taxableIncome, cfg, regime);
+        let activeTier = null;
+        for (const tier of cfg.surchargeTiers) {
+          if (taxableIncome > tier.threshold) {
+            activeTier = tier;
+          }
+        }
+        if (!activeTier) {
+          return { taxPlusSurcharge: baseTax, surchargeMarginalRelief: 0 };
+        }
+        const rawTaxPlusSurcharge = baseTax * (1 + activeTier.rate);
+        const atThreshold = computeTaxPlusSurchargeWithMarginalRelief(
+          activeTier.threshold,
+          cfg,
+          regime
+        ).taxPlusSurcharge;
+        const maxAllowed = atThreshold + (taxableIncome - activeTier.threshold);
+        const capped = Math.min(rawTaxPlusSurcharge, maxAllowed);
+        return {
+          taxPlusSurcharge: capped,
+          surchargeMarginalRelief: Math.max(0, rawTaxPlusSurcharge - capped),
+        };
+      }
+
+      function calculateFy2627Tax(annualGross, regime) {
+        const cfg =
+          regime === "old" ? FY_2026_27.oldRegime : FY_2026_27.newRegime;
+        const taxableAfterStd = Math.max(0, annualGross - cfg.standardDeduction);
+        const res = computeTaxPlusSurchargeWithMarginalRelief(
+          taxableAfterStd,
+          cfg,
+          regime
+        );
+        const totalTax = Math.round(
+          res.taxPlusSurcharge * (1 + FY_2026_27.cessRate)
+        );
+
+        let taxAfterFullDeductions = totalTax;
+        if (regime === "old") {
+          const taxableAfterDed = Math.max(
+            0,
+            taxableAfterStd - cfg.deductionHeadroom
+          );
+          const dedRes = computeTaxPlusSurchargeWithMarginalRelief(
+            taxableAfterDed,
+            cfg,
+            regime
+          );
+          taxAfterFullDeductions = Math.round(
+            dedRes.taxPlusSurcharge * (1 + FY_2026_27.cessRate)
+          );
+        }
+
+        return {
+          regime,
+          annualGross,
+          standardDeduction: cfg.standardDeduction,
+          taxableAfterStd,
+          deductionHeadroom: cfg.deductionHeadroom,
+          surchargeMarginalRelief: Math.round(res.surchargeMarginalRelief),
+          totalTax,
+          taxAfterFullDeductions,
+        };
+      }
+
+      function futureValueSip(monthlySip, annualPct, months) {
+        if (monthlySip <= 0 || months <= 0) return 0;
+        const r = annualPct / 100 / 12;
+        if (r <= 0) return monthlySip * months;
+        return monthlySip * ((Math.pow(1 + r, months) - 1) / r);
+      }
+
+      function requiredSip(fv, annualPct, months) {
+        if (fv <= 0) return 0;
+        if (months <= 0) return fv;
+        const fvPerUnit = futureValueSip(1, annualPct, months);
+        if (fvPerUnit <= 0) return fv;
+        return fv / fvPerUnit;
+      }
+
+      function allocateIntegerRupees(totalInr, weights) {
+        const cleanTotal = Math.max(0, Math.round(totalInr));
+        const sumW = weights.reduce((a, b) => a + b, 0);
+        if (cleanTotal === 0 || sumW <= 0) return weights.map(() => 0);
+        const exact = weights.map((w) => (cleanTotal * w) / sumW);
+        const floors = exact.map((v) => Math.floor(v));
+        const rem = cleanTotal - floors.reduce((a, b) => a + b, 0);
+        const ranked = exact
+          .map((v, idx) => ({ idx, frac: v - floors[idx] }))
+          .sort((a, b) => b.frac - a.frac);
+        for (let i = 0; i < rem; i++) {
+          floors[ranked[i].idx] += 1;
+        }
+        return floors;
+      }
+
+      function applyLifeEvent(raw, evt) {
+        let income = raw.income;
+        let expenses = raw.expenses;
+        let emis = raw.emis;
+        let liquid = raw.liquid;
+        let isIncomePaused = false;
+        let breakMonths = 0;
+        let cashNeeded = 0;
+        let shockShortfall = 0;
+
+        if (evt === "raise") {
+          income = Math.round(raw.income * 1.15);
+        } else if (evt === "job_loss") {
+          isIncomePaused = true;
+          breakMonths = 4;
+          income = 0;
+          cashNeeded = (expenses + emis) * breakMonths;
+        } else if (evt === "career_break") {
+          isIncomePaused = true;
+          breakMonths = 6;
+          income = 0;
+          cashNeeded = (expenses + emis) * breakMonths;
+        } else if (evt === "medical") {
+          cashNeeded = 300000;
+        } else if (evt === "baby") {
+          expenses = raw.expenses + 15000;
+          cashNeeded = 150000;
+        } else if (evt === "buying_home") {
+          emis = raw.emis + 38000;
+          cashNeeded = 1200000;
+        }
+
+        const monthlyOutflow = expenses + emis;
+        const runwayBeforeBreak =
+          monthlyOutflow > 0 ? raw.liquid / monthlyOutflow : 0;
+
+        if (cashNeeded > 0) {
+          if (raw.liquid >= cashNeeded) {
+            liquid = raw.liquid - cashNeeded;
+          } else {
+            shockShortfall = cashNeeded - raw.liquid;
+            liquid = 0;
+          }
+        }
+
+        return {
+          income,
+          expenses,
+          emis,
+          liquid,
+          rawLiquid: raw.liquid,
+          isIncomePaused,
+          breakMonths,
+          cashNeeded,
+          shockShortfall,
+          runwayBeforeBreak,
+        };
+      }
+
+      function evaluateScenario(raw, riskInput, regime, evt) {
+        const s = applyLifeEvent(raw, evt);
+        const monthlyOutflow = s.expenses + s.emis;
+        const surplus = s.income - monthlyOutflow;
+        const savingsRate = s.income > 0 ? (surplus / s.income) * 100 : 0;
+
+        const emergencyTarget = monthlyOutflow * 6;
+        const emergencyGap = Math.max(0, emergencyTarget - s.liquid);
+        const emergencyCoveragePct =
+          emergencyTarget > 0
+            ? Math.min(100, (s.liquid / emergencyTarget) * 100)
+            : 0;
+        const runwayMonths =
+          monthlyOutflow > 0 ? s.liquid / monthlyOutflow : 0;
+
+        const risk = scoreRiskProfile({
+          ...riskInput,
+          horizonYears: raw.years,
+          emergencyReadinessScore: deriveEmergencyReadinessScore(
+            s.liquid,
+            s.expenses,
+            s.emis
+          ),
+        });
+
+        const inflationFactor = Math.pow(1.06, raw.years);
+        const targetFuture = Math.round(raw.targetToday * inflationFactor);
+        const months = raw.years * 12;
+
+        const sipLow = requiredSip(targetFuture, risk.returnBand.low, months);
+        const sipBase = requiredSip(targetFuture, risk.returnBand.base, months);
+        const sipHigh = requiredSip(targetFuture, risk.returnBand.high, months);
+
+        const investableSurplus = s.isIncomePaused ? 0 : Math.max(0, surplus);
+        const emergencyCatchup =
+          emergencyGap > 0
+            ? Math.min(investableSurplus, Math.ceil(emergencyGap / 12))
+            : 0;
+        const surplusAfterEmergency = Math.max(
+          0,
+          investableSurplus - emergencyCatchup
+        );
+        const sipBaseRounded = Math.round(sipBase);
+        const goalSipAllocated = Math.min(surplusAfterEmergency, sipBaseRounded);
+        const sipShortfall = s.isIncomePaused
+          ? sipBaseRounded
+          : Math.max(0, sipBaseRounded - surplusAfterEmergency);
+        const unallocatedSurplus = Math.max(
+          0,
+          surplusAfterEmergency - goalSipAllocated
+        );
+
+        const [eqSip, debtSip, goldSip] = allocateIntegerRupees(
+          goalSipAllocated,
+          [risk.allocation.equity, risk.allocation.debt, risk.allocation.gold]
+        );
+
+        const emergencyPts = Math.round((emergencyCoveragePct / 100) * 30);
+        const savingsPts = Math.min(
+          30,
+          Math.max(0, Math.round((savingsRate / 25) * 30))
+        );
+        const debtRatio = s.income > 0 ? s.emis / s.income : 1;
+        const debtPts = Math.max(0, Math.round((1 - debtRatio / 0.5) * 20));
+        const sipPts =
+          sipBase > 0
+            ? Math.min(
+                20,
+                Math.max(0, Math.round((investableSurplus / sipBase) * 20))
+              )
+            : s.income > 0
+              ? 20
+              : 0;
+        const healthScore = Math.min(
+          100,
+          emergencyPts + savingsPts + debtPts + sipPts
+        );
+
+        const roundTripFv = Math.round(
+          futureValueSip(sipBase, risk.returnBand.base, months)
+        );
+        const roundTripError = Math.abs(targetFuture - roundTripFv);
+
+        const taxSelected = calculateFy2627Tax(s.income * 12, regime);
+        const taxNew = calculateFy2627Tax(s.income * 12, "new");
+        const taxOld = calculateFy2627Tax(s.income * 12, "old");
+
+        return {
+          ...s,
+          monthlyOutflow,
+          surplus,
+          savingsRate,
+          emergencyTarget,
+          emergencyGap,
+          emergencyCoveragePct,
+          runwayMonths,
+          risk,
+          targetToday: raw.targetToday,
+          years: raw.years,
+          months,
+          targetFuture,
+          sipLow,
+          sipBase,
+          sipHigh,
+          sipBaseRounded,
+          emergencyCatchup,
+          surplusAfterEmergency,
+          goalSipAllocated,
+          sipShortfall,
+          unallocatedSurplus,
+          eqSip,
+          debtSip,
+          goldSip,
+          emergencyPts,
+          savingsPts,
+          debtPts,
+          sipPts,
+          healthScore,
+          roundTripFv,
+          roundTripError,
+          taxSelected,
+          taxNew,
+          taxOld,
+        };
+      }
+
+      function runReferenceTests() {
+        const tests = [];
+        const tn = t("testNames");
+        const fv1 = Math.round(1500000 * Math.pow(1.06, 6));
+        const sip1 = Math.round(requiredSip(fv1, 10, 72));
+        tests.push({
+          name: tn[0],
+          expected: "₹21,687/mo",
+          actual: formatINR(sip1) + "/mo",
+          pass: fv1 === 2127779 && sip1 === 21687,
+        });
+
+        const tNewZero = calculateFy2627Tax(1275000, "new").totalTax;
+        const tNewMarginal = calculateFy2627Tax(1285000, "new").totalTax;
+        tests.push({
+          name: tn[1],
+          expected: "₹0 / ₹10,400",
+          actual: formatINR(tNewZero) + " / " + formatINR(tNewMarginal),
+          pass: tNewZero === 0 && tNewMarginal === 10400,
+        });
+
+        const tOldMarginal = calculateFy2627Tax(5150000, "old");
+        tests.push({
+          name: tn[2],
+          expected: "₹14,69,000 (₹64,250)",
+          actual:
+            formatINR(tOldMarginal.totalTax) +
+            " (" +
+            formatINR(tOldMarginal.surchargeMarginalRelief) +
+            ")",
+          pass:
+            tOldMarginal.totalTax === 1469000 &&
+            tOldMarginal.surchargeMarginalRelief === 64250,
+        });
+
+        const split1 = allocateIntegerRupees(1, [1, 1, 1]);
+        const sumSplit1 = split1.reduce((a, b) => a + b, 0);
+        tests.push({
+          name: tn[3],
+          expected: "[1, 0, 0] (₹1)",
+          actual: "[" + split1.join(", ") + "] (₹" + sumSplit1 + ")",
+          pass: sumSplit1 === 1 && split1[0] === 1,
+        });
+
+        const shortRisk = scoreRiskProfile({
+          horizonYears: 2,
+          incomeStabilityScore: 5,
+          drawdownComfortScore: 5,
+          investingExperienceScore: 5,
+          emergencyReadinessScore: 5,
+          timelineFlexibilityScore: 5,
+        });
+        tests.push({
+          name: tn[4],
+          expected: "CONSERVATIVE",
+          actual: shortRisk.profile + " (" + shortRisk.cappedByHorizon + ")",
+          pass: shortRisk.profile === "CONSERVATIVE" && shortRisk.cappedByHorizon,
+        });
+
+        const jl = applyLifeEvent(
+          { income: 85000, expenses: 45000, emis: 12000, liquid: 150000 },
+          "job_loss"
+        );
+        tests.push({
+          name: tn[5],
+          expected: "₹0 / ₹12,000 / ₹78,000",
+          actual: `${formatINR(jl.income)} / ${formatINR(jl.emis)} / ${formatINR(jl.shockShortfall)}`,
+          pass: jl.income === 0 && jl.emis === 12000 && jl.shockShortfall === 78000,
+        });
+
+        return tests;
+      }
+
+      function renderProjectionChart(calc) {
+        const svg = document.getElementById("projectionChart");
+        const legend = document.getElementById("chartLegend");
+        legend.innerHTML = `
+          <span class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>${calc.risk.returnBand.low}%</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span>${calc.risk.returnBand.base}%</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--secondary)"></span>${calc.risk.returnBand.high}%</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>${t("targetLabel")}</span>
+        `;
+
+        const W = 540, H = 190, padL = 64, padR = 16, padT = 14, padB = 28;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const years = Math.max(1, calc.years);
+        const ptsLow = [], ptsBase = [], ptsHigh = [];
+        let maxVal = calc.targetFuture;
+
+        for (let y = 0; y <= years; y++) {
+          const m = y * 12;
+          const vL = futureValueSip(calc.sipLow, calc.risk.returnBand.low, m);
+          const vB = futureValueSip(calc.sipBase, calc.risk.returnBand.base, m);
+          const vH = futureValueSip(calc.sipHigh, calc.risk.returnBand.high, m);
+          ptsLow.push({ y, v: vL });
+          ptsBase.push({ y, v: vB });
+          ptsHigh.push({ y, v: vH });
+          maxVal = Math.max(maxVal, vL, vB, vH);
+        }
+
+        const niceMax = Math.max(1000, maxVal * 1.08);
+        const xFor = (y) => padL + (y / years) * plotW;
+        const yFor = (v) => padT + plotH - (v / niceMax) * plotH;
+        const pathFrom = (pts) =>
+          pts
+            .map((p, i) => (i === 0 ? "M" : "L") + xFor(p.y).toFixed(1) + " " + yFor(p.v).toFixed(1))
+            .join(" ");
+
+        const areaUpper = ptsHigh
+          .map((p, i) => (i === 0 ? "M" : "L") + xFor(p.y).toFixed(1) + " " + yFor(p.v).toFixed(1))
+          .join(" ");
+        const areaLower = [...ptsLow]
+          .reverse()
+          .map((p) => "L" + xFor(p.y).toFixed(1) + " " + yFor(p.v).toFixed(1))
+          .join(" ");
+
+        let html = "";
+        [0, 0.5, 1].forEach((f) => {
+          const val = niceMax * f;
+          const yPos = yFor(val).toFixed(1);
+          html += `<line x1="${padL}" y1="${yPos}" x2="${W - padR}" y2="${yPos}" stroke="var(--border)" stroke-width="1" />`;
+          html += `<text x="${padL - 8}" y="${Number(yPos) + 4}" text-anchor="end" font-size="10.5" fill="var(--muted)">${formatCompact(val)}</text>`;
+        });
+
+        const midY = Math.round(years / 2);
+        const xTicks = years === 1 ? [0, 1] : [0, midY, years];
+        xTicks.forEach((yr) => {
+          html += `<text x="${xFor(yr).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="var(--muted)">Y${yr}</text>`;
+        });
+
+        const targetY = yFor(calc.targetFuture).toFixed(1);
+        html += `<line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4" />`;
+        html += `<path d="${areaUpper} ${areaLower} Z" fill="var(--primary)" opacity="0.1" />`;
+        html += `<path d="${pathFrom(ptsLow)}" fill="none" stroke="#94a3b8" stroke-width="1.8" />`;
+        html += `<path d="${pathFrom(ptsHigh)}" fill="none" stroke="var(--secondary)" stroke-width="2" />`;
+        html += `<path d="${pathFrom(ptsBase)}" fill="none" stroke="var(--primary)" stroke-width="2.8" />`;
+
+        const endBase = ptsBase[ptsBase.length - 1];
+        html += `<circle cx="${xFor(endBase.y).toFixed(1)}" cy="${yFor(endBase.v).toFixed(1)}" r="4" fill="var(--primary)" stroke="var(--surface)" stroke-width="1.5" />`;
+        svg.innerHTML = html;
+      }
+
+      function renderTaxCompareChart(calc) {
+        const svg = document.getElementById("taxCompareChart");
+        const winnerEl = document.getElementById("regimeWinner");
+        const tNew = calc.taxNew.totalTax;
+        const tOldDed = calc.taxOld.taxAfterFullDeductions;
+        const tOldBase = calc.taxOld.totalTax;
+        const diff = tOldDed - tNew;
+        winnerEl.textContent =
+          diff > 0
+            ? t("taxDiffNewSaves", { amt: formatINR(diff) })
+            : diff < 0
+              ? t("taxDiffOldSaves", { amt: formatINR(Math.abs(diff)) })
+              : t("taxDiffEqual", { amt: formatINR(tNew) });
+
+        const maxTax = Math.max(1000, tNew, tOldBase, tOldDed);
+        const bars = [
+          { label: t("optRegimeNew"), val: tNew, color: "var(--secondary)" },
+          { label: t("optRegimeOld"), val: tOldDed, color: "var(--primary)" },
+          { label: t("oldZeroDed"), val: tOldBase, color: "#94a3b8" },
+        ];
+        const barStart = 175, barMaxW = 240;
+        let html = "";
+        bars.forEach((b, i) => {
+          const y = 16 + i * 34;
+          const w = Math.max(4, (b.val / maxTax) * barMaxW);
+          html += `<text x="4" y="${y + 14}" font-size="11" font-weight="600" fill="var(--text-secondary)">${b.label}</text>`;
+          html += `<rect x="${barStart}" y="${y + 2}" width="${barMaxW}" height="16" rx="8" fill="var(--surface-muted)" />`;
+          html += `<rect x="${barStart}" y="${y + 2}" width="${w.toFixed(1)}" height="16" rx="8" fill="${b.color}" />`;
+          html += `<text x="${barStart + barMaxW + 10}" y="${y + 14}" font-size="11.5" font-weight="700" fill="var(--text)">${formatINR(b.val)}</text>`;
+        });
+        svg.innerHTML = html;
+      }
+
+      function renderEventChips() {
+        const grid = document.getElementById("eventChipGrid");
+        const sel = document.getElementById("lifeEvent");
+        const events = t("events");
+        grid.textContent = "";
+        sel.textContent = "";
+        events.forEach((ev) => {
+          const opt = document.createElement("option");
+          opt.value = ev.id;
+          opt.textContent = ev.name;
+          sel.appendChild(opt);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "event-chip" + (ev.id === selectedEvent ? " is-selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(ev.id === selectedEvent));
+          const spanName = document.createElement("span");
+          spanName.textContent = ev.name;
+          const spanTag = document.createElement("span");
+          spanTag.className = "event-chip-tag";
+          spanTag.textContent = ev.tag;
+          btn.append(spanName, spanTag);
+          btn.addEventListener("click", () => {
+            selectedEvent = ev.id;
+            sel.value = ev.id;
+            renderEventChips();
+            recalculate();
+          });
+          grid.appendChild(btn);
+        });
+        sel.value = selectedEvent;
+      }
+
+      function populateRiskSelects() {
+        const mappings = [
+          { id: "qStability", key: "qStabOpts" },
+          { id: "qDrawdown", key: "qDrawOpts" },
+          { id: "qExperience", key: "qExpOpts" },
+          { id: "qFlexibility", key: "qFlexOpts" },
+        ];
+        mappings.forEach(({ id, key }) => {
+          const el = document.getElementById(id);
+          const current = el.value || "3";
+          const opts = t(key);
+          el.textContent = "";
+          opts.forEach((label, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx + 1);
+            opt.textContent = label;
+            el.appendChild(opt);
+          });
+          el.value = current;
+        });
+      }
+
+      function recalculate() {
+        const raw = {
+          income: Math.max(0, Number(document.getElementById("income").value) || 0),
+          expenses: Math.max(0, Number(document.getElementById("expenses").value) || 0),
+          emis: Math.max(0, Number(document.getElementById("emis").value) || 0),
+          liquid: Math.max(0, Number(document.getElementById("liquid").value) || 0),
+          targetToday: Math.max(0, Number(document.getElementById("goalTarget").value) || 0),
+          years: Math.min(35, Math.max(1, Number(document.getElementById("goalYears").value) || 1)),
+        };
+        const riskInput = {
+          incomeStabilityScore: Number(document.getElementById("qStability").value) || 3,
+          drawdownComfortScore: Number(document.getElementById("qDrawdown").value) || 3,
+          investingExperienceScore: Number(document.getElementById("qExperience").value) || 3,
+          timelineFlexibilityScore: Number(document.getElementById("qFlexibility").value) || 3,
+        };
+        const regime = document.getElementById("taxRegime").value;
+        const evt = selectedEvent;
+
+        const baseline = evaluateScenario(raw, riskInput, regime, "none");
+        const cur = evt === "none" ? baseline : evaluateScenario(raw, riskInput, regime, evt);
+        lastState = { baseline, cur, evt };
+
+        const sfBanner = document.getElementById("shortfallBanner");
+        const sfText = document.getElementById("shortfallText");
+        if (cur.shockShortfall > 0) {
+          sfBanner.hidden = false;
+          sfText.textContent = cur.isIncomePaused
+            ? t("shortfallBreak", {
+                months: cur.breakMonths,
+                needed: formatCompact(cur.cashNeeded),
+                liquid: formatCompact(cur.rawLiquid),
+                shortfall: formatCompact(cur.shockShortfall),
+              })
+            : t("shortfallShock", {
+                needed: formatCompact(cur.cashNeeded),
+                liquid: formatCompact(cur.rawLiquid),
+                shortfall: formatCompact(cur.shockShortfall),
+              });
+        } else if (cur.sipShortfall > 0 && !cur.isIncomePaused && raw.targetToday > 0) {
+          sfBanner.hidden = false;
+          sfText.textContent = t("shortfallGoalSip", {
+            need: formatINR(cur.sipBaseRounded),
+            avail: formatINR(cur.surplusAfterEmergency),
+            gap: formatINR(cur.sipShortfall),
+          });
+        } else {
+          sfBanner.hidden = true;
+        }
+
+        const cardSurplus = document.getElementById("cardSurplus");
+        if (cur.isIncomePaused) {
+          cardSurplus.classList.add("is-warning");
+          document.getElementById("lblSurplus").textContent = t("lblRunwayMode");
+          document.getElementById("valSurplus").textContent =
+            cur.runwayBeforeBreak.toFixed(1) + " " + t("unitMos");
+          document.getElementById("valSavingsRate").textContent =
+            `${t("breakBurn")}: ${formatINR(cur.monthlyOutflow)}/mo`;
+          document.getElementById("miniLbl1").textContent = t("lblRunwayMode");
+          document.getElementById("miniVal1").textContent =
+            cur.runwayBeforeBreak.toFixed(1) + " " + t("unitMos");
+        } else {
+          cardSurplus.classList.toggle("is-warning", cur.surplus < 0);
+          document.getElementById("lblSurplus").textContent = t("lblSurplus");
+          document.getElementById("valSurplus").textContent = formatINR(cur.surplus);
+          document.getElementById("valSavingsRate").textContent =
+            `${t("savingsRate")}: ${cur.savingsRate.toFixed(1)}%`;
+          document.getElementById("miniLbl1").textContent = t("lblSurplus");
+          document.getElementById("miniVal1").textContent = formatINR(cur.surplus);
+        }
+
+        document.getElementById("valEmergencyTarget").textContent = formatCompact(cur.emergencyTarget);
+        document.getElementById("valEmergencyGap").textContent =
+          cur.emergencyTarget === 0
+            ? t("enterExpenses")
+            : cur.emergencyGap > 0
+              ? `${t("gap")}: ${formatCompact(cur.emergencyGap)}`
+              : t("covered100");
+
+        if (regime === "new") {
+          document.getElementById("valTaxHeadroom").textContent = formatINR(cur.taxSelected.totalTax);
+          document.getElementById("valTaxSub").textContent = t("taxNewSub");
+        } else {
+          document.getElementById("valTaxHeadroom").textContent = formatINR(cur.taxSelected.deductionHeadroom);
+          document.getElementById("valTaxSub").textContent = t("taxOldSub", {
+            before: formatINR(cur.taxSelected.totalTax),
+            after: formatINR(cur.taxSelected.taxAfterFullDeductions),
+          });
+        }
+
+        document.getElementById("valGoalSipHero").textContent = formatINR(cur.sipBase);
+        document.getElementById("valGoalSipRange").textContent =
+          `${t("rangeLabel")}: ${formatINR(cur.sipHigh)} – ${formatINR(cur.sipLow)}`;
+        document.getElementById("miniVal2").textContent = cur.healthScore + "/100";
+        document.getElementById("miniVal3").textContent = formatINR(cur.sipBase);
+
+        document.getElementById("valHealth").textContent = cur.healthScore + " / 100";
+        const ring = document.getElementById("healthRing");
+        const circ = 2 * Math.PI * 64;
+        ring.style.strokeDashoffset = (circ - (cur.healthScore / 100) * circ).toFixed(2);
+        const hLabel = document.getElementById("healthLabel");
+        if (cur.healthScore >= 75) {
+          ring.style.stroke = "var(--secondary)";
+          hLabel.className = "gauge-status good";
+          hLabel.textContent = t("healthGood");
+        } else if (cur.healthScore >= 50) {
+          ring.style.stroke = "var(--amber)";
+          hLabel.className = "gauge-status fair";
+          hLabel.textContent = t("healthFair");
+        } else {
+          ring.style.stroke = "var(--coral)";
+          hLabel.className = "gauge-status low";
+          hLabel.textContent = t("healthLow");
+        }
+
+        document.getElementById("compVal1").textContent = cur.emergencyPts + " / 30";
+        document.getElementById("compBar1").style.width = Math.round((cur.emergencyPts / 30) * 100) + "%";
+        document.getElementById("compVal2").textContent = cur.savingsPts + " / 30";
+        document.getElementById("compBar2").style.width = Math.round((cur.savingsPts / 30) * 100) + "%";
+        const ds = cur.debtPts + cur.sipPts;
+        document.getElementById("compVal3").textContent = ds + " / 40";
+        document.getElementById("compBar3").style.width = Math.round((ds / 40) * 100) + "%";
+
+        const profLabel = t("profiles")[cur.risk.profile];
+        document.getElementById("riskBadge").textContent = `${profLabel} · ${cur.risk.score}/100`;
+        document.getElementById("allocReturnBand").textContent =
+          `${cur.risk.returnBand.low}% / ${cur.risk.returnBand.base}% / ${cur.risk.returnBand.high}% p.a.`;
+        document.getElementById("allocSegEq").style.width = cur.risk.allocation.equity + "%";
+        document.getElementById("allocSegDebt").style.width = cur.risk.allocation.debt + "%";
+        document.getElementById("allocSegGold").style.width = cur.risk.allocation.gold + "%";
+        document.getElementById("allocLegend").innerHTML = `
+          <span class="legend-item"><span class="legend-dot" style="background:var(--secondary)"></span>${t("catEq")}: <strong>${cur.risk.allocation.equity}%</strong> (${formatINR(cur.eqSip)})</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span>${t("catDebt")}: <strong>${cur.risk.allocation.debt}%</strong> (${formatINR(cur.debtSip)})</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>${t("catGold")}: <strong>${cur.risk.allocation.gold}%</strong> (${formatINR(cur.goldSip)})</span>
+        `;
+
+        const rfRow = document.getElementById("riskFlagsRow");
+        rfRow.textContent = "";
+        const p1 = document.createElement("span");
+        p1.className = "pill ok tabular";
+        p1.textContent = `${cur.risk.rawSum}/30 → ${cur.risk.score}/100`;
+        const p2 = document.createElement("span");
+        p2.className = cur.risk.cappedByHorizon ? "pill warn" : "pill";
+        p2.textContent = cur.risk.cappedByHorizon
+          ? t("shortCapPill")
+          : `${cur.years} ${t("yrsSuffix")} (${cur.risk.horizonPts}/5)`;
+        rfRow.append(p1, p2);
+
+        const statusPill = document.getElementById("planStatusPill");
+        if (cur.isIncomePaused) {
+          statusPill.className = "pill bad";
+          statusPill.textContent = t("pausedStatus");
+        } else if (cur.surplus <= 0) {
+          statusPill.className = "pill bad";
+          statusPill.textContent = t("deficitStatus");
+        } else if (cur.sipShortfall > 0) {
+          statusPill.className = "pill warn tabular";
+          statusPill.textContent = t("sipGapStatus", { gap: formatINR(cur.sipShortfall) });
+        } else {
+          statusPill.className = "pill ok";
+          statusPill.textContent = t("onTrack");
+        }
+
+        const wf = document.getElementById("waterfallList");
+        wf.textContent = "";
+        [
+          {
+            cls: "waterfall-row p1",
+            title: t("p1Title"),
+            sub:
+              cur.emergencyGap > 0
+                ? t("p1SubGap", { gap: formatCompact(cur.emergencyGap) })
+                : t("p1SubFunded"),
+            val: formatINR(cur.emergencyCatchup),
+          },
+          {
+            cls: "waterfall-row p2",
+            title: t("p2Title", {
+              profile: profLabel,
+              eq: cur.risk.allocation.equity,
+              debt: cur.risk.allocation.debt,
+              gold: cur.risk.allocation.gold,
+            }),
+            sub: t("p2Sub", {
+              eqAmt: formatINR(cur.eqSip),
+              debtAmt: formatINR(cur.debtSip),
+              goldAmt: formatINR(cur.goldSip),
+              tot: formatINR(cur.goalSipAllocated),
+            }),
+            val: formatINR(cur.goalSipAllocated),
+          },
+          {
+            cls: "waterfall-row",
+            title: cur.sipShortfall > 0 ? t("p3TitleGap") : t("p3TitleExtra"),
+            sub:
+              cur.sipShortfall > 0
+                ? t("p3SubGap", { base: formatINR(cur.sipBaseRounded) })
+                : t("p3SubExtra"),
+            val:
+              cur.sipShortfall > 0
+                ? "-" + formatINR(cur.sipShortfall)
+                : formatINR(cur.unallocatedSurplus),
+          },
+        ].forEach((r) => {
+          const row = document.createElement("div");
+          row.className = r.cls;
+          const left = document.createElement("div");
+          const st = document.createElement("div");
+          st.style.fontWeight = "700";
+          st.textContent = r.title;
+          const sb = document.createElement("div");
+          sb.className = "stat-sub";
+          sb.textContent = r.sub;
+          left.append(st, sb);
+          const right = document.createElement("strong");
+          right.className = "tabular";
+          right.textContent = r.val;
+          row.append(left, right);
+          wf.appendChild(row);
+        });
+
+        document.getElementById("goalCalcMeta").textContent =
+          `${formatCompact(cur.targetToday)} → (${cur.years}${t("yrsSuffix")} @ 6%): ${formatCompact(cur.targetFuture)}`;
+        document.getElementById("lblLow").textContent = `${cur.risk.returnBand.low}% p.a.`;
+        document.getElementById("lblBase").textContent = `${cur.risk.returnBand.base}% p.a.`;
+        document.getElementById("lblHigh").textContent = `${cur.risk.returnBand.high}% p.a.`;
+        document.getElementById("sipLow").textContent = formatINR(cur.sipLow);
+        document.getElementById("sipBase").textContent = formatINR(cur.sipBase);
+        document.getElementById("sipHigh").textContent = formatINR(cur.sipHigh);
+
+        const mRow = document.getElementById("milestonesRow");
+        mRow.textContent = "";
+        [25, 50, 75, 100].forEach((pct) => {
+          const sp = document.createElement("span");
+          const ok = cur.emergencyTarget > 0 && cur.emergencyCoveragePct >= pct;
+          sp.className = "pill" + (ok ? " ok" : "");
+          sp.textContent = t("cushionPill", { pct }) + (ok ? " ✓" : "");
+          mRow.appendChild(sp);
+        });
+
+        document.getElementById("valRunway").textContent =
+          cur.monthlyOutflow > 0
+            ? (cur.isIncomePaused ? cur.runwayBeforeBreak : cur.runwayMonths).toFixed(1) +
+              " " +
+              t("unitMos")
+            : "—";
+        document.getElementById("valShockImpact").textContent =
+          cur.shockShortfall > 0 ? formatCompact(cur.shockShortfall) : t("noShortfall");
+        document.getElementById("valPostShockCapacity").textContent = formatINR(
+          cur.surplusAfterEmergency
+        );
+
+        const mNames = t("mNames");
+        const rowsData = [
+          {
+            name: mNames[0],
+            b: formatINR(baseline.surplus),
+            c: formatINR(cur.surplus),
+            d: cur.surplus - baseline.surplus,
+            fmt: (x) => (x > 0 ? "+" : "") + formatINR(x),
+          },
+          {
+            name: mNames[1],
+            b: formatCompact(baseline.liquid),
+            c: formatCompact(cur.liquid),
+            d: cur.liquid - baseline.liquid,
+            fmt: (x) => (x > 0 ? "+" : "") + formatCompact(x),
+          },
+          {
+            name: mNames[2],
+            b: baseline.runwayMonths.toFixed(1) + " " + t("unitMos"),
+            c: cur.runwayMonths.toFixed(1) + " " + t("unitMos"),
+            d: Number((cur.runwayMonths - baseline.runwayMonths).toFixed(1)),
+            fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(1) + " " + t("unitMos"),
+          },
+          {
+            name: mNames[3],
+            b: formatINR(baseline.goalSipAllocated),
+            c: formatINR(cur.goalSipAllocated),
+            d: cur.goalSipAllocated - baseline.goalSipAllocated,
+            fmt: (x) => (x > 0 ? "+" : "") + formatINR(x),
+          },
+          {
+            name: mNames[4],
+            b: baseline.healthScore + "/100",
+            c: cur.healthScore + "/100",
+            d: cur.healthScore - baseline.healthScore,
+            fmt: (x) => (x > 0 ? "+" : "") + x,
+          },
+        ];
+        const tbody = document.getElementById("stressTableBody");
+        tbody.textContent = "";
+        rowsData.forEach((m) => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = m.name;
+          const td2 = document.createElement("td");
+          td2.className = "tabular";
+          td2.textContent = m.b;
+          const td3 = document.createElement("td");
+          td3.className = "tabular";
+          td3.textContent = evt === "none" ? m.b : m.c;
+          const td4 = document.createElement("td");
+          const pill = document.createElement("span");
+          if (evt === "none" || Math.abs(m.d) < 0.05) {
+            pill.className = "pill tabular";
+            pill.textContent = "—";
+          } else {
+            pill.className = "pill tabular " + (m.d > 0 ? "ok" : "bad");
+            pill.textContent = m.fmt(m.d);
+          }
+          td4.appendChild(pill);
+          tr.append(td1, td2, td3, td4);
+          tbody.appendChild(tr);
+        });
+
+        const lg = document.getElementById("ledgerGrid");
+        lg.textContent = "";
+        [
+          {
+            n: t("lblSurplus"),
+            f: `${formatINR(cur.income)} − ${formatINR(cur.expenses)} − ${formatINR(cur.emis)}`,
+            r: formatINR(cur.surplus),
+          },
+          {
+            n: t("lblEmergency"),
+            f: `(${formatINR(cur.expenses)} + ${formatINR(cur.emis)}) × 6`,
+            r: formatINR(cur.emergencyTarget),
+          },
+          {
+            n: t("lblGoalHero"),
+            f: `${formatCompact(cur.targetFuture)} @ ${cur.risk.returnBand.base}% (${cur.months}m)`,
+            r: `${formatINR(cur.sipBase)} (${t("fvCheckLabel")}: ${formatINR(cur.roundTripFv)})`,
+          },
+          {
+            n: t("lblTax"),
+            f:
+              regime === "new"
+                ? `${formatINR(cur.taxSelected.annualGross)} − ₹75,000 + 4%`
+                : `${formatINR(cur.taxSelected.annualGross)} − ₹50,000 (${t("reliefLabel")} ${formatINR(cur.taxSelected.surchargeMarginalRelief)})`,
+            r: formatINR(cur.taxSelected.totalTax),
+          },
+        ].forEach((item) => {
+          const el = document.createElement("div");
+          el.className = "ledger-item";
+          el.innerHTML = `<div class="ledger-name"></div><div class="ledger-formula"></div><div class="ledger-result tabular"></div>`;
+          el.children[0].textContent = item.n;
+          el.children[1].textContent = item.f;
+          el.children[2].textContent = item.r;
+          lg.appendChild(el);
+        });
+
+        const tests = runReferenceTests();
+        const passCount = tests.filter((x) => x.pass).length;
+        const badge = document.getElementById("refTestsBadge");
+        badge.className =
+          "pill tabular " + (passCount === tests.length ? "ok" : "bad");
+        badge.textContent = t("testsBadge", {
+          pass: passCount,
+          total: tests.length,
+        });
+        const tList = document.getElementById("refTestsList");
+        tList.textContent = "";
+        tests.forEach((trItem) => {
+          const row = document.createElement("div");
+          row.className = "test-row";
+          const left = document.createElement("div");
+          left.innerHTML = `<strong></strong><div class="stat-sub"></div>`;
+          left.children[0].textContent = trItem.name;
+          left.children[1].textContent = `${trItem.expected} → ${trItem.actual}`;
+          const right = document.createElement("span");
+          right.className = "pill " + (trItem.pass ? "ok" : "bad");
+          right.textContent = trItem.pass ? t("passLabel") : t("failLabel");
+          row.append(left, right);
+          tList.appendChild(row);
+        });
+
+        renderTaxCompareChart(cur);
+        renderProjectionChart(cur);
+      }
+
+      function applyCopy(lang) {
+        activeLang = lang;
+        document.documentElement.lang = lang;
+        const map = {
+          brandTag: "brandTag",
+          earlyAccessBtn: "earlyAccess",
+          heroBadge: "heroBadge",
+          heroTitle: "heroTitle",
+          heroSub: "heroSub",
+          heroEarlyBtn: "earlyAccess",
+          heroSampleBtn: "trySample",
+          miniLbl2: "lblHealth",
+          miniLbl3: "lblGoalHero",
+          inputsTitle: "inputsTitle",
+          inputsSub: "inputsSub",
+          resetBtn: "reset",
+          sampleBtn: "trySample",
+          grpCashflow: "grpCashflow",
+          grpGoal: "grpGoal",
+          grpEvents: "grpEvents",
+          lblIncome: "lblIncome",
+          lblExpenses: "lblExpenses",
+          lblEmis: "lblEmis",
+          lblLiquid: "lblLiquid",
+          lblGoal: "lblGoal",
+          lblYears: "lblYears",
+          yrsSuffix: "yrsSuffix",
+          lblTaxRegime: "lblTaxRegime",
+          optRegimeNew: "optRegimeNew",
+          optRegimeOld: "optRegimeOld",
+          lblEmergency: "lblEmergency",
+          lblTax: "lblTax",
+          lblGoalHero: "lblGoalHero",
+          lblHealth: "lblHealth",
+          healthSub: "healthSub",
+          compLbl1: "comp1",
+          compLbl2: "comp2",
+          compLbl3: "comp3",
+          riskTitle: "riskTitle",
+          riskSub: "riskSub",
+          lblQStab: "lblQStab",
+          lblQDraw: "lblQDraw",
+          lblQExp: "lblQExp",
+          lblQFlex: "lblQFlex",
+          allocTitle: "allocTitle",
+          planTitle: "planTitle",
+          planSub: "planSub",
+          taxCompTitle: "taxCompTitle",
+          goalCalcTitle: "goalCalcTitle",
+          baseTag: "baseTag",
+          chartTitle: "chartTitle",
+          stressTitle: "stressTitle",
+          stressSub: "stressSub",
+          lblRunway: "lblRunway",
+          lblShock: "lblShock",
+          lblCapacity: "lblCapacity",
+          thMetric: "thMetric",
+          thBase: "thBase",
+          thEvent: "thEvent",
+          thDelta: "thDelta",
+          disclaimerLead: "disclaimerLead",
+          disclaimerText: "disclaimer",
+          chatTitle: "chatTitle",
+          chatSub: "chatSub",
+          qp1: "qp1",
+          qp2: "qp2",
+          chatSend: "chatSend",
+          ledgerTitle: "ledgerTitle",
+          ledgerSub: "ledgerSub",
+          refTestsSummary: "refTestsSummary",
+          footerPrivacy: "footerPrivacy",
+          footerUpdated: "footerUpdated",
+          assumpSummary: "assumpSummary",
+          modalTitle: "modalTitle",
+          modalSub: "modalSub",
+          modalEmailLbl: "modalEmailLbl",
+          modalSubmitBtn: "modalSubmitBtn",
+          earlySuccess: "modalSuccess",
+        };
+        Object.keys(map).forEach((elId) => {
+          const el = document.getElementById(elId);
+          if (el) el.textContent = t(map[elId]);
+        });
+        document.getElementById("chatInput").placeholder = t("chatPlaceholder");
+
+        const assumpList = document.getElementById("assumpList");
+        assumpList.textContent = "";
+        t("assumptions").forEach((a) => {
+          const li = document.createElement("li");
+          li.textContent = a;
+          assumpList.appendChild(li);
+        });
+
+        const body = document.getElementById("chatPanelBody");
+        const toggle = document.getElementById("chatToggleBtn");
+        toggle.textContent = body.classList.contains("is-collapsed")
+          ? t("expand")
+          : t("collapse");
+
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          const match = btn.getAttribute("data-lang") === lang;
+          btn.classList.toggle("is-active", match);
+          btn.setAttribute("aria-pressed", String(match));
+        });
+
+        populateRiskSelects();
+        renderEventChips();
+        recalculate();
+      }
+
+      function setProfile(p) {
+        document.getElementById("income").value = p.income;
+        document.getElementById("expenses").value = p.expenses;
+        document.getElementById("emis").value = p.emis;
+        document.getElementById("liquid").value = p.liquid;
+        document.getElementById("goalTarget").value = p.goalTarget;
+        document.getElementById("goalYears").value = p.goalYears;
+        document.getElementById("taxRegime").value = p.taxRegime;
+        selectedEvent = p.lifeEvent;
+        renderEventChips();
+        recalculate();
+      }
+
+      function addChatMessage(role, text) {
+        const box = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.className = "msg " + (role === "user" ? "user" : "bot");
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function answerPrompt(prompt) {
+        addChatMessage("user", prompt);
+        const lower = prompt.toLowerCase();
+        if (!lastState) recalculate();
+        const c = lastState.cur;
+        if (
+          lower.includes("guarantee") ||
+          lower.includes("which fund") ||
+          lower.includes("mutual fund") ||
+          lower.includes("stock")
+        ) {
+          addChatMessage(
+            "bot",
+            t("guardrailReply", {
+              profile: t("profiles")[c.risk.profile],
+              low: c.risk.returnBand.low,
+              base: c.risk.returnBand.base,
+              high: c.risk.returnBand.high,
+            })
+          );
+          return;
+        }
+        addChatMessage(
+          "bot",
+          t("planReply", {
+            profile: t("profiles")[c.risk.profile],
+            score: c.risk.score,
+            surplus: formatINR(c.surplus),
+            runway: c.runwayMonths.toFixed(1),
+            p1: formatINR(c.emergencyCatchup),
+            p2: formatINR(c.goalSipAllocated),
+            eq: formatINR(c.eqSip),
+            debt: formatINR(c.debtSip),
+            gold: formatINR(c.goldSip),
+            health: c.healthScore,
+          })
+        );
+      }
+
+      [
+        "income",
+        "expenses",
+        "emis",
+        "liquid",
+        "goalTarget",
+        "goalYears",
+        "taxRegime",
+        "qStability",
+        "qDrawdown",
+        "qExperience",
+        "qFlexibility",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("input", recalculate);
+        document.getElementById(id).addEventListener("change", recalculate);
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => applyCopy(btn.getAttribute("data-lang")));
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => setProfile(EMPTY_PROFILE));
+      document.getElementById("sampleBtn").addEventListener("click", () => setProfile(SAMPLE_PROFILE));
+      document.getElementById("heroSampleBtn").addEventListener("click", () => setProfile(SAMPLE_PROFILE));
+
+      document.getElementById("qp1").addEventListener("click", () => answerPrompt(t("qp1Prompt")));
+      document.getElementById("qp2").addEventListener("click", () => answerPrompt(t("qp2Prompt")));
+
+      document.getElementById("chatToggleBtn").addEventListener("click", function () {
+        const body = document.getElementById("chatPanelBody");
+        const collapsed = body.classList.toggle("is-collapsed");
+        this.setAttribute("aria-expanded", String(!collapsed));
+        this.textContent = collapsed ? t("expand") : t("collapse");
+      });
+
+      document.getElementById("chatForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = document.getElementById("chatInput");
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = "";
+        answerPrompt(val);
+      });
+
+      const modal = document.getElementById("earlyAccessModal");
+      const openModal = () => {
+        modal.hidden = false;
+        document.getElementById("earlyEmail").focus();
+      };
+      const closeModal = () => {
+        modal.hidden = true;
+      };
+      document.getElementById("earlyAccessBtn").addEventListener("click", openModal);
+      document.getElementById("heroEarlyBtn").addEventListener("click", openModal);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+      });
+      document.getElementById("earlyAccessForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("earlySuccess").hidden = false;
+      });
+
+      if (window.innerWidth < 960) {
+        document.getElementById("chatPanelBody").classList.add("is-collapsed");
+        document.getElementById("chatToggleBtn").setAttribute("aria-expanded", "false");
+      }
+
+      applyCopy("en");
+      addChatMessage("bot", t("welcome"));
+    </script>
+  </body>
+</html>

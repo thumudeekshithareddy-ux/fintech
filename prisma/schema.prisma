@@ -1,0 +1,568 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  DELETION_REQUESTED
+  DELETED
+}
+
+enum RiskComfort {
+  CONSERVATIVE
+  MODERATE
+  GROWTH
+}
+
+enum TaxRegime {
+  NEW
+  OLD
+}
+
+enum IncomeCategory {
+  SALARY
+  BUSINESS
+  FREELANCE
+  RENTAL
+  OTHER
+}
+
+enum ExpenseCategory {
+  HOUSING
+  GROCERIES
+  UTILITIES
+  TRANSPORT
+  HEALTHCARE
+  EDUCATION
+  LIFESTYLE
+  INSURANCE
+  OTHER
+}
+
+enum InflationType {
+  GENERAL
+  EDUCATION
+  MEDICAL
+}
+
+enum DebtCategory {
+  HOME_LOAN
+  EDUCATION_LOAN
+  CAR_LOAN
+  PERSONAL_LOAN
+  CREDIT_CARD
+  OTHER
+}
+
+enum AssetBucket {
+  EMERGENCY_CASH
+  FIXED_DEPOSIT
+  EPF_PPF
+  DEBT_FUND
+  EQUITY_FUND
+  GOLD
+  OTHER
+}
+
+enum GoalCategory {
+  EMERGENCY_FUND
+  HOME
+  EDUCATION
+  RETIREMENT
+  VEHICLE
+  TRAVEL
+  WEDDING
+  OTHER
+}
+
+enum RiskBucket {
+  SHORT_TERM
+  MEDIUM_TERM
+  LONG_TERM
+}
+
+enum GoalStatus {
+  ACTIVE
+  PAUSED
+  ACHIEVED
+}
+
+enum PlanCreator {
+  SYSTEM
+  USER
+  BUDDY
+}
+
+enum LifeEventType {
+  INCOME_CHANGE
+  JOB_BREAK
+  NEW_EMI
+  LUMP_SUM
+  EXPENSE_SHOCK
+  GOAL_DELAY
+  STEP_UP_CHANGE
+}
+
+enum CheckInMood {
+  CALM
+  CONFIDENT
+  STRESSED
+  UNSURE
+}
+
+enum StreakType {
+  MONTHLY_CHECKIN
+  SAVINGS_HABIT
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  TOOL
+}
+
+enum ConsentPurpose {
+  PLANNING_DATA_PROCESSING
+  PRIVACY_TERMS
+  DATA_EXPORT
+  DATA_DELETION
+  NOTIFICATIONS_EMAIL
+  PHASE2_PARTNER_HANDOFF
+}
+
+enum ActorType {
+  USER
+  SYSTEM
+}
+
+enum NotificationType {
+  CHECKIN_REMINDER
+  MONTHLY_REVIEW
+  OFF_TRACK_ALERT
+  TAX_DEADLINE
+  GOAL_MILESTONE
+  PLAN_UPDATE
+  PRIVACY_NOTICE
+}
+
+enum ActionProposalType {
+  EDIT_GOAL
+  CHANGE_SAVING_TARGET
+  ADOPT_SCENARIO
+}
+
+enum ActionProposalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+}
+
+model User {
+  id             String     @id @default(cuid())
+  emailHash      String     @unique
+  emailEncrypted String
+  locale         String     @default("en")
+  status         UserStatus @default(ACTIVE)
+  lastLoginAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  profile             Profile?
+  incomes             Income[]
+  expenses            Expense[]
+  debts               Debt[]
+  assets              Asset[]
+  goals               Goal[]
+  plans               Plan[]
+  scenarios           Scenario[]
+  lifeEvents          LifeEvent[]
+  checkIns            CheckIn[]
+  healthScoreSnaps    HealthScoreSnapshot[]
+  streaks             Streak[]
+  chatMessages        ChatMessage[]
+  consentLogs         ConsentLog[]
+  auditLogs           AuditLog[]
+  notifications       Notification[]
+  sessions            Session[]
+  actionProposals     ActionProposal[]
+
+  @@index([status])
+}
+
+model OtpChallenge {
+  id          String    @id @default(cuid())
+  emailHash   String
+  codeHash    String
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([emailHash, createdAt])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Profile {
+  id                  String      @id @default(cuid())
+  userId              String      @unique
+  displayNameEncrypted String?
+  ageBand             String?
+  cityTier            String?
+  riskComfort         RiskComfort @default(MODERATE)
+  dependentsCount     Int         @default(0)
+  taxRegimePreference   TaxRegime   @default(NEW)
+  gamificationEnabled   Boolean     @default(true)
+  notifyMonthlyReview   Boolean     @default(true)
+  notifyCheckInReminder Boolean     @default(true)
+  notifyOffTrackAlert   Boolean     @default(true)
+  notifyTaxDeadline     Boolean     @default(true)
+  notifyEmailChannel    Boolean     @default(true)
+  notifyInAppChannel    Boolean     @default(true)
+  monthlySavingTargetInr Decimal?   @db.Decimal(15, 2)
+  onboardingCompleted   Boolean     @default(false)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Income {
+  id               String         @id @default(cuid())
+  userId           String
+  label            String
+  category         IncomeCategory @default(SALARY)
+  monthlyAmountInr Decimal        @db.Decimal(15, 2)
+  annualGrowthPct  Decimal        @default(6.00) @db.Decimal(5, 2)
+  isTaxable        Boolean        @default(true)
+  isActive         Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
+
+model Expense {
+  id               String          @id @default(cuid())
+  userId           String
+  label            String
+  category         ExpenseCategory @default(OTHER)
+  monthlyAmountInr Decimal         @db.Decimal(15, 2)
+  essential        Boolean         @default(true)
+  inflationType    InflationType   @default(GENERAL)
+  isActive         Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
+
+model Debt {
+  id                String       @id @default(cuid())
+  userId            String
+  label             String
+  labelEncrypted    String?
+  category          DebtCategory @default(OTHER)
+  outstandingInr    Decimal      @db.Decimal(15, 2)
+  emiInr            Decimal      @db.Decimal(15, 2)
+  annualInterestPct Decimal      @db.Decimal(5, 2)
+  remainingMonths   Int
+  isActive          Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
+
+model Asset {
+  id                     String      @id @default(cuid())
+  userId                 String
+  label                  String
+  bucket                 AssetBucket @default(OTHER)
+  currentValueInr        Decimal     @db.Decimal(15, 2)
+  monthlyContributionInr Decimal     @default(0) @db.Decimal(15, 2)
+  isLiquid               Boolean     @default(false)
+  goalId                 String?
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal Goal? @relation(fields: [goalId], references: [id], onDelete: SetNull)
+
+  @@index([userId, bucket])
+}
+
+model Goal {
+  id                  String        @id @default(cuid())
+  userId              String
+  title               String
+  titleEncrypted      String?
+  category            GoalCategory  @default(OTHER)
+  targetAmountTodayInr Decimal      @db.Decimal(15, 2)
+  targetDate          DateTime
+  priority            Int           @default(1)
+  inflationType       InflationType @default(GENERAL)
+  riskBucket          RiskBucket    @default(MEDIUM_TERM)
+  currentAllocatedInr Decimal       @default(0) @db.Decimal(15, 2)
+  status              GoalStatus    @default(ACTIVE)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assets Asset[]
+
+  @@index([userId, status, priority])
+}
+
+model Plan {
+  id              String   @id @default(cuid())
+  userId          String
+  title           String
+  isActive        Boolean  @default(true)
+  activeVersionId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions  PlanVersion[]
+  scenarios Scenario[]
+  checkIns  CheckIn[]
+
+  @@index([userId, isActive])
+}
+
+model PlanVersion {
+  id                 String      @id @default(cuid())
+  planId             String
+  versionNumber      Int
+  assumptionsJson    Json
+  summaryJson        Json
+  allocationsJson    Json
+  lowProjectionJson  Json
+  baseProjectionJson Json
+  highProjectionJson Json
+  createdBy          PlanCreator @default(SYSTEM)
+  createdAt          DateTime    @default(now())
+
+  plan                 Plan                  @relation(fields: [planId], references: [id], onDelete: Cascade)
+  healthScoreSnapshots HealthScoreSnapshot[]
+
+  @@unique([planId, versionNumber])
+  @@index([planId, createdAt])
+}
+
+model Scenario {
+  id                   String   @id @default(cuid())
+  userId               String
+  planId               String
+  name                 String
+  description          String?
+  descriptionEncrypted String?
+  overridesJson        Json
+  resultJson    Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan       Plan        @relation(fields: [planId], references: [id], onDelete: Cascade)
+  lifeEvents LifeEvent[]
+
+  @@index([userId, planId])
+}
+
+model LifeEvent {
+  id              String        @id @default(cuid())
+  userId          String
+  scenarioId      String?
+  eventType       LifeEventType
+  title           String
+  eventMonth      Int
+  durationMonths  Int?
+  deltaMonthlyInr Decimal?      @db.Decimal(15, 2)
+  lumpSumInr      Decimal?      @db.Decimal(15, 2)
+  metadataJson    Json?
+  createdAt       DateTime      @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario Scenario? @relation(fields: [scenarioId], references: [id], onDelete: SetNull)
+
+  @@index([userId, scenarioId])
+}
+
+model CheckIn {
+  id                    String      @id @default(cuid())
+  userId                String
+  planId                String?
+  monthKey              String
+  actualSavingsInr      Decimal     @db.Decimal(15, 2)
+  actualExpensesInr     Decimal     @db.Decimal(15, 2)
+  goalContributionsJson Json
+  mood                  CheckInMood @default(CALM)
+  notesEncrypted        String?
+  completedAt           DateTime    @default(now())
+  createdAt             DateTime    @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, monthKey])
+  @@index([userId, completedAt])
+}
+
+model HealthScoreSnapshot {
+  id                String   @id @default(cuid())
+  userId            String
+  planVersionId     String?
+  monthKey          String
+  totalScore        Int
+  savingsRateScore  Int
+  emergencyScore    Int
+  insuranceScore    Int      @default(0)
+  debtRatioScore    Int
+  goalCoverageScore Int
+  topActionsJson    Json?
+  assumptionsJson   Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planVersion PlanVersion? @relation(fields: [planVersionId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, monthKey])
+  @@index([userId, monthKey])
+}
+
+model Streak {
+  id                 String     @id @default(cuid())
+  userId             String
+  streakType         StreakType
+  currentCount       Int        @default(0)
+  longestCount       Int        @default(0)
+  lastCompletedMonth String?
+  updatedAt          DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, streakType])
+}
+
+model ChatMessage {
+  id              String   @id @default(cuid())
+  userId          String
+  role            ChatRole
+  locale          String   @default("en")
+  contentRedacted String
+  toolCallsJson   Json?
+  toolResultsJson Json?
+  provider        String?
+  model           String?
+  createdAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ConsentLog {
+  id            String         @id @default(cuid())
+  userId        String
+  purpose       ConsentPurpose
+  scope         String
+  granted       Boolean
+  policyVersion String
+  ipHash        String?
+  userAgentHash String?
+  metadataJson  Json?
+  createdAt     DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+}
+
+model AuditLog {
+  id           String    @id @default(cuid())
+  userId       String?
+  action       String
+  entityType   String
+  entityId     String?
+  actorType    ActorType @default(USER)
+  metadataJson Json?
+  createdAt    DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+}
+
+model Notification {
+  id             String              @id @default(cuid())
+  userId         String
+  type           NotificationType
+  channel        NotificationChannel @default(IN_APP)
+  titleKey       String
+  bodyParamsJson Json?
+  readAt         DateTime?
+  scheduledFor   DateTime?
+  sentAt         DateTime?
+  createdAt      DateTime            @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model ActionProposal {
+  id                 String               @id @default(cuid())
+  userId             String
+  actionType         ActionProposalType
+  status             ActionProposalStatus @default(PENDING)
+  title              String
+  whatSummary        String
+  whySummary         String
+  impactJson         Json
+  risksJson          Json
+  payloadJson        Json
+  requiresOtp        Boolean              @default(false)
+  otpVerifiedAt      DateTime?
+  beforeVersionId    String?
+  afterVersionId     String?
+  beforeSnapshotJson Json?
+  afterSnapshotJson  Json?
+  decidedAt          DateTime?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, createdAt])
+}
