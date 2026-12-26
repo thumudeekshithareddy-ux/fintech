@@ -1,0 +1,114 @@
+name: Check RBI MPC RSS Feed
+
+on:
+  schedule:
+    # Daily at 04:30 UTC (10:00 IST); MPC meets bimonthly (6x/year).
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+# Minimum default permissions; only this alert job requests issues: write.
+permissions: {}
+
+jobs:
+  check-rbi-rss:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Check RBI RSS for new Monetary Policy Statements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          FEED_URL = "https://rbi.org.in/pressreleases_rss.xml"
+          USER_AGENT = "FutureBuddy-Kairo-MPC-Watcher/1.0 (+https://github.com/thumudeekshithareddy-ux/fintech)"
+          KEYWORDS = re.compile(
+              r"\b(monetary policy|mpc|resolution of the monetary policy|bi-monthly monetary policy|policy repo rate)\b",
+              re.IGNORECASE,
+          )
+
+          req = urllib.request.Request(FEED_URL, headers={"User-Agent": USER_AGENT})
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              xml_bytes = resp.read()
+
+          root = ET.fromstring(xml_bytes)
+          matches = []
+          for item in root.findall(".//item"):
+              title = (item.findtext("title") or "").strip()
+              link = (item.findtext("link") or "").strip()
+              pub_date = (item.findtext("pubDate") or "").strip()
+              if KEYWORDS.search(title) and link.startswith("https://"):
+                  matches.append({"title": title, "link": link, "pubDate": pub_date})
+
+          if not matches:
+              print("No matching MPC press releases in feed.")
+              sys.exit(0)
+
+          repo = os.environ["REPO"]
+          existing_raw = subprocess.check_output(
+              [
+                  "gh", "issue", "list",
+                  "--repo", repo,
+                  "--state", "all",
+                  "--label", "rbi-mpc",
+                  "--limit", "100",
+                  "--json", "body",
+              ],
+              text=True,
+          )
+          existing_bodies = "\n".join((i.get("body") or "") for i in json.loads(existing_raw))
+
+          subprocess.run(
+              [
+                  "gh", "label", "create", "rbi-mpc",
+                  "--repo", repo,
+                  "--color", "c2410c",
+                  "--description", "RBI Monetary Policy Statement review",
+              ],
+              check=False,
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+          )
+
+          for item in matches:
+              if item["link"] in existing_bodies:
+                  print(f"Already notified: {item['title']}")
+                  continue
+              body = "\n".join([
+                  "A new Monetary Policy-related press release appeared in the RBI RSS feed:",
+                  "",
+                  f"- **Title:** {item['title']}",
+                  f"- **Published:** {item['pubDate'] or 'Unknown'}",
+                  f"- **Link:** {item['link']}",
+                  "",
+                  "### Manual review checklist",
+                  "1. Open the official RBI press release and confirm the Policy Repo Rate.",
+                  "2. Confirm `data/market.json` reflects the updated rate (or update manually).",
+                  "3. Run `python3 scripts/update_data.py --validate-only`.",
+                  "",
+                  "_This RSS workflow only opens review issues and never modifies repository files._",
+              ])
+              subprocess.check_call(
+                  [
+                      "gh", "issue", "create",
+                      "--repo", repo,
+                      "--title", f"RBI MPC update to review: {item['title'][:80]}",
+                      "--label", "rbi-mpc",
+                      "--body", body,
+                  ]
+              )
+          PY

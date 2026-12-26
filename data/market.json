@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "cpiInflation": {
+    "value": null,
+    "unit": "% YoY",
+    "referencePeriod": "Not yet fetched (Base 2024=100, All-India Combined)",
+    "asOf": null,
+    "fetchedAt": null,
+    "sourceName": "MoSPI (eSankhyiki)",
+    "sourceUrl": "https://esankhyiki.mospi.gov.in/",
+    "stale": true,
+    "licence": "GODL-India (verify exact wording on data.gov.in / mospi.gov.in)",
+    "attributionText": "Source: Ministry of Statistics and Programme Implementation (MoSPI), All-India Combined CPI."
+  },
+  "rbiRepoRate": {
+    "value": null,
+    "unit": "% p.a.",
+    "referencePeriod": "Not yet entered (manual update from RBI)",
+    "effectiveDate": null,
+    "asOf": null,
+    "fetchedAt": null,
+    "sourceName": "Reserve Bank of India (RBI)",
+    "sourceUrl": "https://data.rbi.org.in/DBIE/#/dbie/home",
+    "stale": true,
+    "licence": "RBI Website Disclaimer — accurate reproduction without modification with appropriate acknowledgement.",
+    "attributionText": "Source: Reserve Bank of India (RBI). Reproduced without modification for informational context."
+  }
+}

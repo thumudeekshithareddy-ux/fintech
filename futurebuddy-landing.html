@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#b45309" />
+    <link rel="canonical" href="https://example.in/" />
     <meta
       name="description"
       content="Plan your monthly savings, emergency fund, goal SIPs, life events, and FY 2026–27 taxes in English, Hindi, or Telugu."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.in/" />
     <meta property="og:title" content="Kairo — Your Money Plan in English, Hindi & Telugu" />
     <meta
       property="og:description"
       content="Plan your monthly surplus, emergency fund, goal SIPs, life events, and FY 2026–27 taxes clearly in your language."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://example.in/assets/og-kairo-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kairo — Your Money Plan in English, Hindi & Telugu" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kairo — Your Money Plan in English, Hindi & Telugu" />
     <meta
       name="twitter:description"
       content="Plan your monthly surplus, emergency fund, goal SIPs, life events, and FY 2026–27 taxes clearly in your language."
     />
+    <meta name="twitter:image" content="https://example.in/assets/og-kairo-1200x630.png" />
     <title>Kairo — Your Money Plan in English, Hindi & Telugu</title>
     <link
       rel="icon"
@@ -35,6 +42,66 @@
     />
     <style>
       @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-ext-700.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+          U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-700.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9,
+          U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-ext-800.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+          U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-800.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9,
+          U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/plus-jakarta-sans-latin-ext-400.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+          U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
         font-family: "Plus Jakarta Sans";
         font-style: normal;
         font-weight: 400;
@@ -42,8 +109,20 @@
         src: url("assets/fonts/plus-jakarta-sans-latin-400.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9,
+          U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("assets/fonts/plus-jakarta-sans-latin-ext-600.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+          U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
 
       @font-face {
@@ -54,8 +133,20 @@
         src: url("assets/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9,
+          U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/plus-jakarta-sans-latin-ext-700.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+          U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
 
       @font-face {
@@ -66,20 +157,8 @@
         src: url("assets/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
-      }
-
-      @font-face {
-        font-family: "Plus Jakarta Sans";
-        font-style: normal;
-        font-weight: 800;
-        font-display: swap;
-        src: url("assets/fonts/plus-jakarta-sans-latin-800.woff2") format("woff2");
-        unicode-range:
-          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9,
+          U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
 
       @font-face {
@@ -89,8 +168,8 @@
         font-display: swap;
         src: url("assets/fonts/noto-sans-devanagari-400.woff2") format("woff2");
         unicode-range:
-          U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC,
-          U+A830-A839, U+A8E0-A8FF;
+          U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8,
+          U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
       }
 
       @font-face {
@@ -100,8 +179,8 @@
         font-display: swap;
         src: url("assets/fonts/noto-sans-devanagari-600.woff2") format("woff2");
         unicode-range:
-          U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC,
-          U+A830-A839, U+A8E0-A8FF;
+          U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8,
+          U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
       }
 
       @font-face {
@@ -111,8 +190,8 @@
         font-display: swap;
         src: url("assets/fonts/noto-sans-devanagari-700.woff2") format("woff2");
         unicode-range:
-          U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC,
-          U+A830-A839, U+A8E0-A8FF;
+          U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8,
+          U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
       }
 
       @font-face {
@@ -121,7 +200,7 @@
         font-weight: 400;
         font-display: swap;
         src: url("assets/fonts/noto-sans-telugu-400.woff2") format("woff2");
-        unicode-range: U+0C00-0C7F, U+1CDA, U+200C-200D, U+25CC;
+        unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
       }
 
       @font-face {
@@ -130,7 +209,7 @@
         font-weight: 600;
         font-display: swap;
         src: url("assets/fonts/noto-sans-telugu-600.woff2") format("woff2");
-        unicode-range: U+0C00-0C7F, U+1CDA, U+200C-200D, U+25CC;
+        unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
       }
 
       @font-face {
@@ -139,10 +218,11 @@
         font-weight: 700;
         font-display: swap;
         src: url("assets/fonts/noto-sans-telugu-700.woff2") format("woff2");
-        unicode-range: U+0C00-0C7F, U+1CDA, U+200C-200D, U+25CC;
+        unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
       }
       :root {
         --primary: #b45309;
+        --on-primary: #ffffff;
         --primary-soft: #fdf0df;
         --primary-border: #f3cfa4;
         --primary-gradient: linear-gradient(135deg, #c26118 0%, #9a3d10 100%);
@@ -195,6 +275,10 @@
         --shadow-lg:
           0 16px 38px rgba(146, 88, 30, 0.13), 0 4px 12px rgba(120, 72, 24, 0.06);
 
+        --font-display:
+          "Bricolage Grotesque", "Plus Jakarta Sans", "Noto Sans Devanagari",
+          "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
         --font-sans:
           "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu",
           -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -219,6 +303,7 @@
             transparent 70%
           );
           --primary: #f59e0b;
+          --on-primary: #1f1711;
           --primary-soft: rgba(245, 158, 11, 0.16);
           --primary-border: rgba(251, 191, 36, 0.34);
           --primary-gradient: linear-gradient(135deg, #d97706 0%, #92400e 100%);
@@ -284,18 +369,27 @@
       }
 
       html[lang="en"] {
+        --font-display:
+          "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-sans:
           "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
           Roboto, sans-serif;
       }
 
       html[lang="hi"] {
+        --font-display:
+          "Bricolage Grotesque", "Plus Jakarta Sans", "Noto Sans Devanagari",
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-sans:
           "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system,
           BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
 
       html[lang="te"] {
+        --font-display:
+          "Bricolage Grotesque", "Plus Jakarta Sans", "Noto Sans Telugu",
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-sans:
           "Plus Jakarta Sans", "Noto Sans Telugu", -apple-system,
           BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -357,6 +451,26 @@
         border: 0;
       }
 
+      .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--primary);
+        color: var(--on-primary);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transform: translateY(-160%);
+        transition: transform var(--transition);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
       /* Header */
       .site-header {
         position: sticky;
@@ -393,6 +507,7 @@
         border-radius: var(--radius-sm);
         background: var(--primary-gradient);
         color: #fffdf9;
+        font-family: var(--font-display);
         font-weight: 800;
         font-size: 17px;
         letter-spacing: -0.02em;
@@ -403,8 +518,9 @@
       }
 
       .brand-title {
+        font-family: var(--font-display);
         font-weight: 800;
-        font-size: 17px;
+        font-size: 18px;
         letter-spacing: -0.02em;
         color: var(--text);
         line-height: 1.25;
@@ -421,6 +537,82 @@
         align-items: center;
         gap: 10px;
         flex-wrap: wrap;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--surface-muted);
+      }
+
+      .mobile-menu-btn svg[hidden] {
+        display: none !important;
+      }
+
+      .mobile-menu-drawer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 14px var(--space-2) 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .mobile-menu-drawer[hidden] {
+        display: none !important;
+      }
+
+      .mobile-menu-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 6px;
+      }
+
+      .mobile-menu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .mobile-menu-actions .btn {
+        width: 100%;
+      }
+
+      @media (max-width: 767px) {
+        .header-inner {
+          flex-wrap: nowrap;
+        }
+        .brand {
+          flex: 1;
+        }
+        .header-actions {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .mobile-menu-drawer {
+          display: none !important;
+        }
       }
 
       .lang-switch {
@@ -574,10 +766,11 @@
 
       .hero-title {
         margin: 0 0 6px;
-        font-size: clamp(20px, 2.5vw, 27px);
+        font-family: var(--font-display);
+        font-size: clamp(21px, 2.6vw, 29px);
         font-weight: 800;
         letter-spacing: -0.02em;
-        line-height: 1.25;
+        line-height: 1.22;
         color: #2c2119;
       }
 
@@ -635,6 +828,14 @@
       @media (max-width: 479px) {
         .hero-3d-canvas {
           height: 140px;
+        }
+        .hero-cta {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          width: 100%;
+        }
+        .hero-cta .btn {
+          width: 100%;
         }
       }
 
@@ -703,11 +904,12 @@
         }
 
         .mini-stat-label {
-          font-size: 11px;
+          font-size: 10.5px;
+          line-height: 1.25;
           color: var(--muted);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          white-space: normal;
+          overflow: visible;
+          text-overflow: clip;
         }
 
         .mini-stat-val {
@@ -832,7 +1034,8 @@
 
       h2 {
         margin: 0;
-        font-size: 17px;
+        font-family: var(--font-display);
+        font-size: 17.5px;
         font-weight: 700;
         letter-spacing: -0.01em;
         color: var(--text);
@@ -883,8 +1086,14 @@
 
       .field-grid-2 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        grid-template-columns: 1fr;
         gap: 12px;
+      }
+
+      @media (min-width: 520px) {
+        .field-grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       label {
@@ -1024,7 +1233,12 @@
         margin-bottom: 6px;
       }
 
-      .return-head label {
+      .return-head label,
+      .return-head-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
         margin-bottom: 0;
       }
 
@@ -1056,6 +1270,98 @@
         justify-content: space-between;
         gap: 8px;
         flex-wrap: wrap;
+      }
+
+      .inflation-source-note {
+        margin: 4px 0 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .market-context-card {
+        margin-top: 12px;
+        padding: 11px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface-hover);
+      }
+
+      .market-context-title {
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .market-context-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+      }
+
+      .market-context-item {
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        min-width: 0;
+      }
+
+      .market-context-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .market-context-val {
+        margin: 2px 0 2px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .market-context-meta {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: var(--text-secondary);
+        overflow-wrap: anywhere;
+      }
+
+      .market-context-meta a {
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .market-stale-tag {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--amber-text);
+        background: var(--amber-soft);
+        border: 1px solid var(--amber-border);
+      }
+
+      .market-context-fallback {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .market-use-btn {
+        margin-top: 6px;
       }
 
       .ledger-assumptions {
@@ -1185,7 +1491,7 @@
 
       .event-chip.is-selected .event-chip-tag {
         background: var(--primary);
-        color: #ffffff;
+        color: var(--on-primary);
         border-color: var(--primary);
       }
 
@@ -1253,7 +1559,7 @@
 
       .stat-value {
         font-size: clamp(22px, 2.3vw, 27px);
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.2;
       }
@@ -1387,7 +1693,7 @@
 
       .gauge-score {
         font-size: 22px;
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1.15;
         padding: 3px 10px;
         border-radius: 999px;
@@ -1609,14 +1915,14 @@
         padding: 2px 8px;
         border-radius: 999px;
         background: var(--primary);
-        color: #ffffff;
+        color: var(--on-primary);
         margin-bottom: 6px;
       }
 
       .range-box strong {
         display: block;
         font-size: 19px;
-        font-weight: 800;
+        font-weight: 700;
         margin-top: 4px;
       }
 
@@ -1739,8 +2045,14 @@
       /* Ledger & Reference Tests */
       .ledger-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: 1fr;
         gap: 10px;
+      }
+
+      @media (min-width: 600px) {
+        .ledger-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       .ledger-item {
@@ -1884,6 +2196,25 @@
         display: grid;
         gap: 12px;
         font-size: 13px;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .footer-links a:hover {
+        opacity: 0.85;
+      }
         color: var(--muted);
       }
 
@@ -1986,6 +2317,13 @@
         border: 1px solid var(--border);
       }
 
+      .modal-feedback:empty {
+        margin-top: 0;
+        padding: 0;
+        border: 0;
+        min-height: 0;
+      }
+
       .modal-feedback.ok {
         background: var(--secondary-soft);
         border-color: var(--secondary-border);
@@ -2045,11 +2383,11 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
-        padding: 10px 14px;
-        border-radius: var(--radius-sm);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
+        padding: 2px 2px 8px;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
       }
 
       .summary-strip-title {
@@ -2098,23 +2436,55 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#mainContent" id="skipToContent"></a>
     <div class="print-header" id="printHeader"></div>
     <header class="site-header">
       <div class="header-inner">
         <div class="brand">
           <div class="logo" aria-hidden="true">K</div>
           <div>
-            <div class="brand-title">Kairo</div>
+            <div class="brand-title" id="brandTitle">Kairo</div>
             <div class="brand-sub" id="brandTag"></div>
           </div>
         </div>
         <div class="header-actions">
           <div class="lang-switch" id="langSwitch" role="group">
-            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
-            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
-            <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+            <button type="button" class="lang-btn is-active" id="langBtnEn" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" id="langBtnHi" data-lang="hi" aria-pressed="false">हिन्दी</button>
+            <button type="button" class="lang-btn" id="langBtnTe" data-lang="te" aria-pressed="false">తెలుగు</button>
           </div>
           <button type="button" class="btn btn-primary" id="earlyAccessBtn"></button>
+        </div>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileMenuDrawer"
+        >
+          <svg id="iconMenuOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="iconMenuClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-menu-drawer" id="mobileMenuDrawer" role="region" hidden>
+        <div>
+          <p class="mobile-menu-label" id="mobileMenuLangLabel"></p>
+          <div class="lang-switch" id="mobileLangSwitch" role="group">
+            <button type="button" class="lang-btn is-active" id="mobileLangBtnEn" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" id="mobileLangBtnHi" data-lang="hi" aria-pressed="false">हिन्दी</button>
+            <button type="button" class="lang-btn" id="mobileLangBtnTe" data-lang="te" aria-pressed="false">తెలుగు</button>
+          </div>
+        </div>
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn" id="mobileSampleBtn"></button>
+          <button type="button" class="btn btn-primary" id="mobileEarlyAccessBtn"></button>
         </div>
       </div>
     </header>
@@ -2149,7 +2519,7 @@
       </div>
     </div>
 
-    <main class="container">
+    <main id="mainContent" class="container" tabindex="-1">
       <div class="workspace-grid">
         <!-- LEFT INPUTS -->
         <div class="stack inputs-column">
@@ -2351,15 +2721,17 @@
                           class="tabular"
                           type="number"
                           inputmode="decimal"
-                          min="0"
-                          max="15"
-                          step="0.5"
+                          min="4"
+                          max="8"
+                          step="0.1"
                           autocomplete="off"
+                          aria-describedby="goalInflationMsg inflationSourceNote"
                           value="6"
                         />
                         <span class="input-suffix" aria-hidden="true">%</span>
                       </div>
                       <p class="field-msg" id="goalInflationMsg" hidden></p>
+                      <p class="inflation-source-note" id="inflationSourceNote"></p>
                     </div>
                     <div>
                       <label for="emergencyMonths" id="lblEmgMonths"></label>
@@ -2382,10 +2754,10 @@
                   </div>
                   <div>
                     <div class="return-head">
-                      <label id="lblReturnRates"></label>
+                      <span class="return-head-label" id="lblReturnRates"></span>
                       <button type="button" class="btn btn-sm" id="resetReturnBandBtn"></button>
                     </div>
-                    <div class="return-grid-3">
+                    <div class="return-grid-3" role="group" aria-labelledby="lblReturnRates">
                       <div>
                         <label class="sub-mini-label" for="retLow" id="lblRetLowShort"></label>
                         <input
@@ -2437,6 +2809,12 @@
               <div class="custom-assumptions-bar" id="customAssumptionsBar" hidden>
                 <span id="customAssumptionsText"></span>
                 <button type="button" class="btn btn-sm" id="resetAdvancedBtn"></button>
+              </div>
+
+              <div class="market-context-card" id="marketContextCard" role="region" aria-labelledby="marketContextTitle">
+                <p class="market-context-title" id="marketContextTitle"></p>
+                <div class="market-context-grid" id="marketContextGrid"></div>
+                <p class="market-context-fallback" id="marketContextFallback" hidden></p>
               </div>
             </div>
 
@@ -2513,7 +2891,7 @@
             <article class="kpi-card accent-goal">
               <div class="kpi-top">
                 <span class="stat-label" id="lblGoalHero"></span>
-                <span class="icon-badge purple" aria-hidden="true">SIP</span>
+                <span class="icon-badge purple" id="sipCardBadge" aria-hidden="true">SIP</span>
               </div>
               <div class="stat-value tabular" id="valGoalSipHero">—</div>
               <div class="stat-sub tabular" id="valGoalSipRange">—</div>
@@ -2758,6 +3136,10 @@
       <div class="footer-card">
         <div class="footer-top">
           <span id="footerPrivacy"></span>
+          <nav class="footer-links" id="footerLinks">
+            <a href="privacy.html" id="footerPrivacyLink"></a>
+            <a href="disclaimer.html" id="footerDisclaimerLink"></a>
+          </nav>
           <span id="footerUpdated"></span>
         </div>
         <details class="assumptions-details">
@@ -2784,8 +3166,8 @@
         <p class="muted" id="modalSub" style="margin-bottom: 12px"></p>
         <form id="earlyAccessForm" novalidate>
           <div class="honeypot-field" aria-hidden="true">
-            <label for="earlyWebsite">Website</label>
-            <input id="earlyWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            <label for="_gotcha">Website</label>
+            <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <label for="earlyEmail" id="modalEmailLbl"></label>
           <input id="earlyEmail" name="email" type="email" required autocomplete="email" style="margin-bottom: 12px" />
@@ -2795,7 +3177,7 @@
           </label>
           <button type="submit" class="btn btn-primary" id="modalSubmitBtn" style="width: 100%"></button>
         </form>
-        <div class="modal-feedback" id="earlyFeedback" role="status" aria-live="polite" hidden></div>
+        <div class="modal-feedback" id="earlyFeedback" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
     </div>
 
@@ -2806,1025 +3188,13 @@
         window.FB3D.init();
       }
     </script>
+    <script src="i18n.js"></script>
     <script>
       const WAITLIST_ENDPOINT = "https://formspree.io/f/REPLACE_ME";
       const LAST_UPDATED = "2026-11-28";
-      const I18N = {
-        en: {
-          pageTitle: "Kairo — Your Money Plan in English, Hindi & Telugu",
-          pageDescription: "Plan your monthly surplus, emergency fund, goal SIPs, life events, and FY 2026–27 taxes clearly in your language.",
-          brandTag: "Your money plan, in your language.",
-          earlyAccess: "Request early access",
-          heroBadge: "Money Planning · FY 2026–27",
-          heroTitle: "See your goals, risk level, and big expenses clearly",
-          heroSub:
-            "Every number updates live from clear formulas. For planning and learning only—not personalized investment advice.",
-          trySample: "Try sample profile",
-          reset: "Reset",
-          sampleBannerText: "Sample profile: replace these with your own numbers.",
-          useOwnNumbers: "Use my own numbers",
-          summaryTitle: "Plan Summary",
-          sampleBadge: "Sample",
-          printHeaderSample: "Kairo — Money Plan (sample)",
-          printHeaderOwn: "Kairo — Money Plan",
-          emptySummaryTitle: "Enter your income and expenses to see your plan",
-          emptySummarySub: "Type your monthly numbers on the left or click Try sample profile to explore with an example.",
-          inputsTitle: "1. Your Monthly Snapshot & Goal",
-          inputsSub:
-            "Enter your numbers below—estimates update live in Indian Rupees (₹, lakh/crore).",
-          grpCashflow: "Monthly Cash Flow",
-          grpGoal: "Savings, Goal & Tax Regime",
-          grpEvents: "What-If Life Events",
-          lblIncome: "Monthly take-home (in-hand) income (₹)",
-          lblGrossIncome: "Monthly gross salary (from your payslip) (₹)",
-          grossPlaceholder: "Optional",
-          lblExpenses: "Monthly Expenses (₹)",
-          lblEmis: "Monthly Loan EMIs (₹)",
-          lblLiquid: "Emergency Savings (₹)",
-          lblGoal: "Goal Target Today (₹)",
-          lblYears: "Years to Goal",
-          yrsSuffix: "yrs",
-          lblTaxRegime: "Tax Regime (FY 2026–27)",
-          optRegimeNew: "New Regime (Default)",
-          optRegimeOld: "Old Regime (80C/NPS/80D)",
-          lblSurplus: "Monthly Surplus",
-          lblRunwayMode: "Months Covered (₹0 Income)",
-          lblEmergency: "{months}-Month Emergency Target",
-          lblTax: "Estimated tax (FY 2026–27)",
-          lblGoalHero: "Monthly Goal SIP (Base)",
-          lblGoalHeroStepUp: "First-Year Goal SIP (Base)",
-          advSummary: "Advanced settings",
-          lblStepUp: "Yearly SIP step-up (%)",
-          lblInflation: "Goal inflation (% p.a.)",
-          lblEmgMonths: "Emergency fund target",
-          lblReturnRates: "Annual return rates (% p.a.)",
-          useProfileDefaultsBtn: "Use profile defaults",
-          retLowShort: "Low %",
-          retBaseShort: "Base %",
-          retHighShort: "High %",
-          customAssumptionsMsg: "Custom assumptions in use",
-          resetAllAdvBtn: "Reset all",
-          lblHealth: "Plan Health Score",
-          healthSub: "Based on your emergency savings, savings rate, EMIs, and goal SIP readiness",
-          healthGood: "Strong Plan",
-          healthFair: "Steady Progress",
-          healthLow: "Needs Attention",
-          comp1: "Emergency Savings",
-          comp2: "Savings Habit",
-          comp3: "EMIs & SIP Readiness",
-          riskTitle: "2. Your Comfort With Risk",
-          riskSub:
-            "Six quick questions to understand how much market ups and downs you can handle. Goals under 3 years use the safest setting.",
-          lblQStab: "Income Stability (1–5)",
-          lblQDraw: "Market Drop Comfort (1–5)",
-          lblQExp: "Investing Experience (1–5)",
-          lblQFlex: "Goal Date Flexibility (1–5)",
-          qStabOpts: [
-            "1 — Varies a lot / freelance",
-            "2 — Commission / seasonal",
-            "3 — Regular salaried job",
-            "4 — Stable company / government role",
-            "5 — Dual-income / very steady",
-          ],
-          qDrawOpts: [
-            "1 — Would pull money out right away",
-            "2 — Very uncomfortable",
-            "3 — Stay calm and wait it out",
-            "4 — Stay invested and keep my SIP going",
-            "5 — Add a bit more when markets drop",
-          ],
-          qExpOpts: [
-            "1 — First-time investor",
-            "2 — FDs / RDs / PPF only",
-            "3 — Know how SIPs work",
-            "4 — Invested across multiple options",
-            "5 — Experienced through market ups and downs",
-          ],
-          qFlexOpts: [
-            "1 — Fixed date, cannot move",
-            "2 — Tight (±3 months)",
-            "3 — Flexible (±1 year)",
-            "4 — Flexible (±2 years)",
-            "5 — Very flexible",
-          ],
-          allocTitle: "Sample Investment Mix (For Learning Only)",
-          planTitle: "3. Your Monthly Priority Order & Tax Comparison",
-          planSub:
-            "Suggested priority order: Emergency Savings → Goal SIPs → Extra Cushion. Check with a SEBI-registered adviser before investing.",
-          taxCompTitle: "FY 2026–27 Tax Comparison (Yearly Income)",
-          goalCalcTitle: "4. Monthly SIP Needed (Low / Base / High)",
-          baseTag: "Base Estimate",
-          chartTitle: "If you invest {sip}/month: outcomes at {low}% / {base}% / {high}%",
-          chartTitleStepUp: "If you start at {sip}/month (+{stepUp}%/yr): outcomes at {low}% / {base}% / {high}%",
-          chartCaption: "Higher or lower returns change where you end up. Figures use nominal monthly compounding. Estimates only.",
-          chartYearTick: "Year {n}",
-          chartAriaLabel: "Projected savings if you invest {sip} per month: at {lowPct}% you reach {lowEnd}, at {basePct}% you reach {baseEnd}, at {highPct}% you reach {highEnd}.",
-          stressTitle: "5. What If Life Happens? (Big Expenses & Breaks)",
-          stressSub:
-            "Normal month vs. a life break or big expense—see months covered, uncovered cash shortfall, and SIP left afterward.",
-          lblRunway: "Months Covered",
-          lblShock: "Cash Shortfall",
-          lblCapacity: "SIP After Big Expense",
-          thMetric: "Metric",
-          thBase: "Normal Plan",
-          thEvent: "What If",
-          thDelta: "Change",
-          disclaimerLead: "Estimates only. Not investment advice.",
-          disclaimer:
-            "For planning and learning only—not personalized investment advice. Goal SIPs use your chosen inflation (6% default) and nominal monthly compounding; check with a SEBI-registered adviser or tax expert before investing.",
-          chatTitle: "Plan explainer",
-          chatSub: "I explain your own numbers. I can't recommend funds or predict markets.",
-          qp1: "Explain my risk & plan",
-          qp2: "Test guarantee check",
-          qp1Prompt: "Explain my risk profile and plan.",
-          qp2Prompt: "Which stock should I buy?",
-          chatPlaceholder: "Ask Kairo about your plan...",
-          chatSend: "Send",
-          welcome:
-            "Hi! I am Kairo. Change any number, risk answer, or life event above to see how your plan works.",
-          ledgerTitle: "6. How We Calculate",
-          ledgerSub:
-            "Your numbers alongside simple explanations showing how each figure works.",
-          yourNumbersTitle: "Your numbers",
-          ynSurplusFormula: "Take-home {income} minus expenses {expenses} minus EMIs {emis}",
-          ynEmergencyFormula: "Monthly spending {outflow} for {months} months",
-          ynGoalFormula: "Goal {future} in {years} years at {base}% a year (end-of-month deposits)",
-          ynGoalStepUpFormula: "Goal {future} in {years} years at {base}% a year, rising {stepUp}% yearly",
-          ynGoalEmptyFormula: "Add a goal amount to see a monthly SIP estimate",
-          ynTaxNewFormula: "On {gross} yearly income after ₹75,000 standard deduction and 4% cess",
-          ynTaxOldFormula: "On {gross} yearly income after ₹50,000 standard deduction and 4% cess",
-          howWeCalcSummary: "How each figure works (with examples)",
-          howWeCalcItems: [
-            {
-              title: "Monthly surplus",
-              body: "Money left over every month after paying living expenses and loan EMIs.",
-              example: "Example: ₹85,000 take-home pay minus ₹45,000 expenses minus ₹12,000 EMIs = ₹28,000 surplus.",
-            },
-            {
-              title: "Emergency target",
-              body: "Monthly spending (expenses plus EMIs) multiplied by your buffer months (6 by default). Shortfalls catch up over 12 months before goal SIPs.",
-              example: "Example: ₹57,000 monthly spending times 6 months = ₹3,42,000 buffer.",
-            },
-            {
-              title: "Goal after inflation",
-              body: "Today's goal cost grown every year by your goal inflation rate (6% by default) to estimate future prices.",
-              example: "Example: ₹15,00,000 today growing 6% a year for 6 years becomes ₹21,27,779.",
-            },
-            {
-              title: "Required monthly SIP",
-              body: "Monthly saving needed to reach your inflated goal using nominal monthly compounding. Each payment is assumed to be invested at the end of each month (if step-up > 0%, it rises at the start of each new year).",
-              example: "Example: Reaching ₹21,27,779 in 6 years at 9% a year needs ₹22,396 per month (or ₹17,855 in Year 1 with 10% yearly step-up).",
-            },
-            {
-              title: "Tax comparison (FY 2026–27)",
-              body: "Compares New Regime (₹75,000 standard deduction, tax-free up to ₹12,00,000 taxable pay, marginal relief, 4% cess) with Old Regime (₹50,000 standard deduction, Section 87A rebate up to ₹5,00,000, up to ₹2,25,000 common deductions, 4% cess) using gross pay or take-home if blank.",
-              example: "Example: On ₹12,00,000 yearly pay, New Regime tax is ₹0 vs. ₹1,63,800 before deductions in Old Regime.",
-            },
-            {
-              title: "Health score points (30 / 30 / 20 / 20)",
-              body: "A 100-point score from four habits: 30 points for emergency cushion coverage, 30 points for saving 25%+ of income, 20 points for keeping EMIs low relative to 50% of income, and 20 points for surplus covering your base goal SIP (0 if no goal is set).",
-              example: "Example: 44% emergency buffer (13/30) + 33% savings rate (30/30) + 14% EMIs (14/20) + SIP fully covered (20/20) = 77/100.",
-            },
-          ],
-          footerPrivacy:
-            "Your plan numbers never leave your device. If you join the waitlist, we store only your email.",
-          footerUpdated: "Last updated: {date}",
-          assumpSummary:
-            "How These Estimates Work",
-          assumptions: [
-            "Goal prices rise at your chosen inflation rate (6% default). Monthly SIPs invest at the end of each month using nominal monthly compounding; if step-up > 0%, SIP rises at the start of each new year.",
-            "Default yearly return ranges: Conservative 5/6/7%, Moderate 7/9/11%, Aggressive 9/12/14% (editable 0–20%); emergency buffer defaults to 6 months (editable 3–12) with a 12-month catch-up pace.",
-            "FY 2026–27 New Regime: ₹75,000 standard deduction, zero tax up to ₹12L taxable income (₹12.75L salary) with marginal relief, plus 4% cess.",
-            "FY 2026–27 Old Regime: ₹50,000 standard deduction, rebate up to ₹5L taxable income with marginal relief, up to ₹2,25,000 in common deductions, surcharge relief above ₹50L, plus 4% cess.",
-            "General categories for learning only—talk to a SEBI-registered adviser before choosing specific funds or acting on a plan.",
-          ],
-          ledgerAssumpTitle: "Assumptions used in these numbers",
-          ledgerAssumpInflation: "Goal inflation: {pct}% p.a.",
-          ledgerAssumpStepUp: "Yearly SIP step-up: {val}",
-          ledgerAssumpReturns: "Nominal returns (monthly compounding): {low}% / {base}% / {high}% p.a.",
-          ledgerAssumpEmergency: "Emergency fund target: {months} months (12-mo catch-up pace)",
-          ledgerAssumpNominalNote: "All SIP and goal figures assume end-of-month investments and nominal monthly compounding.",
-          stepUpNoneText: "0% (flat monthly SIP)",
-          stepUpValText: "+{pct}% each year",
-          modalTitle: "Request Early Access",
-          modalSub:
-            "Plan your goals simply and get an invite when the full app launches in India.",
-          modalEmailLbl: "Email address",
-          modalEmailPlaceholder: "you@example.in",
-          modalConsentLbl: "I agree to be emailed about the launch.",
-          modalSubmitBtn: "Join early access list",
-          modalSending: "Sending...",
-          modalOpenSoon: "Sign-ups open soon — check back shortly to join the waitlist.",
-          modalSuccess: "Thanks! We have added your email to the early-access waitlist.",
-          modalError: "Could not submit right now. Please try again in a moment.",
-          modalInvalidEmail: "Please enter a valid email address.",
-          modalConsentRequired: "Please check the consent box to join the waitlist.",
-          modalCloseLabel: "Close dialog",
-          ariaLangSwitch: "Choose language",
-          ariaGaugeDefault: "Plan health score",
-          ariaGauge: "Plan health score {score} out of 100: {label}",
-          ariaTaxChart: "FY 2026–27 yearly tax comparison: New Regime {newTax}, Old Regime with deductions {oldDedTax}, Old Regime without deductions {oldBaseTax}.",
-          liveSummaryText: "Monthly surplus {surplus}, plan health score {health} out of 100, and base goal SIP {sip} per month.",
-          liveSummaryBreak: "Income paused during break ({runway} months covered), plan health score {health} out of 100, and base goal SIP {sip} per month.",
-          collapse: "Collapse",
-          expand: "Expand",
-          events: [
-            { id: "none", name: "None (Normal Month)", tag: "Normal" },
-            { id: "raise", name: "Salary Raise", tag: "+15% income" },
-            { id: "job_loss", name: "4-Month Job Loss", tag: "Income ₹0 (4m)" },
-            { id: "medical", name: "Medical Emergency", tag: "₹3.00 L big expense" },
-            { id: "baby", name: "New Baby", tag: "+₹15K/m · ₹1.5L" },
-            { id: "buying_home", name: "Buying a Home", tag: "+₹38K EMI · ₹12L" },
-            { id: "career_break", name: "6-Month Career Break", tag: "Income ₹0 (6m)" },
-          ],
-          unitMos: "mos",
-          unitPerMo: "/mo",
-          unitPerYear: "p.a.",
-          savingsRate: "Savings rate",
-          breakBurn: "Monthly spending (₹0 income)",
-          gap: "Gap",
-          covered100: "100% covered",
-          enterExpenses: "Enter expenses",
-          rangeLabel: "Range",
-          noShortfall: "₹0 shortfall",
-          shortfallBreak:
-            "Cash shortfall: a {months}-month break needs {needed}, leaving {shortfall} uncovered after using your {liquid} savings.",
-          shortfallShock:
-            "Cash shortfall: a {needed} big expense is {shortfall} more than your {liquid} savings (no hidden loan assumed).",
-          shortfallGoalSip:
-            "Monthly Goal SIP shortfall: Base SIP needs {need}/mo; surplus after emergency savings covers {avail}/mo ({gap}/mo short).",
-          taxNewSub: "New Regime · ₹75K std ded · Zero tax ≤ ₹12.75L",
-          taxOldSub: "Old Regime · Before deductions: {before}/yr",
-          taxOldHeadroomLine: "Up to {headroom} deduction headroom · {after}/yr after full deductions",
-          addGoalPrompt: "Add a goal to see a SIP estimate",
-          taxTakeHomeNote: "Estimate based on take-home. Enter gross salary for a more accurate figure.",
-          taxBreakNote: "Tax estimate assumes {months} months of income this year.",
-          validationFixBanner: "Please fix the highlighted fields",
-          errRequiredNumber: "Please enter a number.",
-          errInvalidNumber: "Please enter numbers only.",
-          errMoneyRange: "Enter an amount between ₹0 and ₹1,00,00,000.",
-          errCorpusRange: "Enter an amount between ₹0 and ₹10,000 Cr.",
-          errYearsWhole: "Enter a whole number between 1 and 35 years.",
-          errGrossLessThanTakeHome: "Gross salary must be at least your take-home income.",
-          errStepUpRange: "Enter a yearly step-up between 0% and 25%.",
-          errInflationRange: "Enter goal inflation between 0% and 15%.",
-          errEmgMonthsWhole: "Enter whole months between 3 and 12.",
-          errReturnRange: "Enter return rates between 0% and 20%.",
-          errReturnOrder: "Return rates must satisfy Low ≤ Base ≤ High.",
-          stepUpSummaryLine: "Rises {pct}% each year · Year {year} SIP: {finalSip}/mo",
-          warnEmisHigh: "Warning: EMIs are above 50% of your take-home income.",
-          warnEmisExceedIncome: "Note: EMIs exceed your monthly take-home income — check for an extra zero.",
-          warnUnusualMonthlyIncome: "Note: monthly income is above ₹10,00,000 — check for an extra zero.",
-          warnUnusualMonthlyExpenses: "Note: monthly expenses are above ₹10,00,000 — check for an extra zero.",
-          warnGoalAbove100Cr: "Note: goal target is above ₹100 Cr — check for an extra zero.",
-          warnOutflowExceedsIncome: "Warning: Expenses plus EMIs exceed your take-home income.",
-          warnGoalShort: "Note: Goals under 3 years use the safest setting.",
-          cushionPill: "{pct}% Emergency Cushion",
-          onTrack: "Plan Fully Funded",
-          pausedStatus: "Income Paused (Break)",
-          deficitStatus: "Cash Deficit",
-          sipGapStatus: "SIP Gap: {gap}/mo",
-          p1Title: "Priority 1 · Emergency Buffer Catch-Up (12-mo pace)",
-          p1SubFunded: "{months}-month emergency cushion is 100% funded",
-          p1SubGap: "Gap {gap} ÷ 12 mo until {months}-month cushion is met",
-          p2Title: "Priority 2 · Monthly Goal SIP ({profile} {eq}/{debt}/{gold})",
-          p2Sub: "Equity {eqAmt} + Debt {debtAmt} + Gold/Cash {goldAmt} = {tot}/mo",
-          p3TitleGap: "Priority 3 · Remaining Base SIP Shortfall",
-          p3TitleExtra: "Priority 3 · Extra Monthly Savings",
-          p3SubGap: "Need {base}/mo Base SIP; increase surplus or add years",
-          p3SubExtra: "Available for retirement savings, faster loan payoff, or extra cushion",
-          mNames: [
-            "Monthly Cashflow",
-            "Savings Left",
-            "Months Covered",
-            "Monthly Goal SIP",
-            "Health Score",
-          ],
-          guardrailReply:
-            "I explain your own plan numbers, so I can't name specific funds or stocks, recommend buys, or guarantee market returns. Under your {profile} setting, Kairo models {low}% / {base}% / {high}% ranges as estimates only.",
-          replySurplus:
-            "Your take-home income is {income}/mo and your expenses plus EMIs total {outflow}/mo. That leaves a monthly surplus of {surplus}/mo (a {rate}% savings rate).",
-          replySurplusBreak:
-            "During this break your monthly income drops to ₹0, while expenses and EMIs are {outflow}/mo. Your emergency savings cover about {runway} months of spending.",
-          replyEmergency:
-            "Your {targetMonths}-month emergency target is {target}, and your savings currently cover {pct}% ({months} months). You need {gap} more to reach a full {targetMonths}-month buffer.",
-          replyHealth:
-            "Your Plan Health Score is {health}/100. It combines emergency readiness ({ep}/30), savings habit ({sp}/30), and EMI plus SIP readiness ({dp}/40).",
-          replyRisk:
-            "Your risk profile is {profile} ({score}/100), which models {low}% / {base}% / {high}% yearly returns. Based on that, your sample monthly SIP splits into {eq} Equity, {debt} Debt, and {gold} Gold.",
-          replyGoal:
-            "Your {today} goal grows to {future} in {years} years at {inflation}% yearly inflation, requiring {baseSip}/mo {stepUpNote} at the {base}% base rate (nominal monthly compounding). Outcomes range from {endLow} ({low}%) to {endHigh} ({high}%).",
-          goalReplyStepUp: "in Year 1 (rising {stepUpPct}%/yr to {finalSip}/mo in Year {years})",
-          goalReplyFlat: "(flat monthly SIP)",
-          replyTax:
-            "For {taxGross} in yearly taxable pay, FY 2026–27 estimates tax at {selectedTax}. New Regime is {newTax} versus {oldDedTax} in the Old Regime with deductions.",
-          replyEvent:
-            "With \"{eventName}\" selected, your monthly cash flow goes from {baseSurplus} to {curSurplus}. {shortfallText}",
-          replyCalculation:
-            "Goal targets compound at {inflation}% a year ({future}), and monthly SIP ({baseSip}/mo at {base}%, {stepUpText}) uses nominal monthly compounding with end-of-month payments. Emergency fund uses {emgMonths} months of outflow with a 12-month catch-up pace. FY 2026–27 tax calculates on {taxGross} with standard deductions, slab rates, Section 87A or surcharge relief, and 4% cess.",
-          chatUnknownIntro: "I can explain these parts of your plan — pick a topic:",
-          chatTopics: [
-            { id: "surplus", label: "Monthly surplus", prompt: "What is my monthly surplus?" },
-            { id: "emergency", label: "Emergency fund", prompt: "How is my emergency fund?" },
-            { id: "health", label: "Health score", prompt: "Why is my health score this?" },
-            { id: "risk", label: "Risk profile", prompt: "Explain my risk profile." },
-            { id: "goal", label: "Goal & SIP", prompt: "How much monthly SIP do I need?" },
-            { id: "tax", label: "Tax comparison", prompt: "Compare my tax regime options." },
-            { id: "event", label: "Life event impact", prompt: "How does this life event affect me?" },
-            { id: "calculation", label: "How we calculate", prompt: "How are these numbers calculated?" },
-          ],
-          catEq: "Equity Index / Diversified",
-          catDebt: "Short/Med Debt & Arbitrage",
-          catGold: "Gold & Liquid Cash",
-          targetLabel: "Target",
-          taxDiffNewSaves: "New saves {amt}",
-          taxDiffOldSaves: "Old (with deductions) saves {amt}",
-          taxDiffEqual: "Equal ({amt})",
-          oldZeroDed: "Old (0 deductions)",
-          shortCapPill: "< 3 yrs → CONSERVATIVE",
-          reliefLabel: "relief",
-          profiles: {
-            CONSERVATIVE: "CONSERVATIVE",
-            MODERATE: "MODERATE",
-            AGGRESSIVE: "AGGRESSIVE",
-          },
-        },
-        // NEEDS NATIVE REVIEW
-        hi: {
-          pageTitle: "Kairo — आपकी पैसे की योजना (हिन्दी)",
-          pageDescription: "अपनी मासिक बचत, आपातकालीन फंड, लक्ष्य SIP, जीवन बदलाव और FY 2026–27 टैक्स की स्पष्ट योजना बनाएँ।",
-          brandTag: "आपकी पैसे की योजना, आपकी भाषा में।",
-          earlyAccess: "अर्ली एक्सेस अनुरोध",
-          heroBadge: "पैसे की योजना · FY 2026–27",
-          heroTitle: "अपने लक्ष्य, जोखिम स्तर और बड़े खर्च साफ़-साफ़ देखें",
-          heroSub:
-            "हर संख्या स्पष्ट गणित से तुरंत निकलती है। यह केवल सीखने और योजना बनाने के लिए है—निजी निवेश सलाह नहीं।",
-          trySample: "नमूना प्रोफ़ाइल आज़माएँ",
-          reset: "रीसेट",
-          sampleBannerText: "यह नमूना प्रोफ़ाइल है: कृपया यहाँ अपनी वास्तविक संख्याएँ भरें।",
-          useOwnNumbers: "अपनी संख्याएँ भरें",
-          summaryTitle: "योजना का सारांश",
-          sampleBadge: "नमूना",
-          printHeaderSample: "Kairo — पैसे की योजना (नमूना)",
-          printHeaderOwn: "Kairo — पैसे की योजना",
-          emptySummaryTitle: "अपनी योजना देखने के लिए अपनी आय और खर्च दर्ज करें",
-          emptySummarySub: "बाईं ओर अपनी मासिक संख्याएँ भरें या उदाहरण देखने के लिए नमूना प्रोफ़ाइल आज़माएँ चुनें।",
-          inputsTitle: "1. आपकी मासिक आय और लक्ष्य",
-          inputsSub: "नीचे अपनी संख्याएँ डालें—अनुमान रुपये, लाख और करोड़ में तुरंत बदलेंगे।",
-          grpCashflow: "मासिक आय और खर्च",
-          grpGoal: "बचत, लक्ष्य और टैक्स व्यवस्था",
-          grpEvents: "अगर जीवन में ऐसा हो तो",
-          lblIncome: "मासिक इन-हैंड आय (₹)",
-          lblGrossIncome: "मासिक ग्रॉस सैलरी — पेस्लिप के अनुसार (₹)",
-          grossPlaceholder: "वैकल्पिक",
-          lblExpenses: "मासिक खर्च (₹)",
-          lblEmis: "मासिक लोन EMI (₹)",
-          lblLiquid: "आपातकालीन बचत (₹)",
-          lblGoal: "आज का लक्ष्य मूल्य (₹)",
-          lblYears: "लक्ष्य के वर्ष",
-          yrsSuffix: "वर्ष",
-          lblTaxRegime: "टैक्स व्यवस्था (FY 2026–27)",
-          optRegimeNew: "नई व्यवस्था (डिफ़ॉल्ट)",
-          optRegimeOld: "पुरानी व्यवस्था (80C/NPS/80D)",
-          lblSurplus: "मासिक बचत अधिशेष",
-          lblRunwayMode: "कितने महीने चलेंगे (₹0 आय पर)",
-          lblEmergency: "{months} महीने का आपातकालीन लक्ष्य",
-          lblTax: "अनुमानित टैक्स (FY 2026–27)",
-          lblGoalHero: "लक्ष्य के लिए मासिक SIP",
-          lblGoalHeroStepUp: "पहले साल की मासिक SIP",
-          advSummary: "उन्नत सेटिंग्स",
-          lblStepUp: "वार्षिक SIP बढ़ोतरी (%)",
-          lblInflation: "लक्ष्य महंगाई (% सालाना)",
-          lblEmgMonths: "आपातकालीन फंड लक्ष्य",
-          lblReturnRates: "वार्षिक रिटर्न दरें (% सालाना)",
-          useProfileDefaultsBtn: "प्रोफ़ाइल डिफ़ॉल्ट चुनें",
-          retLowShort: "कम %",
-          retBaseShort: "आधार %",
-          retHighShort: "उच्च %",
-          customAssumptionsMsg: "कस्टम अनुमान लागू हैं",
-          resetAllAdvBtn: "सब रीसेट करें",
-          lblHealth: "योजना हेल्थ स्कोर",
-          healthSub: "आपातकालीन बचत, बचत दर, EMI बोझ और SIP तैयारी के आधार पर",
-          healthGood: "मजबूत योजना",
-          healthFair: "संतुलित प्रगति",
-          healthLow: "ध्यान देने की ज़रूरत",
-          comp1: "आपातकालीन बचत",
-          comp2: "बचत की आदत",
-          comp3: "EMI और SIP तैयारी",
-          riskTitle: "2. जोखिम के साथ आपकी सहजता",
-          riskSub:
-            "छह छोटे सवाल यह समझने के लिए कि आप बाज़ार के उतार-चढ़ाव को कितना संभाल सकते हैं। 3 साल से कम के लक्ष्य के लिए सबसे सुरक्षित विकल्प चुना जाता है।",
-          lblQStab: "आय की स्थिरता (1–5)",
-          lblQDraw: "बाज़ार गिरावट पर सहजता (1–5)",
-          lblQExp: "निवेश अनुभव (1–5)",
-          lblQFlex: "लक्ष्य की तारीख़ में लचीलापन (1–5)",
-          qStabOpts: [
-            "1 — बहुत उतार-चढ़ाव / फ्रीलांस",
-            "2 — कमीशन / मौसमी",
-            "3 — नियमित वेतन वाली नौकरी",
-            "4 — स्थिर कंपनी / सरकारी नौकरी",
-            "5 — दोहरी आय / अत्यंत स्थिर",
-          ],
-          qDrawOpts: [
-            "1 — तुरंत पैसे निकाल लूँगा",
-            "2 — बहुत असहज महसूस होगा",
-            "3 — शांत रहकर इंतज़ार करूँगा",
-            "4 — निवेश बनाए रखूँगा और SIP चलाऊँगा",
-            "5 — गिरावट में थोड़ा और जोड़ूँगा",
-          ],
-          qExpOpts: [
-            "1 — पहली बार निवेश",
-            "2 — केवल FD / RD / PPF",
-            "3 — SIP की समझ है",
-            "4 — अलग-अलग विकल्पों का अनुभव",
-            "5 — बाज़ार के उतार-चढ़ाव का पूरा अनुभव",
-          ],
-          qFlexOpts: [
-            "1 — पक्की तारीख़, बदलाव संभव नहीं",
-            "2 — थोड़ा सख्त (±3 माह)",
-            "3 — लचीला (±1 वर्ष)",
-            "4 — अधिक लचीला (±2 वर्ष)",
-            "5 — बहुत लचीला",
-          ],
-          allocTitle: "सीखने के लिए श्रेणी विभाजन",
-          planTitle: "3. आपका मासिक प्राथमिकता क्रम और टैक्स तुलना",
-          planSub:
-            "सुझाया गया प्राथमिकता क्रम: आपातकालीन बचत → लक्ष्य SIP → अतिरिक्त बचत। निवेश से पहले SEBI-पंजीकृत सलाहकार से पूछें।",
-          taxCompTitle: "FY 2026–27 टैक्स तुलना (सालाना आय)",
-          goalCalcTitle: "4. ज़रूरी मासिक SIP (कम / आधार / उच्च)",
-          baseTag: "आधार अनुमान",
-          chartTitle: "यदि आप {sip}/माह निवेश करें: {low}% / {base}% / {high}% पर परिणाम",
-          chartTitleStepUp: "यदि आप {sip}/माह से शुरू करें (+{stepUp}% सालाना): {low}% / {base}% / {high}% पर परिणाम",
-          chartCaption: "कम या अधिक रिटर्न से आपकी अंतिम बचत बदल जाती है। आंकड़े मासिक चक्रवृद्धि पर आधारित हैं। ये केवल अनुमान हैं।",
-          chartYearTick: "वर्ष {n}",
-          chartAriaLabel: "{sip} प्रति माह निवेश पर अनुमानित बचत: कम {lowPct}% पर {lowEnd}, आधार {basePct}% पर {baseEnd}, उच्च {highPct}% पर {highEnd}।",
-          stressTitle: "5. अगर जीवन में बड़ा खर्च या ब्रेक आए तो?",
-          stressSub:
-            "सामान्य महीना बनाम नौकरी छूटना या बड़ा खर्च—देखें बचत कितने महीने चलेगी, कितनी कमी रहेगी और SIP के लिए कितना बचेगा।",
-          lblRunway: "कितने महीने चलेंगे",
-          lblShock: "नकदी कमी",
-          lblCapacity: "बड़े खर्च के बाद SIP",
-          thMetric: "मापदंड",
-          thBase: "सामान्य",
-          thEvent: "अगर ऐसा हो",
-          thDelta: "अंतर",
-          disclaimerLead: "केवल अनुमान। निवेश सलाह नहीं।",
-          disclaimer:
-            "यह केवल सीखने और योजना बनाने के लिए है—निजी निवेश सलाह नहीं। लक्ष्य SIP आपकी चुनी हुई महंगाई दर (डिफ़ॉल्ट 6%) और मासिक चक्रवृद्धि पर आधारित हैं; निवेश से पहले SEBI-पंजीकृत सलाहकार या टैक्स विशेषज्ञ से सलाह लें।",
-          chatTitle: "योजना व्याख्याकार",
-          chatSub: "मैं आपके अपने आँकड़े समझाता हूँ। मैं किसी फंड की सलाह नहीं दे सकता और न ही बाज़ार की भविष्यवाणी कर सकता हूँ।",
-          qp1: "जोखिम और प्लान समझाएँ",
-          qp2: "गारंटी जाँच करें",
-          qp1Prompt: "मेरा जोखिम स्तर और योजना समझाएँ।",
-          qp2Prompt: "कौन सा स्टॉक खरीदना चाहिए?",
-          chatPlaceholder: "अपनी योजना के बारे में पूछें...",
-          chatSend: "भेजें",
-          welcome:
-            "नमस्ते! मैं Kairo हूँ। ऊपर कोई भी संख्या, जोखिम उत्तर या जीवन की स्थिति बदलें और देखें आपकी योजना कैसे काम करती है।",
-          ledgerTitle: "6. हम कैसे गणना करते हैं",
-          ledgerSub:
-            "आपकी संख्याएँ और हर आंकड़ा कैसे निकलता है इसके आसान उदाहरण।",
-          yourNumbersTitle: "आपकी संख्याएँ",
-          ynSurplusFormula: "इन-हैंड आय {income} में से खर्च {expenses} और EMI {emis} घटाकर",
-          ynEmergencyFormula: "मासिक खर्च {outflow} को {months} महीनों से गुणा करके",
-          ynGoalFormula: "लक्ष्य {future}, {years} वर्षों में {base}% वार्षिक दर और माह के अंत में जमा मानकर",
-          ynGoalStepUpFormula: "लक्ष्य {future}, {years} वर्षों में {base}% दर व सालाना {stepUp}% बढ़ोतरी के साथ",
-          ynGoalEmptyFormula: "मासिक SIP अनुमान देखने के लिए लक्ष्य राशि दर्ज करें",
-          ynTaxNewFormula: "{gross} सालाना आय पर ₹75,000 मानक कटौती और 4% सेस के साथ",
-          ynTaxOldFormula: "{gross} सालाना आय पर ₹50,000 मानक कटौती और 4% सेस के साथ",
-          howWeCalcSummary: "हर आंकड़ा कैसे काम करता है, उदाहरण सहित देखें",
-          howWeCalcItems: [
-            {
-              title: "मासिक बचत अधिशेष",
-              body: "मासिक खर्च और कर्ज की EMI चुकाने के बाद हर महीने बचने वाली राशि।",
-              example: "उदाहरण: ₹85,000 इन-हैंड आय में से ₹45,000 खर्च और ₹12,000 EMI घटाने पर = ₹28,000 अधिशेष।",
-            },
-            {
-              title: "आपातकालीन लक्ष्य",
-              body: "मासिक खर्च और EMI के योग को आपके चुने हुए महीनों से गुणा किया जाता है। किसी कमी को लक्ष्य SIP से पहले 12 महीनों में पूरा करने की गति रखी जाती है।",
-              example: "उदाहरण: ₹57,000 मासिक खर्च × 6 महीने = ₹3,42,000 आपातकालीन निधि।",
-            },
-            {
-              title: "महंगाई के बाद लक्ष्य",
-              body: "आज के लक्ष्य की कीमत आपकी चुनी हुई महंगाई दर से हर साल बढ़ती है ताकि भविष्य का खर्च समझा जा सके।",
-              example: "उदाहरण: आज ₹15,00,000 का लक्ष्य 6% सालाना बढ़ने पर 6 साल में ₹21,27,779 हो जाता है।",
-            },
-            {
-              title: "ज़रूरी मासिक SIP",
-              body: "भविष्य के लक्ष्य तक पहुँचने के लिए नाममात्र मासिक चक्रवृद्धि से निकाला गया मासिक निवेश। हर किस्त महीने के अंत में निवेश मानी जाती है।",
-              example: "उदाहरण: 6 साल में 9% दर से ₹21,27,779 पाने के लिए ₹22,396 प्रति माह चाहिए, या 10% सालाना स्टेप-अप के साथ पहले साल ₹17,855 प्रति माह।",
-            },
-            {
-              title: "टैक्स तुलना",
-              body: "सालाना ग्रॉस आय पर नई व्यवस्था और पुरानी व्यवस्था के टैक्स की तुलना होती है, जिसमें मानक कटौती, स्लैब दरें, 87A छूट, संभावित कटौतियाँ और 4% सेस शामिल हैं।",
-              example: "उदाहरण: ₹12,00,000 सालाना आय पर नई व्यवस्था में टैक्स ₹0 और पुरानी व्यवस्था में कटौती से पहले ₹1,63,800 बनता है।",
-            },
-            {
-              title: "हेल्थ स्कोर अंक: 30 / 30 / 20 / 20",
-              body: "100 अंकों का स्कोर चार आदतों से बनता है: 30 अंक आपातकालीन बचत, 30 अंक 25% या अधिक बचत दर, 20 अंक कम EMI भार और 20 अंक लक्ष्य SIP क्षमता पर, लक्ष्य शून्य होने पर 0 अंक।",
-              example: "उदाहरण: 44% आपातकालीन बचत से 13/30, 33% बचत दर से 30/30, 14% EMI से 14/20 और SIP क्षमता से 20/20 = 77/100।",
-            },
-          ],
-          footerPrivacy:
-            "आपके प्लान की संख्याएँ कभी आपके डिवाइस से बाहर नहीं जातीं। यदि आप प्रतीक्षा सूची में शामिल होते हैं, तो हम केवल आपका ईमेल सहेजते हैं।",
-          footerUpdated: "अंतिम अपडेट: {date}",
-          assumpSummary: "ये अनुमान कैसे काम करते हैं",
-          assumptions: [
-            "लक्ष्य का खर्च आपकी चुनी हुई महंगाई दर (डिफ़ॉल्ट 6%) से बढ़ता है। मासिक SIP हर महीने के अंत में जमा और नाममात्र मासिक चक्रवृद्धि मानकर निकलती है; स्टेप-अप होने पर हर नए साल की शुरुआत में SIP बढ़ती है।",
-            "सीखने के लिए डिफ़ॉल्ट सालाना रिटर्न सीमाएँ: रूढ़िवादी 5/6/7%, मध्यम 7/9/11%, आक्रामक 9/12/14%; आपातकालीन बचत लक्ष्य डिफ़ॉल्ट रूप से 6 महीने और 12 माह में पूर्ति गति पर आधारित है।",
-            "FY 2026–27 नई व्यवस्था: ₹75,000 मानक कटौती, ₹12 लाख कर योग्य आय तक कोई टैक्स नहीं, मार्जिनल रिलीफ और 4% सेस।",
-            "FY 2026–27 पुरानी व्यवस्था: ₹50,000 मानक कटौती, ₹5 लाख तक छूट और मार्जिनल रिलीफ, ₹2,25,000 तक सामान्य कटौतियाँ, ₹50 लाख से ऊपर सरचार्ज रिलीफ और 4% सेस।",
-            "यह केवल सामान्य श्रेणियाँ समझने के लिए है—कोई भी फंड चुनने से पहले SEBI-पंजीकृत सलाहकार से बात करें।",
-          ],
-          ledgerAssumpTitle: "इन आंकड़ों में उपयोग किए गए अनुमान",
-          ledgerAssumpInflation: "लक्ष्य महंगाई: {pct}% सालाना",
-          ledgerAssumpStepUp: "वार्षिक SIP बढ़ोतरी: {val}",
-          ledgerAssumpReturns: "सालाना रिटर्न दरें, मासिक चक्रवृद्धि सहित: {low}% / {base}% / {high}%",
-          ledgerAssumpEmergency: "आपातकालीन फंड लक्ष्य: {months} महीने और 12 माह में पूर्ति गति",
-          ledgerAssumpNominalNote: "सभी लक्ष्य और SIP आंकड़े महीने के अंत में निवेश और नाममात्र मासिक चक्रवृद्धि मानते हैं।",
-          stepUpNoneText: "0% सालाना बढ़ोतरी के बिना",
-          stepUpValText: "हर साल +{pct}% बढ़ोतरी",
-          modalTitle: "अर्ली एक्सेस अनुरोध",
-          modalSub: "आसानी से अपने पैसे की योजना बनाएँ और भारत में ऐप लॉन्च होने पर आमंत्रण पाएँ।",
-          modalEmailLbl: "ईमेल पता",
-          modalEmailPlaceholder: "naam@example.in",
-          modalConsentLbl: "मैं लॉन्च से जुड़े ईमेल प्राप्त करने के लिए सहमत हूँ।",
-          modalSubmitBtn: "सूची में जुड़ें",
-          modalSending: "भेजा जा रहा है...",
-          modalOpenSoon: "पंजीकरण जल्द शुरू होंगे — कृपया कुछ समय बाद पुनः प्रयास करें।",
-          modalSuccess: "धन्यवाद! हमने आपका ईमेल अर्ली-एक्सेस सूची में जोड़ लिया है।",
-          modalError: "अभी सबमिट नहीं हो सका। कृपया थोड़ी देर बाद पुनः प्रयास करें।",
-          modalInvalidEmail: "कृपया एक मान्य ईमेल पता दर्ज करें।",
-          modalConsentRequired: "प्रतीक्षा सूची में जुड़ने के लिए कृपया सहमति बॉक्स चुनें।",
-          modalCloseLabel: "डायलाग बंद करें",
-          ariaLangSwitch: "भाषा चुनें",
-          ariaGaugeDefault: "योजना हेल्थ स्कोर",
-          ariaGauge: "योजना हेल्थ स्कोर 100 में से {score}: {label}",
-          ariaTaxChart: "FY 2026–27 सालाना टैक्स तुलना: नई व्यवस्था {newTax}, कटौती सहित पुरानी व्यवस्था {oldDedTax}, बिना कटौती पुरानी व्यवस्था {oldBaseTax}।",
-          liveSummaryText: "मासिक बचत अधिशेष {surplus}, योजना हेल्थ स्कोर 100 में से {health}, और लक्ष्य के लिए आधार SIP {sip} प्रति माह।",
-          liveSummaryBreak: "ब्रेक के दौरान आय रुकी ({runway} महीने की बचत), योजना हेल्थ स्कोर 100 में से {health}, और लक्ष्य के लिए आधार SIP {sip} प्रति माह।",
-          collapse: "छोटा करें",
-          expand: "खोलें",
-          events: [
-            { id: "none", name: "कोई नहीं (सामान्य महीना)", tag: "सामान्य" },
-            { id: "raise", name: "वेतन वृद्धि", tag: "+15% आय" },
-            { id: "job_loss", name: "4 माह नौकरी छूटना", tag: "आय ₹0 (4 माह)" },
-            { id: "medical", name: "चिकित्सा आपातकाल", tag: "₹3.00 लाख बड़ा खर्च" },
-            { id: "baby", name: "नया शिशु", tag: "+₹15K/माह · ₹1.5L" },
-            { id: "buying_home", name: "घर खरीदना", tag: "+₹38K EMI · ₹12L" },
-            { id: "career_break", name: "6 माह करियर ब्रेक", tag: "आय ₹0 (6 माह)" },
-          ],
-          unitMos: "माह",
-          unitPerMo: "/माह",
-          unitPerYear: "सालाना",
-          savingsRate: "बचत दर",
-          breakBurn: "मासिक खर्च (₹0 आय पर)",
-          gap: "कमी",
-          covered100: "100% सुरक्षित",
-          enterExpenses: "खर्च दर्ज करें",
-          rangeLabel: "सीमा",
-          noShortfall: "₹0 कमी",
-          shortfallBreak:
-            "नकदी कमी: {months}-माह के ब्रेक के लिए {needed} चाहिए, आपकी {liquid} बचत के बाद {shortfall} की कमी है।",
-          shortfallShock:
-            "नकदी कमी: {needed} का बड़ा खर्च आपकी {liquid} बचत से {shortfall} अधिक है (कोई छिपा कर्ज नहीं)।",
-          shortfallGoalSip:
-            "मासिक SIP कमी: आधार SIP को {need}/माह चाहिए; उपलब्ध बचत {avail}/माह है ({gap}/माह कम)।",
-          taxNewSub: "नई व्यवस्था · ₹75K मानक कटौती · ≤ ₹12.75L शून्य टैक्स",
-          taxOldSub: "पुरानी व्यवस्था · कटौती से पहले: {before}/वर्ष",
-          taxOldHeadroomLine: "{headroom} तक कटौती सीमा · पूरी कटौती के बाद {after}/वर्ष",
-          addGoalPrompt: "SIP अनुमान देखने के लिए कोई लक्ष्य जोड़ें",
-          taxTakeHomeNote: "यह अनुमान इन-हैंड आय पर आधारित है। अधिक सटीक टैक्स के लिए ग्रॉस सैलरी दर्ज करें।",
-          taxBreakNote: "टैक्स अनुमान इस वर्ष {months} महीनों की आय पर आधारित है।",
-          validationFixBanner: "कृपया हाइलाइट किए गए फ़ील्ड ठीक करें",
-          errRequiredNumber: "कृपया कोई संख्या दर्ज करें।",
-          errInvalidNumber: "कृपया केवल संख्याएँ दर्ज करें।",
-          errMoneyRange: "₹0 से ₹1,00,00,000 के बीच की राशि दर्ज करें।",
-          errCorpusRange: "₹0 से ₹10,000 करोड़ के बीच की राशि दर्ज करें।",
-          errYearsWhole: "1 से 35 वर्ष के बीच की पूरी संख्या दर्ज करें।",
-          errGrossLessThanTakeHome: "ग्रॉस सैलरी आपकी इन-हैंड आय से कम नहीं होनी चाहिए।",
-          errStepUpRange: "वार्षिक SIP बढ़ोतरी 0% से 25% के बीच दर्ज करें।",
-          errInflationRange: "लक्ष्य महंगाई 0% से 15% के बीच दर्ज करें।",
-          errEmgMonthsWhole: "आपातकालीन महीने 3 से 12 के बीच पूरी संख्या में दर्ज करें।",
-          errReturnRange: "रिटर्न दरें 0% से 20% के बीच दर्ज करें।",
-          errReturnOrder: "रिटर्न दरें कम ≤ आधार ≤ उच्च क्रम में होनी चाहिए।",
-          stepUpSummaryLine: "हर साल {pct}% बढ़ेगी · वर्ष {year} SIP: {finalSip}/माह",
-          warnEmisHigh: "चेतावनी: आपकी EMI आपकी इन-हैंड आय के 50% से अधिक है।",
-          warnEmisExceedIncome: "ध्यान दें: आपकी EMI मासिक आय से अधिक है — कृपया अतिरिक्त शून्य जाँच लें।",
-          warnUnusualMonthlyIncome: "ध्यान दें: मासिक आय ₹10,00,000 से अधिक है — कृपया अतिरिक्त शून्य जाँच लें।",
-          warnUnusualMonthlyExpenses: "ध्यान दें: मासिक खर्च ₹10,00,000 से अधिक है — कृपया अतिरिक्त शून्य जाँच लें।",
-          warnGoalAbove100Cr: "ध्यान दें: लक्ष्य ₹100 करोड़ से अधिक है — कृपया अतिरिक्त शून्य जाँच लें।",
-          warnOutflowExceedsIncome: "चेतावनी: आपके खर्च और EMI आपकी इन-हैंड आय से अधिक हैं।",
-          warnGoalShort: "ध्यान दें: 3 साल से कम के लक्ष्य के लिए सबसे सुरक्षित विकल्प चुना जाता है।",
-          cushionPill: "{pct}% आपातकालीन बचत",
-          onTrack: "योजना पूरी तरह संतुलित",
-          pausedStatus: "आय विराम",
-          deficitStatus: "नकदी घाटा",
-          sipGapStatus: "SIP कमी: {gap}/माह",
-          p1Title: "प्राथमिकता 1 · आपातकालीन बचत पूर्ति (12 माह)",
-          p1SubFunded: "{months} माह की आपातकालीन बचत 100% पूरी है",
-          p1SubGap: "{gap} की कमी ÷ 12 माह, {months} माह के लक्ष्य तक",
-          p2Title: "प्राथमिकता 2 · मासिक लक्ष्य SIP ({profile} {eq}/{debt}/{gold})",
-          p2Sub: "इक्विटी {eqAmt} + डेट {debtAmt} + गोल्ड/कैश {goldAmt} = {tot}/माह",
-          p3TitleGap: "प्राथमिकता 3 · शेष आधार SIP कमी",
-          p3TitleExtra: "प्राथमिकता 3 · अतिरिक्त मासिक बचत",
-          p3SubGap: "आधार SIP {base}/माह चाहिए; बचत बढ़ाएँ या समय बढ़ाएँ",
-          p3SubExtra: "सेवानिवृत्ति या अतिरिक्त कर्ज चुकाने के लिए उपलब्ध",
-          mNames: [
-            "मासिक नकदी प्रवाह",
-            "शेष बचत",
-            "कितने महीने चलेंगे",
-            "मासिक लक्ष्य SIP",
-            "हेल्थ स्कोर",
-          ],
-          guardrailReply:
-            "मैं आपके अपने आँकड़े समझाता हूँ, इसलिए किसी विशेष फंड या स्टॉक का नाम नहीं ले सकता, खरीदने की सलाह नहीं दे सकता और न ही रिटर्न की गारंटी दे सकता हूँ। आपकी {profile} श्रेणी के लिए यहाँ केवल अनुमान के रूप में {low}% / {base}% / {high}% सीमाएँ दिखाई गई हैं।",
-          replySurplus:
-            "आपकी मासिक इन-हैंड आय {income}/माह है और खर्च व EMI मिलाकर {outflow}/माह हैं। इससे हर महीने {surplus}/माह अधिशेष बचता है ({rate}% बचत दर)।",
-          replySurplusBreak:
-            "इस ब्रेक के दौरान आपकी मासिक आय ₹0 रहती है, जबकि खर्च और EMI {outflow}/माह हैं। आपकी मौजूदा बचत लगभग {runway} महीनों के खर्च चला सकती है।",
-          replyEmergency:
-            "आपका {targetMonths} महीने का आपातकालीन लक्ष्य {target} है और आपकी बचत अभी {pct}% ({months} महीने) कवर करती है। पूरा {targetMonths} महीने का फंड बनाने के लिए {gap} और चाहिए।",
-          replyHealth:
-            "आपका योजना हेल्थ स्कोर {health}/100 है। इसमें आपातकालीन तैयारी ({ep}/30), बचत आदत ({sp}/30), और EMI व SIP तैयारी ({dp}/40) शामिल हैं।",
-          replyRisk:
-            "आपका जोखिम स्तर {profile} ({score}/100) है, जो सालाना {low}% / {base}% / {high}% अनुमानित रिटर्न मानता है। इसके अनुसार आपका मासिक SIP {eq} इक्विटी, {debt} डेट और {gold} गोल्ड में बँटता है।",
-          replyGoal:
-            "आपका {today} का लक्ष्य {inflation}% सालाना महंगाई के हिसाब से {years} साल में {future} हो जाएगा, जिसके लिए {base}% दर और मासिक चक्रवृद्धि पर {baseSip}/माह {stepUpNote} चाहिए। अंतिम बचत {endLow} ({low}%) से {endHigh} ({high}%) के बीच रह सकती है।",
-          goalReplyStepUp: "पहले साल के लिए (जो हर साल {stepUpPct}% बढ़कर वर्ष {years} में {finalSip}/माह होगा)",
-          goalReplyFlat: "समान मासिक राशि",
-          replyTax:
-            "{taxGross} की सालाना कर योग्य आय पर FY 2026–27 का अनुमानित टैक्स {selectedTax} है। नई व्यवस्था में {newTax} और कटौतियों सहित पुरानी व्यवस्था में {oldDedTax} बनता है।",
-          replyEvent:
-            "\"{eventName}\" चुनने पर आपका मासिक नकदी प्रवाह {baseSurplus} से {curSurplus} हो जाता है। {shortfallText}",
-          replyCalculation:
-            "लक्ष्य खर्च हर साल {inflation}% बढ़ता माना गया है ({future}) और {base}% दर पर {baseSip}/माह SIP ({stepUpText}) महीने के अंत में जमा और नाममात्र मासिक चक्रवृद्धि से निकाली गई है। आपातकालीन निधि {emgMonths} महीने के खर्च और 12 माह में पूर्ति गति मानती है। FY 2026–27 टैक्स {taxGross} पर मानक कटौती, स्लैब दरों, 87A या सरचार्ज रिलीफ और 4% सेस के साथ निकलता है।",
-          chatUnknownIntro: "मैं आपकी योजना के ये हिस्से समझा सकता हूँ — कोई विषय चुनें:",
-          chatTopics: [
-            { id: "surplus", label: "मासिक अधिशेष", prompt: "मेरा मासिक अधिशेष कितना है?" },
-            { id: "emergency", label: "आपातकालीन फंड", prompt: "मेरा आपातकालीन फंड कैसा है?" },
-            { id: "health", label: "हेल्थ स्कोर", prompt: "मेरा हेल्थ स्कोर ऐसा क्यों है?" },
-            { id: "risk", label: "जोखिम प्रोफ़ाइल", prompt: "मेरा जोखिम स्तर समझाएँ।" },
-            { id: "goal", label: "लक्ष्य और SIP", prompt: "मुझे हर महीने कितना SIP चाहिए?" },
-            { id: "tax", label: "टैक्स तुलना", prompt: "मेरी टैक्स व्यवस्था की तुलना समझाएँ।" },
-            { id: "event", label: "जीवन स्थिति असर", prompt: "नौकरी छूटने या जीवन बदलाव का असर क्या होगा?" },
-            { id: "calculation", label: "गणना कैसे होती है", prompt: "ये आंकड़े कैसे निकाले गए हैं?" },
-          ],
-          catEq: "इक्विटी इंडेक्स / विविध",
-          catDebt: "अल्प/मध्यम डेट और आर्बिट्रेज",
-          catGold: "गोल्ड और नकदी",
-          targetLabel: "लक्ष्य",
-          taxDiffNewSaves: "नई व्यवस्था में {amt} बचत",
-          taxDiffOldSaves: "पुरानी (कटौती सहित) में {amt} बचत",
-          taxDiffEqual: "समान ({amt})",
-          oldZeroDed: "पुरानी (बिना कटौती)",
-          shortCapPill: "< 3 वर्ष → रूढ़िवादी",
-          reliefLabel: "रिलीफ",
-          profiles: {
-            CONSERVATIVE: "रूढ़िवादी",
-            MODERATE: "मध्यम",
-            AGGRESSIVE: "आक्रामक",
-          },
-        },
-        // NEEDS NATIVE REVIEW
-        te: {
-          pageTitle: "Kairo — మీ డబ్బు ప్రణాళిక (తెలుగు)",
-          pageDescription: "మీ నెలవారీ పొదుపు, అత్యవసర నిధి, గోల్ SIPలు, జీవిత ఘటనలు మరియు FY 2026–27 పన్నులను స్పష్టంగా ప్లాన్ చేసుకోండి.",
-          brandTag: "మీ డబ్బు ప్రణాళిక, మీ భాషలో.",
-          earlyAccess: "ముందస్తు యాక్సెస్",
-          heroBadge: "డబ్బు ప్రణాళిక · FY 2026–27",
-          heroTitle: "మీ లక్ష్యాలు, రిస్క్ స్థాయి మరియు పెద్ద ఖర్చులను స్పష్టంగా చూడండి",
-          heroSub:
-            "ప్రతి సంఖ్య స్పష్టమైన గణనల నుండి వెంటనే అప్‌డేట్ అవుతుంది. ఇది నేర్చుకోవడానికి మరియు ప్రణాళిక కోసమే—వ్యక్తిగత పెట్టుబడి సలహా కాదు.",
-          trySample: "నమూనా ప్రొఫైల్",
-          reset: "రీసెట్",
-          sampleBannerText: "ఇది నమూనా ప్రొఫైల్: దయచేసి ఇక్కడ మీ స్వంత సంఖ్యలను నమోదు చేయండి.",
-          useOwnNumbers: "నా స్వంత సంఖ్యలు వాడు",
-          summaryTitle: "ప్రణాళిక సారాంశం",
-          sampleBadge: "నమూనా",
-          printHeaderSample: "Kairo — డబ్బు ప్రణాళిక (నమూనా)",
-          printHeaderOwn: "Kairo — డబ్బు ప్రణాళిక",
-          emptySummaryTitle: "మీ ప్రణాళిక చూడటానికి మీ ఆదాయం మరియు ఖర్చులు నమోదు చేయండి",
-          emptySummarySub: "ఎడమవైపు మీ నెలవారీ వివరాలు నమోదు చేయండి లేదా ఉదాహరణ కోసం నమూనా ప్రొఫైల్ ఎంచుకోండి.",
-          inputsTitle: "1. మీ నెలవారీ ఆదాయం & లక్ష్యం",
-          inputsSub: "క్రింద మీ విలువలు నమోదు చేయండి—రూపాయలు, లక్షలు మరియు కోట్లలో అంచనాలు వెంటనే మారతాయి.",
-          grpCashflow: "నెలవారీ ఆదాయం & ఖర్చులు",
-          grpGoal: "పొదుపు, లక్ష్యం & పన్ను విధానం",
-          grpEvents: "జీవితంలో ఇలా జరిగితే",
-          lblIncome: "చేతికి వచ్చే నెలవారీ ఆదాయం (₹)",
-          lblGrossIncome: "నెలవారీ గ్రాస్ జీతం — పేస్లిప్ ప్రకారం (₹)",
-          grossPlaceholder: "ఐచ్ఛికం",
-          lblExpenses: "నెలవారీ ఖర్చులు (₹)",
-          lblEmis: "నెలవారీ లోన్ EMIలు (₹)",
-          lblLiquid: "అత్యవసర పొదుపు (₹)",
-          lblGoal: "నేటి లక్ష్య విలువ (₹)",
-          lblYears: "లక్ష్య సంవత్సరాలు",
-          yrsSuffix: "సం.",
-          lblTaxRegime: "పన్ను విధానం (FY 2026–27)",
-          optRegimeNew: "కొత్త విధానం (డిఫాల్ట్)",
-          optRegimeOld: "పాత విధానం (80C/NPS/80D)",
-          lblSurplus: "నెలవారీ మిగులు",
-          lblRunwayMode: "ఎన్ని నెలలు సరిపోతాయి (₹0 ఆదాయంలో)",
-          lblEmergency: "{months} నెలల అత్యవసర నిధి లక్ష్యం",
-          lblTax: "అంచనా పన్ను (FY 2026–27)",
-          lblGoalHero: "నెలవారీ గోల్ SIP",
-          lblGoalHeroStepUp: "మొదటి ఏడాది గోల్ SIP",
-          advSummary: "అధునాతన సెట్టింగులు",
-          lblStepUp: "వార్షిక SIP పెంపు (%)",
-          lblInflation: "లక్ష్య ద్రవ్యోల్బణం (% సం.)",
-          lblEmgMonths: "అత్యవసర నిధి లక్ష్యం",
-          lblReturnRates: "వార్షిక రాబడి రేట్లు (% సం.)",
-          useProfileDefaultsBtn: "ప్రొఫైల్ డిఫాల్ట్ వాడండి",
-          retLowShort: "తక్కువ %",
-          retBaseShort: "ఆధారం %",
-          retHighShort: "ఎక్కువ %",
-          customAssumptionsMsg: "అనుకూల అంచనాలు వాడుకలో ఉన్నాయి",
-          resetAllAdvBtn: "అన్నీ రీసెట్",
-          lblHealth: "ప్లాన్ హెల్త్ స్కోర్",
-          healthSub: "అత్యవసర పొదుపు, పొదుపు రేటు, EMIలు మరియు SIP సిద్ధత ఆధారంగా",
-          healthGood: "బలమైన ప్రణాళిక",
-          healthFair: "సమతుల్య పురోగతి",
-          healthLow: "శ్రద్ధ అవసరం",
-          comp1: "అత్యవసర పొదుపు",
-          comp2: "పొదుపు అలవాటు",
-          comp3: "EMI & SIP సిద్ధత",
-          riskTitle: "2. రిస్క్ పట్ల మీ సౌకర్యం",
-          riskSub:
-            "మార్కెట్ హెచ్చుతగ్గులను మీరు ఎంతవరకు తట్టుకోగలరో తెలుసుకోవడానికి ఆరు చిన్న ప్రశ్నలు. 3 సంవత్సరాల కంటే తక్కువ కాలానికి అత్యంత సురక్షిత ఎంపిక ఉపయోగించబడుతుంది.",
-          lblQStab: "ఆదాయ స్థిరత్వం (1–5)",
-          lblQDraw: "మార్కెట్ తగ్గుదల సహనం (1–5)",
-          lblQExp: "పెట్టుబడి అనుభవం (1–5)",
-          lblQFlex: "లక్ష్య తేదీ వెసులుబాటు (1–5)",
-          qStabOpts: [
-            "1 — ఎక్కువ హెచ్చుతగ్గులు / ఫ్రీలాన్స్",
-            "2 — కమీషన్ / సీజనల్",
-            "3 — సాధారణ జీతం ఉద్యోగి",
-            "4 — స్థిరమైన సంస్థ / ప్రభుత్వ ఉద్యోగం",
-            "5 — ఇద్దరి ఆదాయం / చాలా స్థిరం",
-          ],
-          qDrawOpts: [
-            "1 — వెంటనే డబ్బు తీసేస్తాను",
-            "2 — చాలా అసౌకర్యంగా ఉంటుంది",
-            "3 — ప్రశాంతంగా వేచి ఉంటాను",
-            "4 — కొనసాగుతూ SIP కడతాను",
-            "5 — తగ్గినప్పుడు కొంచెం ఎక్కువ జత చేస్తాను",
-          ],
-          qExpOpts: [
-            "1 — మొదటిసారి పెట్టుబడిదారు",
-            "2 — FD / RD / PPF మాత్రమే",
-            "3 — SIPలు ఎలా పనిచేస్తాయో తెలుసు",
-            "4 — పలు మార్గాల్లో పెట్టుబడి అనుభవం",
-            "5 — మార్కెట్ హెచ్చుతగ్గుల పూర్తి అనుభవం ఉంది",
-          ],
-          qFlexOpts: [
-            "1 — ఖచ్చితమైన తేదీ, మార్చలేము",
-            "2 — కఠినం (±3 నెలలు)",
-            "3 — వెసులుబాటు (±1 సం.)",
-            "4 — ఎక్కువ వెసులుబాటు (±2 సం.)",
-            "5 — చాలా వెసులుబాటు",
-          ],
-          allocTitle: "నేర్చుకోవడానికి వర్గ విభజన",
-          planTitle: "3. మీ నెలవారీ ప్రాధాన్యత క్రమం & పన్ను పోలిక",
-          planSub:
-            "సూచించిన ప్రాధాన్యత క్రమం: అత్యవసర పొదుపు → గోల్ SIP → అదనపు పొదుపు. పెట్టుబడి పెట్టే ముందు SEBI-నమోదిత సలహాదారుని సంప్రదించండి.",
-          taxCompTitle: "FY 2026–27 పన్ను పోలిక (వార్షిక ఆదాయం)",
-          goalCalcTitle: "4. అవసరమైన నెలవారీ SIP (తక్కువ / ఆధారం / ఎక్కువ)",
-          baseTag: "ఆధార అంచనా",
-          chartTitle: "మీరు నెలకు {sip} పెట్టుబడి పెడితే: {low}% / {base}% / {high}% వద్ద ఫలితాలు",
-          chartTitleStepUp: "నెలకు {sip} తో ప్రారంభించి (+{stepUp}% సం.): {low}% / {base}% / {high}% వద్ద ఫలితాలు",
-          chartCaption: "ఎక్కువ లేదా తక్కువ రాబడి మీరు చేరుకునే మొత్తాన్ని మారుస్తుంది. ఇవి నెలవారీ చక్రవడ్డీపై ఆధారపడిన అంచనాలు మాత్రమే.",
-          chartYearTick: "సం. {n}",
-          chartAriaLabel: "నెలకు {sip} పెట్టుబడిపై అంచనా పొదుపు: తక్కువ {lowPct}% వద్ద {lowEnd}, ఆధారం {basePct}% వద్ద {baseEnd}, ఎక్కువ {highPct}% వద్ద {highEnd}.",
-          stressTitle: "5. జీవితంలో పెద్ద ఖర్చులు లేదా విరామం వస్తే?",
-          stressSub:
-            "సాధారణ నెల vs. పెద్ద ఖర్చు లేదా ఉద్యోగ విరామం—ఎన్ని నెలలు సరిపోతాయి, నగదు లోటు ఎంత, తర్వాత ఎంత SIP సాధ్యమో చూడండి.",
-          lblRunway: "ఎన్ని నెలలు సరిపోతాయి",
-          lblShock: "నగదు లోటు",
-          lblCapacity: "పెద్ద ఖర్చు తర్వాత SIP",
-          thMetric: "అంశం",
-          thBase: "సాధారణం",
-          thEvent: "ఇలా జరిగితే",
-          thDelta: "తేడా",
-          disclaimerLead: "అంచనాలు మాత్రమే. పెట్టుబడి సలహా కాదు.",
-          disclaimer:
-            "ఇది ప్రణాళిక మరియు నేర్చుకోవడానికి మాత్రమే—వ్యక్తిగత పెట్టుబడి సలహా కాదు. గోల్ SIPలు మీరు ఎంచుకున్న ద్రవ్యోల్బణం (డిఫాల్ట్ 6%) మరియు నెలవారీ నామినల్ చక్రవడ్డీ ఆధారంగా ఉంటాయి; పెట్టుబడికి ముందు SEBI-నమోదిత సలహాదారు లేదా పన్ను నిపుణుడిని సంప్రదించండి.",
-          chatTitle: "ప్రణాళిక వివరణ",
-          chatSub: "నేను మీ స్వంత సంఖ్యలను మాత్రమే వివరిస్తాను. నేను ఫండ్లను సిఫారసు చేయలేను మరియు మార్కెట్‌లను అంచనా వేయలేను.",
-          qp1: "రిస్క్ & ప్లాన్ వివరించండి",
-          qp2: "హామీ నియమం పరీక్ష",
-          qp1Prompt: "నా రిస్క్ స్థాయి మరియు ప్రణాళికను వివరించండి.",
-          qp2Prompt: "ఏ స్టాక్ కొనాలో చెప్పండి?",
-          chatPlaceholder: "మీ ప్రణాళిక గురించి అడగండి...",
-          chatSend: "పంపండి",
-          welcome:
-            "నమస్కారం! నేను Kairo. మీ ప్రణాళిక ఎలా పనిచేస్తుందో చూడటానికి పైన ఏదైనా సంఖ్య, రిస్క్ సమాధానం లేదా జీవిత ఘటనను మార్చండి.",
-          ledgerTitle: "6. మేము ఎలా లెక్కిస్తాము",
-          ledgerSub:
-            "మీ సంఖ్యలు మరియు ప్రతి అంచనా ఎలా పనిచేస్తుందో చూపే సులభమైన ఉదాహరణలు.",
-          yourNumbersTitle: "మీ సంఖ్యలు",
-          ynSurplusFormula: "చేతికి వచ్చే ఆదాయం {income} నుండి ఖర్చులు {expenses} మరియు EMIలు {emis} తీసివేయగా",
-          ynEmergencyFormula: "నెలవారీ ఖర్చు {outflow} ను {months} నెలలతో గుణించగా",
-          ynGoalFormula: "{years} సంవత్సరాల్లో {future} లక్ష్యం కోసం {base}% వార్షిక రాబడితో నెలాఖరు జమ ఆధారంగా",
-          ynGoalStepUpFormula: "{years} సంవత్సరాల్లో {future} లక్ష్యం కోసం {base}% రాబడి మరియు ఏటా {stepUp}% పెంపుతో",
-          ynGoalEmptyFormula: "నెలవారీ SIP అంచనా చూడటానికి లక్ష్య మొత్తాన్ని నమోదు చేయండి",
-          ynTaxNewFormula: "{gross} వార్షిక ఆదాయంపై ₹75,000 స్టాండర్డ్ డిడక్షన్ మరియు 4% సెస్‌తో",
-          ynTaxOldFormula: "{gross} వార్షిక ఆదాయంపై ₹50,000 స్టాండర్డ్ డిడక్షన్ మరియు 4% సెస్‌తో",
-          howWeCalcSummary: "ప్రతి అంచనా ఎలా పనిచేస్తుందో ఉదాహరణలతో చూడండి",
-          howWeCalcItems: [
-            {
-              title: "నెలవారీ మిగులు",
-              body: "నెలవారీ ఖర్చులు మరియు లోన్ EMIలు చెల్లించిన తర్వాత మిగిలే మొత్తం.",
-              example: "ఉదాహరణ: ₹85,000 ఆదాయం నుండి ₹45,000 ఖర్చులు మరియు ₹12,000 EMIలు తీసివేస్తే = ₹28,000 మిగులు.",
-            },
-            {
-              title: "అత్యవసర నిధి లక్ష్యం",
-              body: "నెలవారీ ఖర్చులు మరియు EMIల మొత్తాన్ని మీరు ఎంచుకున్న నెలలతో గుణిస్తాము. ఏదైనా లోటు ఉంటే గోల్ SIP కంటే ముందు 12 నెలల్లో పూరించే వేగాన్ని ఉపయోగిస్తాము.",
-              example: "ఉదాహరణ: ₹57,000 నెలవారీ ఖర్చు × 6 నెలలు = ₹3,42,000 అత్యవసర నిధి.",
-            },
-            {
-              title: "ద్రవ్యోల్బణం తర్వాత లక్ష్యం",
-              body: "భవిష్యత్తు ధరలను ప్రతిబింబించడానికి నేటి లక్ష్య ఖర్చు మీరు ఎంచుకున్న ద్రవ్యోల్బణంతో ప్రతి ఏటా పెరుగుతుంది.",
-              example: "ఉదాహరణ: నేటి ₹15,00,000 లక్ష్యం ఏటా 6% పెరిగితే 6 ఏళ్లలో ₹21,27,779 అవుతుంది.",
-            },
-            {
-              title: "అవసరమైన నెలవారీ SIP",
-              body: "భవిష్యత్తు లక్ష్యాన్ని చేరుకోవడానికి నామినల్ నెలవారీ చక్రవడ్డీతో లెక్కించిన నెలవారీ పొదుపు. ప్రతి SIP మొత్తం ప్రతి నెలాఖరులో పెట్టుబడి పెట్టబడుతుందని భావించబడుతుంది.",
-              example: "ఉదాహరణ: 6 ఏళ్లలో 9% రేటుతో ₹21,27,779 చేరడానికి నెలకు ₹22,396 అవసరం, లేదా ఏటా 10% పెంపుతో మొదటి ఏడాది నెలకు ₹17,855 అవసరం.",
-            },
-            {
-              title: "పన్ను పోలిక",
-              body: "వార్షిక గ్రాస్ ఆదాయంపై కొత్త మరియు పాత విధానాల పన్నును పోలుస్తుంది; ఇందులో స్టాండర్డ్ డిడక్షన్, శ్లాబ్ రేట్లు, 87A రాయితీ, సాధారణ తగ్గింపులు మరియు 4% సెస్ ఉంటాయి.",
-              example: "ఉదాహరణ: ₹12,00,000 వార్షిక ఆదాయంపై కొత్త విధానంలో పన్ను ₹0 కాగా తగ్గింపులకు ముందు పాత విధానంలో ₹1,63,800 అవుతుంది.",
-            },
-            {
-              title: "హెల్త్ స్కోర్ పాయింట్లు: 30 / 30 / 20 / 20",
-              body: "నాలుగు అలవాట్ల ఆధారంగా 100 పాయింట్ల స్కోర్: అత్యవసర నిధికి 30, 25%+ పొదుపు రేటుకు 30, తక్కువ EMI భారానికి 20 మరియు గోల్ SIP సామర్థ్యానికి 20, లక్ష్యం లేకపోతే 0 పాయింట్లు.",
-              example: "ఉదాహరణ: 44% అత్యవసర నిధికి 13/30, 33% పొదుపు రేటుకు 30/30, 14% EMIకి 14/20 మరియు SIP సామర్థ్యానికి 20/20 = 77/100.",
-            },
-          ],
-          footerPrivacy:
-            "మీ ప్లాన్ సంఖ్యలు ఎప్పుడూ మీ పరికరం నుండి బయటకు వెళ్లవు. మీరు వెయిట్‌లిస్ట్‌లో చేరితే, మేము మీ ఇమెయిల్‌ను మాత్రమే నిల్వ చేస్తాము.",
-          footerUpdated: "చివరి అప్‌డేట్: {date}",
-          assumpSummary: "ఈ అంచనాలు ఎలా పనిచేస్తాయి",
-          assumptions: [
-            "లక్ష్య ఖర్చు మీరు ఎంచుకున్న ద్రవ్యోల్బణం రేటుతో (డిఫాల్ట్ 6%) పెరుగుతుంది. నెలవారీ SIPలు ప్రతి నెలాఖరులో జమ అవుతూ నామినల్ నెలవారీ చక్రవడ్డీని ఉపయోగిస్తాయి; స్టెప్-అప్ ఉంటే ప్రతి కొత్త ఏడాది ప్రారంభంలో SIP పెరుగుతుంది.",
-            "డిఫాల్ట్ వార్షిక రాబడి శ్రేణులు: కన్జర్వేటివ్ 5/6/7%, మోడరేట్ 7/9/11%, అగ్రెసివ్ 9/12/14%; అత్యవసర నిధి లక్ష్యం డిఫాల్ట్ 6 నెలలు మరియు 12 నెలల పూరణ వేగంపై ఆధారపడి ఉంటుంది.",
-            "FY 2026–27 కొత్త విధానం: ₹75,000 స్టాండర్డ్ డిడక్షన్, ₹12L వరకు పన్ను లేదు మరియు మార్జినల్ రిలీఫ్, అదనంగా 4% సెస్.",
-            "FY 2026–27 పాత విధానం: ₹50,000 స్టాండర్డ్ డిడక్షన్, ₹5L వరకు రాయితీ మరియు మార్జినల్ రిలీఫ్, ₹2,25,000 వరకు సాధారణ తగ్గింపులు, ₹50L పైన సర్‌ఛార్జ్ రిలీఫ్ మరియు 4% సెస్.",
-            "సాధారణ వర్గాలను అర్థం చేసుకోవడానికి మాత్రమే—నిర్దిష్ట ఫండ్లను ఎంచుకునే ముందు SEBI-నమోదిత సలహాదారుని సంప్రదించండి.",
-          ],
-          ledgerAssumpTitle: "ఈ గణనలలో ఉపయోగించిన అంచనాలు",
-          ledgerAssumpInflation: "లక్ష్య ద్రవ్యోల్బణం: {pct}% సం.",
-          ledgerAssumpStepUp: "వార్షిక SIP పెంపు: {val}",
-          ledgerAssumpReturns: "నెలవారీ చక్రవడ్డీతో వార్షిక రాబడి: {low}% / {base}% / {high}%",
-          ledgerAssumpEmergency: "అత్యవసర నిధి లక్ష్యం: {months} నెలలు మరియు 12 నెలల పూరణ వేగం",
-          ledgerAssumpNominalNote: "అన్ని లక్ష్య మరియు SIP సంఖ్యలు నెలాఖరు జమ మరియు నామినల్ నెలవారీ చక్రవడ్డీని ఉపయోగిస్తాయి.",
-          stepUpNoneText: "0% వార్షిక పెంపు లేదు",
-          stepUpValText: "ప్రతి ఏటా +{pct}% పెంపు",
-          modalTitle: "ముందస్తు యాక్సెస్ అభ్యర్థన",
-          modalSub: "మీ డబ్బును సులభంగా ప్లాన్ చేసుకోండి మరియు భారతదేశంలో పూర్తి యాప్ ప్రారంభమైనప్పుడు ఆహ్వానం పొందండి.",
-          modalEmailLbl: "ఇమెయిల్ చిరునామా",
-          modalEmailPlaceholder: "meeru@example.in",
-          modalConsentLbl: "లాంచ్ గురించి నాకు ఇమెయిల్ పంపడానికి నేను అంగీకరిస్తున్నాను.",
-          modalSubmitBtn: "జాబితాలో చేరండి",
-          modalSending: "పంపుతోంది...",
-          modalOpenSoon: "నమోదులు త్వరలో ప్రారంభమవుతాయి — దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
-          modalSuccess: "ధన్యవాదాలు! మీ ఇమెయిల్‌ను ముందస్తు-యాక్సెస్ వెయిట్‌లిస్ట్‌లో చేర్చాము.",
-          modalError: "ఇప్పుడు సమర్పించడం సాధ్యం కాలేదు. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
-          modalInvalidEmail: "దయచేసి చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామాను నమోదు చేయండి.",
-          modalConsentRequired: "వెయిట్‌లిస్ట్‌లో చేరడానికి దయచేసి సమ్మతి బాక్స్‌ను ఎంచుకోండి.",
-          modalCloseLabel: "డైలాగ్ మూసివేయండి",
-          ariaLangSwitch: "భాషను ఎంచుకోండి",
-          ariaGaugeDefault: "ప్లాన్ హెల్త్ స్కోర్",
-          ariaGauge: "ప్లాన్ హెల్త్ స్కోర్ 100 లో {score}: {label}",
-          ariaTaxChart: "FY 2026–27 వార్షిక పన్ను పోలిక: కొత్త విధానం {newTax}, తగ్గింపులతో పాత విధానం {oldDedTax}, తగ్గింపులు లేని పాత విధానం {oldBaseTax}.",
-          liveSummaryText: "నెలవారీ మిగులు {surplus}, ప్లాన్ హెల్త్ స్కోర్ 100 లో {health}, మరియు నెలవారీ బేస్ గోల్ SIP {sip}.",
-          liveSummaryBreak: "విరామంలో ఆదాయం నిలిపివేయబడింది ({runway} నెలలు సరిపోతాయి), ప్లాన్ హెల్త్ స్కోర్ 100 లో {health}, మరియు నెలవారీ బేస్ గోల్ SIP {sip}.",
-          collapse: "కుదించు",
-          expand: "విస్తరించు",
-          events: [
-            { id: "none", name: "ఏదీ లేదు (సాధారణ నెల)", tag: "సాధారణం" },
-            { id: "raise", name: "జీతం పెరుగుదల", tag: "+15% ఆదాయం" },
-            { id: "job_loss", name: "4 నెలల ఉద్యోగ విరామం", tag: "ఆదాయం ₹0 (4నె)" },
-            { id: "medical", name: "వైద్య అత్యవసరం", tag: "₹3.00 లక్షల పెద్ద ఖర్చు" },
-            { id: "baby", name: "కొత్త శిశువు", tag: "+₹15K/నె · ₹1.5L" },
-            { id: "buying_home", name: "ఇల్లు కొనడం", tag: "+₹38K EMI · ₹12L" },
-            { id: "career_break", name: "6 నెలల కెరీర్ బ్రేక్", tag: "ఆదాయం ₹0 (6నె)" },
-          ],
-          unitMos: "నెలలు",
-          unitPerMo: "/నె",
-          unitPerYear: "సం.",
-          savingsRate: "పొదుపు రేటు",
-          breakBurn: "నెలవారీ ఖర్చు (₹0 ఆదాయం)",
-          gap: "లోటు",
-          covered100: "100% సురక్షితం",
-          enterExpenses: "ఖర్చులు నమోదు చేయండి",
-          rangeLabel: "శ్రేణి",
-          noShortfall: "₹0 లోటు",
-          shortfallBreak:
-            "నగదు లోటు: {months}-నెలల బ్రేక్‌కు {needed} అవసరం; మీ {liquid} పొదుపు తర్వాత {shortfall} లోటు ఉంది.",
-          shortfallShock:
-            "నగదు లోటు: {needed} పెద్ద ఖర్చు మీ {liquid} పొదుపు కంటే {shortfall} ఎక్కువ (దాచిన అప్పు లేదు).",
-          shortfallGoalSip:
-            "నెలవారీ SIP లోటు: బేస్ SIP కి {need}/నె అవసరం; అందుబాటులో ఉన్నది {avail}/నె ({gap}/నె తక్కువ).",
-          taxNewSub: "కొత్త విధానం · ₹75K స్టాండర్డ్ డిడక్షన్ · ≤ ₹12.75L పన్ను లేదు",
-          taxOldSub: "పాత విధానం · తగ్గింపులకు ముందు: {before}/సం",
-          taxOldHeadroomLine: "గరిష్టంగా {headroom} తగ్గింపు పరిమితి · పూర్తి తగ్గింపుల తర్వాత {after}/సం",
-          addGoalPrompt: "SIP అంచనా చూడటానికి ఒక లక్ష్యాన్ని జోడించండి",
-          taxTakeHomeNote: "ఈ అంచనా చేతికి వచ్చే ఆదాయంపై ఆధారపడింది. మరింత ఖచ్చితమైన పన్ను కోసం గ్రాస్ జీతం నమోదు చేయండి.",
-          taxBreakNote: "పన్ను అంచనా ఈ సంవత్సరం {months} నెలల ఆదాయాన్ని పరిగణిస్తుంది.",
-          validationFixBanner: "దయచేసి హైలైట్ చేసిన ఫీల్డ్‌లను సరిచేయండి",
-          errRequiredNumber: "దయచేసి ఒక సంఖ్యను నమోదు చేయండి.",
-          errInvalidNumber: "దయచేసి సంఖ్యలు మాత్రమే నమోదు చేయండి.",
-          errMoneyRange: "₹0 నుండి ₹1,00,00,000 మధ్య మొత్తాన్ని నమోదు చేయండి.",
-          errCorpusRange: "₹0 నుండి ₹10,000 కోట్ల మధ్య మొత్తాన్ని నమోదు చేయండి.",
-          errYearsWhole: "1 నుండి 35 సంవత్సరాల మధ్య పూర్తి సంఖ్యను నమోదు చేయండి.",
-          errGrossLessThanTakeHome: "గ్రాస్ జీతం మీ చేతికి వచ్చే ఆదాయం కంటే తక్కువగా ఉండకూడదు.",
-          errStepUpRange: "0% నుండి 25% మధ్య వార్షిక పెంపు నమోదు చేయండి.",
-          errInflationRange: "0% నుండి 15% మధ్య ద్రవ్యోల్బణం నమోదు చేయండి.",
-          errEmgMonthsWhole: "3 నుండి 12 మధ్య పూర్తి నెలలు నమోదు చేయండి.",
-          errReturnRange: "0% నుండి 20% మధ్య రాబడి రేట్లు నమోదు చేయండి.",
-          errReturnOrder: "రాబడి రేట్లు తక్కువ ≤ ఆధారం ≤ ఎక్కువ క్రమంలో ఉండాలి.",
-          stepUpSummaryLine: "ప్రతి ఏటా {pct}% పెరుగుతుంది · {year}వ ఏడాది SIP: {finalSip}/నె",
-          warnEmisHigh: "హెచ్చరిక: మీ EMIలు మీ చేతికి వచ్చే ఆదాయంలో 50% కంటే ఎక్కువగా ఉన్నాయి.",
-          warnEmisExceedIncome: "గమనిక: మీ EMIలు మీ నెలవారీ ఆదాయం కంటే ఎక్కువగా ఉన్నాయి — అదనపు సున్నా ఉందేమో చూడండి.",
-          warnUnusualMonthlyIncome: "గమనిక: నెలవారీ ఆదాయం ₹10,00,000 కంటే ఎక్కువగా ఉంది — అదనపు సున్నా ఉందేమో చూడండి.",
-          warnUnusualMonthlyExpenses: "గమనిక: నెలవారీ ఖర్చు ₹10,00,000 కంటే ఎక్కువగా ఉంది — అదనపు సున్నా ఉందేమో చూడండి.",
-          warnGoalAbove100Cr: "గమనిక: లక్ష్యం ₹100 కోట్ల కంటే ఎక్కువగా ఉంది — అదనపు సున్నా ఉందేమో చూడండి.",
-          warnOutflowExceedsIncome: "హెచ్చరిక: మీ ఖర్చులు మరియు EMIలు మీ చేతికి వచ్చే ఆదాయం కంటే ఎక్కువగా ఉన్నాయి.",
-          warnGoalShort: "గమనిక: 3 సంవత్సరాల కంటే తక్కువ లక్ష్యాలకు అత్యంత సురక్షిత ఎంపిక ఉపయోగించబడుతుంది.",
-          cushionPill: "{pct}% అత్యవసర పొదుపు",
-          onTrack: "పూర్తి నిధుల ప్రణాళిక",
-          pausedStatus: "ఆదాయం విరామం",
-          deficitStatus: "నగదు లోటు",
-          sipGapStatus: "SIP లోటు: {gap}/నె",
-          p1Title: "ప్రాధాన్యత 1 · అత్యవసర పొదుపు పూరణ (12 నెలలు)",
-          p1SubFunded: "{months} నెలల అత్యవసర పొదుపు 100% పూర్తయింది",
-          p1SubGap: "{gap} లోటు ÷ 12 నెలలు, {months} నెలల లక్ష్యం వరకు",
-          p2Title: "ప్రాధాన్యత 2 · నెలవారీ గోల్ SIP ({profile} {eq}/{debt}/{gold})",
-          p2Sub: "ఈక్విటీ {eqAmt} + డెట్ {debtAmt} + గోల్డ్/నగదు {goldAmt} = {tot}/నె",
-          p3TitleGap: "ప్రాధాన్యత 3 · మిగిలిన బేస్ SIP లోటు",
-          p3TitleExtra: "ప్రాధాన్యత 3 · అదనపు నెలవారీ పొదుపు",
-          p3SubGap: "బేస్ SIP {base}/నె అవసరం; పొదుపు పెంచండి లేదా సంవత్సరాలు పెంచండి",
-          p3SubExtra: "పదవీ విరమణ లేదా అదనపు అప్పు తీర్చడానికి అందుబాటులో ఉంది",
-          mNames: [
-            "నెలవారీ నగదు ప్రవాహం",
-            "మిగిలిన పొదుపు",
-            "ఎన్ని నెలలు సరిపోతాయి",
-            "నెలవారీ గోల్ SIP",
-            "హెల్త్ స్కోర్",
-          ],
-          guardrailReply:
-            "నేను మీ స్వంత ప్రణాళిక సంఖ్యలను మాత్రమే వివరిస్తాను; నిర్దిష్ట ఫండ్లు లేదా స్టాక్‌ల పేర్లు చెప్పలేను, కొనమని సలహా ఇవ్వలేను మరియు రాబడికి హామీ ఇవ్వలేను. మీ {profile} స్థాయికి అంచనాలుగా {low}% / {base}% / {high}% శ్రేణులు చూపబడ్డాయి.",
-          replySurplus:
-            "మీ చేతికి వచ్చే నెలవారీ ఆదాయం {income}/నె, మరియు ఖర్చులు, EMIలు కలిసి {outflow}/నె అవుతాయి. దీనివల్ల నెలకు {surplus}/నె మిగులు ఉంటుంది ({rate}% పొదుపు రేటు).",
-          replySurplusBreak:
-            "ఈ విరామ సమయంలో మీ నెలవారీ ఆదాయం ₹0 అవుతుంది, కానీ ఖర్చులు మరియు EMIలు {outflow}/నె ఉంటాయి. మీ ప్రస్తుత పొదుపు సుమారు {runway} నెలల ఖర్చులకు సరిపోతుంది.",
-          replyEmergency:
-            "మీ {targetMonths} నెలల అత్యవసర నిధి లక్ష్యం {target}, మరియు మీ పొదుపు ప్రస్తుతం {pct}% ({months} నెలలు) సరిపోతుంది. పూర్తి {targetMonths} నెలల రక్షణకు ఇంకా {gap} అవసరం.",
-          replyHealth:
-            "మీ ప్లాన్ హెల్త్ స్కోర్ {health}/100. ఇందులో అత్యవసర సిద్ధత ({ep}/30), పొదుపు అలవాటు ({sp}/30), మరియు EMI, SIP సిద్ధత ({dp}/40) ఉన్నాయి.",
-          replyRisk:
-            "మీ రిస్క్ స్థాయి {profile} ({score}/100), ఇది వార్షికంగా {low}% / {base}% / {high}% రాబడిని అంచనా వేస్తుంది. దీని ప్రకారం మీ నెలవారీ SIP {eq} ఈక్విటీ, {debt} డెట్ మరియు {gold} గోల్డ్‌గా విభజించబడుతుంది.",
-          replyGoal:
-            "మీ {today} లక్ష్యం {inflation}% వార్షిక ద్రవ్యోల్బణంతో {years} సంవత్సరాల్లో {future} అవుతుంది, దీనికి {base}% ఆధార రేటు మరియు నెలవారీ చక్రవడ్డీ వద్ద {baseSip}/నె {stepUpNote} అవసరం. చివరికి {endLow} ({low}%) నుండి {endHigh} ({high}%) మధ్య ఉండవచ్చు.",
-          goalReplyStepUp: "మొదటి ఏడాదిలో, ఆపై ఏటా {stepUpPct}% పెరిగి {years}వ ఏడాదికి {finalSip}/నె అవుతుంది",
-          goalReplyFlat: "స్థిర నెలవారీ మొత్తం",
-          replyTax:
-            "{taxGross} వార్షిక పన్ను ఆదాయంపై FY 2026–27 అంచనా పన్ను {selectedTax}. కొత్త విధానంలో {newTax} కాగా తగ్గింపులతో పాత విధానంలో {oldDedTax} అవుతుంది.",
-          replyEvent:
-            "\"{eventName}\" ఎంచుకున్నప్పుడు మీ నెలవారీ నగదు ప్రవాహం {baseSurplus} నుండి {curSurplus}కి మారుతుంది. {shortfallText}",
-          replyCalculation:
-            "లక్ష్య ఖర్చు ఏటా {inflation}% పెరుగుతుందని ({future}) మరియు {base}% వద్ద {baseSip}/నె SIP ({stepUpText}) నెలాఖరు జమ మరియు నామినల్ నెలవారీ చక్రవడ్డీతో లెక్కించబడుతుంది. అత్యవసర నిధి {emgMonths} నెలల ఖర్చు మరియు 12 నెలల పూరణ వేగాన్ని ఉపయోగిస్తుంది. FY 2026–27 పన్ను {taxGross} పై స్టాండర్డ్ డిడక్షన్, శ్లాబ్ రేట్లు, 87A లేదా సర్‌ఛార్జ్ రిలీఫ్ మరియు 4% సెస్‌తో గణించబడుతుంది.",
-          chatUnknownIntro: "మీ ప్రణాళికలోని ఈ అంశాలను నేను వివరించగలను — ఒక అంశాన్ని ఎంచుకోండి:",
-          chatTopics: [
-            { id: "surplus", label: "నెలవారీ మిగులు", prompt: "నా నెలవారీ మిగులు ఎంత?" },
-            { id: "emergency", label: "అత్యవసర నిధి", prompt: "నా అత్యవసర నిధి ఎలా ఉంది?" },
-            { id: "health", label: "హెల్త్ స్కోర్", prompt: "నా హెల్త్ స్కోర్ ఎందుకు ఇలా ఉంది?" },
-            { id: "risk", label: "రిస్క్ స్థాయి", prompt: "నా రిస్క్ స్థాయిని వివరించండి." },
-            { id: "goal", label: "లక్ష్యం & SIP", prompt: "నెలకు ఎంత SIP అవసరం?" },
-            { id: "tax", label: "పన్ను పోలిక", prompt: "నా పన్ను విధానాలను పోల్చండి." },
-            { id: "event", label: "జీవిత ఘటన ప్రభావం", prompt: "ఈ జీవిత ఘటన నాపై ఎలా ప్రభావం చూపుతుంది?" },
-            { id: "calculation", label: "మేము ఎలా లెక్కిస్తాము", prompt: "ఈ సంఖ్యలు ఎలా లెక్కిస్తారు?" },
-          ],
-          catEq: "ఈక్విటీ ఇండెక్స్ / డైవర్సిఫైడ్",
-          catDebt: "స్వల్ప/మధ్యమ డెట్ & ఆర్బిట్రేజ్",
-          catGold: "గోల్డ్ & నగదు",
-          targetLabel: "లక్ష్యం",
-          taxDiffNewSaves: "కొత్త విధానంలో {amt} ఆదా",
-          taxDiffOldSaves: "పాత విధానంలో (తగ్గింపుతో) {amt} ఆదా",
-          taxDiffEqual: "సమానం ({amt})",
-          oldZeroDed: "పాత (0 తగ్గింపు)",
-          shortCapPill: "< 3 సం. → కన్జర్వేటివ్",
-          reliefLabel: "రిలీఫ్",
-          profiles: {
-            CONSERVATIVE: "కన్జర్వేటివ్",
-            MODERATE: "మోడరేట్",
-            AGGRESSIVE: "అగ్రెసివ్",
-          },
-        },
-      };
-
+      const PAGE_LOAD_MS = Date.now();
+      const WAITLIST_MIN_MS = 3000;
+      // Translations live in i18n.js (global I18N object).
       const RETURN_BANDS = {
         CONSERVATIVE: { low: 5, base: 6, high: 7 },
         MODERATE: { low: 7, base: 9, high: 11 },
@@ -3912,6 +3282,181 @@
       let customReturnsEnabled = false;
       let isSample = true;
       let lastState = null;
+      let marketData = null;
+      let marketLoadFailed = false;
+      let inflationFromLatestCpi = false;
+
+      function applyLatestCpiToPlanner() {
+        const cpi = marketData && marketData.cpiInflation;
+        if (
+          !cpi ||
+          cpi.stale !== false ||
+          typeof cpi.value !== "number" ||
+          !Number.isFinite(cpi.value)
+        ) {
+          return false;
+        }
+        const clamped = Math.min(8, Math.max(4, Math.round(cpi.value * 10) / 10));
+        const infInput = document.getElementById("goalInflation");
+        if (infInput) infInput.value = clamped;
+        inflationFromLatestCpi = true;
+        setSampleState("edit");
+        renderMarketContext();
+        recalculate();
+        return true;
+      }
+
+      function renderMarketContext() {
+        const titleEl = document.getElementById("marketContextTitle");
+        const gridEl = document.getElementById("marketContextGrid");
+        const fallbackEl = document.getElementById("marketContextFallback");
+        const noteEl = document.getElementById("inflationSourceNote");
+        const cardEl = document.getElementById("marketContextCard");
+        if (!gridEl || !fallbackEl || !noteEl) return;
+
+        if (titleEl) titleEl.textContent = t("marketContextTitle");
+        if (cardEl) cardEl.setAttribute("aria-label", t("ariaMarketContext"));
+
+        const cpi = marketData && marketData.cpiInflation;
+        const repo = marketData && marketData.rbiRepoRate;
+
+        // Default inflation assumption stays 6% (editable) unless user explicitly clicks "Use latest CPI".
+        if (
+          inflationFromLatestCpi &&
+          cpi &&
+          cpi.stale === false &&
+          typeof cpi.value === "number" &&
+          Number.isFinite(cpi.value)
+        ) {
+          noteEl.textContent = t("inflationNoteFromSource", {
+            source: String(cpi.sourceName || "MoSPI"),
+            period: String(cpi.referencePeriod || ""),
+          });
+        } else {
+          noteEl.textContent = t("inflationNoteDefault");
+        }
+
+        gridEl.textContent = "";
+        const hasAnyValue =
+          (cpi && typeof cpi.value === "number" && Number.isFinite(cpi.value)) ||
+          (repo && typeof repo.value === "number" && Number.isFinite(repo.value));
+
+        if (!hasAnyValue) {
+          gridEl.hidden = true;
+          fallbackEl.hidden = false;
+          fallbackEl.textContent = t(marketLoadFailed ? "marketFetchFallback" : "marketUnavailable");
+          return;
+        }
+
+        gridEl.hidden = false;
+        fallbackEl.hidden = true;
+        const entries = [
+          { key: "cpi", label: t("marketCpiLabel"), item: cpi },
+          { key: "repo", label: t("marketRepoLabel"), item: repo },
+        ];
+        entries.forEach(({ key, label, item }) => {
+          const box = document.createElement("div");
+          box.className = "market-context-item";
+
+          const head = document.createElement("div");
+          head.className = "market-context-head";
+          const lblSpan = document.createElement("span");
+          lblSpan.textContent = label;
+          head.appendChild(lblSpan);
+          if (item && item.stale) {
+            const badge = document.createElement("span");
+            badge.className = "market-stale-tag";
+            badge.textContent = t("marketStaleBadge");
+            head.appendChild(badge);
+          }
+          box.appendChild(head);
+
+          const valEl = document.createElement("p");
+          valEl.className = "market-context-val";
+          if (item && typeof item.value === "number" && Number.isFinite(item.value)) {
+            valEl.textContent = item.value.toFixed(2) + "% " + String(item.unit || "").replace(/^%\s*/, "");
+          } else {
+            valEl.textContent = "—";
+          }
+          box.appendChild(valEl);
+
+          if (item) {
+            const meta = document.createElement("p");
+            meta.className = "market-context-meta";
+            if (key === "repo" && item.effectiveDate) {
+              meta.appendChild(
+                document.createTextNode(
+                  t("marketEffectiveDateLabel", { date: String(item.effectiveDate) }) + " · "
+                )
+              );
+            }
+            if (item.asOf) {
+              meta.appendChild(
+                document.createTextNode(t("marketAsOfLabel", { date: String(item.asOf) }) + " · ")
+              );
+            }
+            const safeUrl =
+              typeof item.sourceUrl === "string" && item.sourceUrl.startsWith("https://")
+                ? item.sourceUrl
+                : null;
+            if (safeUrl) {
+              const link = document.createElement("a");
+              link.href = safeUrl;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = String(item.sourceName || safeUrl);
+              meta.appendChild(link);
+            } else if (item.sourceName) {
+              meta.appendChild(document.createTextNode(String(item.sourceName)));
+            }
+            box.appendChild(meta);
+            if (item.attributionText) {
+              const attr = document.createElement("p");
+              attr.className = "market-context-meta";
+              attr.textContent = String(item.attributionText);
+              box.appendChild(attr);
+            }
+            if (
+              key === "cpi" &&
+              item.stale === false &&
+              typeof item.value === "number" &&
+              Number.isFinite(item.value)
+            ) {
+              const useBtn = document.createElement("button");
+              useBtn.type = "button";
+              useBtn.id = "useLatestCpiBtn";
+              useBtn.className = "btn btn-sm market-use-btn";
+              useBtn.textContent = t("useLatestCpiBtn");
+              useBtn.addEventListener("click", applyLatestCpiToPlanner);
+              box.appendChild(useBtn);
+            }
+          }
+          gridEl.appendChild(box);
+        });
+      }
+
+      function loadMarketData() {
+        if (typeof fetch !== "function") {
+          marketLoadFailed = true;
+          renderMarketContext();
+          return;
+        }
+        fetch("data/market.json", { cache: "no-cache" })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            marketData = data;
+            marketLoadFailed = false;
+            renderMarketContext();
+          })
+          .catch(() => {
+            marketData = null;
+            marketLoadFailed = true;
+            renderMarketContext();
+          });
+      }
 
       function reduceSampleState(current, action) {
         if (action === "init" || action === "sample") return true;
@@ -3990,12 +3535,8 @@
         const num = Number(amount) || 0;
         const sign = num < 0 ? "-" : "";
         const abs = Math.abs(num);
-        const units =
-          activeLang === "hi"
-            ? { l: "लाख", c: "करोड़" }
-            : activeLang === "te"
-              ? { l: "లక్షలు", c: "కోట్లు" }
-              : { l: "L", c: "Cr" };
+        const pack = I18N[activeLang] || I18N.en;
+        const units = { l: pack.unitLakh, c: pack.unitCrore };
         if (abs >= 1e7) return sign + "₹" + (abs / 1e7).toFixed(2) + " " + units.c;
         if (abs >= 1e5) return sign + "₹" + (abs / 1e5).toFixed(2) + " " + units.l;
         return formatINR(num);
@@ -4007,12 +3548,8 @@
         if (!Number.isFinite(num) || num <= 0) return "";
         const active = lang || activeLang || "en";
         const loc = active === "hi" ? "hi-IN" : active === "te" ? "te-IN" : "en-IN";
-        const units =
-          active === "hi"
-            ? { l: "लाख", c: "करोड़" }
-            : active === "te"
-              ? { l: "లక్షలు", c: "కోట్లు" }
-              : { l: "L", c: "Cr" };
+        const pack = I18N[active] || I18N.en;
+        const units = { l: pack.unitLakh, c: pack.unitCrore };
         const fmtPart = (val) => {
           const rounded = Number(val.toFixed(2));
           return rounded.toLocaleString(loc, { maximumFractionDigits: 2 });
@@ -4941,7 +4478,7 @@
             errors.inflationPct = t("errRequiredNumber");
           } else if (infParsed.status === "invalid") {
             errors.inflationPct = t("errInvalidNumber");
-          } else if (infParsed.value < 0 || infParsed.value > 15) {
+          } else if (infParsed.value < 4 || infParsed.value > 8) {
             errors.inflationPct = t("errInflationRange");
           } else {
             values.inflationPct = infParsed.value;
@@ -5171,6 +4708,15 @@
         syncAriaDescribedBy(input, helperId || null, msgId);
       }
 
+      function computeHeroProgress(cur) {
+        if (!cur) return 0;
+        const requiredMonthly = Number(cur.sipBase);
+        const surplus = Number(cur.surplus);
+        if (!Number.isFinite(requiredMonthly) || requiredMonthly <= 0) return 0;
+        if (cur.isIncomePaused || !Number.isFinite(surplus) || surplus <= 0) return 0.15;
+        return Math.max(0, Math.min(1, surplus / requiredMonthly));
+      }
+
       function recalculate() {
         const rawInputs = readRawInputsFromDom();
         const emptyStateCard = document.getElementById("emptySummaryCard");
@@ -5197,6 +4743,9 @@
           document.getElementById("miniVal1").textContent = "—";
           document.getElementById("miniVal2").textContent = "—";
           document.getElementById("miniVal3").textContent = "—";
+          if (typeof window !== "undefined" && window.FBHero && typeof window.FBHero.setProgress === "function") {
+            window.FBHero.setProgress(0);
+          }
           return;
         }
 
@@ -5226,6 +4775,9 @@
           document.getElementById("miniVal2").textContent = "—";
           document.getElementById("miniVal3").textContent = "—";
           scheduleLiveSummary(null, true);
+          if (typeof window !== "undefined" && window.FBHero && typeof window.FBHero.setProgress === "function") {
+            window.FBHero.setProgress(0);
+          }
           return;
         }
 
@@ -5311,7 +4863,9 @@
         }
 
         // Card 2: Emergency Target
-        document.getElementById("emgMonthsBadge").textContent = cur.emergencyMonths + "M";
+        document.getElementById("emgMonthsBadge").textContent = t("emgMonthsBadgeText", {
+          months: cur.emergencyMonths,
+        });
         document.getElementById("lblEmergency").textContent = t("lblEmergency", {
           months: cur.emergencyMonths,
         });
@@ -5320,7 +4874,7 @@
           cur.emergencyTarget === 0
             ? t("enterExpenses")
             : cur.emergencyGap > 0
-              ? `${t("gap")}: ${formatCompact(cur.emergencyGap)}`
+              ? `${t("gap")}: ${formatINR(cur.emergencyGap)}`
               : t("covered100");
 
         // Card 3: Tax
@@ -5742,6 +5296,9 @@
         if (typeof FB3D !== "undefined" && FB3D && typeof FB3D.updateWaterfallVaults === "function") {
           FB3D.updateWaterfallVaults(cur);
         }
+        if (typeof window !== "undefined" && window.FBHero && typeof window.FBHero.setProgress === "function") {
+          window.FBHero.setProgress(computeHeroProgress(cur));
+        }
       }
 
       let liveSummaryTimer = null;
@@ -5778,6 +5335,18 @@
         activeLang = lang;
         document.documentElement.lang = lang;
         const map = {
+          brandTitle: "brandTitle",
+          skipToContent: "skipToContent",
+          langBtnEn: "langNameEn",
+          langBtnHi: "langNameHi",
+          langBtnTe: "langNameTe",
+          mobileLangBtnEn: "langNameEn",
+          mobileLangBtnHi: "langNameHi",
+          mobileLangBtnTe: "langNameTe",
+          mobileMenuLangLabel: "menuLangLabel",
+          mobileSampleBtn: "trySample",
+          mobileEarlyAccessBtn: "earlyAccess",
+          sipCardBadge: "sipBadgeText",
           brandTag: "brandTag",
           earlyAccessBtn: "earlyAccess",
           heroBadge: "heroBadge",
@@ -5869,6 +5438,8 @@
           modalEmailLbl: "modalEmailLbl",
           modalConsentLbl: "modalConsentLbl",
           modalSubmitBtn: "modalSubmitBtn",
+          footerPrivacyLink: "footerPrivacyLink",
+          footerDisclaimerLink: "footerDisclaimerLink",
         };
         Object.keys(map).forEach((elId) => {
           const el = document.getElementById(elId);
@@ -5887,9 +5458,21 @@
         setMeta('meta[name="description"]', pageDesc);
         setMeta('meta[property="og:title"]', pageTitle);
         setMeta('meta[property="og:description"]', pageDesc);
+        setMeta('meta[property="og:image:alt"]', pageTitle);
         setMeta('meta[name="twitter:title"]', pageTitle);
         setMeta('meta[name="twitter:description"]', pageDesc);
         document.getElementById("langSwitch").setAttribute("aria-label", t("ariaLangSwitch"));
+        const footerLinksEl = document.getElementById("footerLinks");
+        if (footerLinksEl) footerLinksEl.setAttribute("aria-label", t("ariaFooterLinks"));
+        const mobileLangSwitch = document.getElementById("mobileLangSwitch");
+        if (mobileLangSwitch) mobileLangSwitch.setAttribute("aria-label", t("ariaLangSwitch"));
+        const mobileMenuDrawer = document.getElementById("mobileMenuDrawer");
+        if (mobileMenuDrawer) mobileMenuDrawer.setAttribute("aria-label", t("ariaMobileMenu"));
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        if (mobileMenuBtn) {
+          const isOpen = mobileMenuDrawer ? !mobileMenuDrawer.hidden : false;
+          mobileMenuBtn.setAttribute("aria-label", t(isOpen ? "ariaCloseMenu" : "ariaOpenMenu"));
+        }
         document.getElementById("healthGaugeSvg").setAttribute("aria-label", t("ariaGaugeDefault"));
         document.getElementById("closeModalBtn").setAttribute("aria-label", t("modalCloseLabel"));
         document.getElementById("chatInput").placeholder = t("chatPlaceholder");
@@ -5940,6 +5523,7 @@
         populateRiskSelects();
         renderEventChips();
         recalculate();
+        renderMarketContext();
         updateHeaderHeight();
         if (typeof FB3D !== "undefined" && FB3D && typeof FB3D.onLanguageChange === "function") {
           FB3D.onLanguageChange();
@@ -5947,10 +5531,12 @@
       }
 
       function resetAdvancedSettings(shouldRecalc) {
+        inflationFromLatestCpi = false;
         document.getElementById("sipStepUp").value = DEFAULT_ADVANCED.stepUpPct;
         document.getElementById("goalInflation").value = DEFAULT_ADVANCED.inflationPct;
         document.getElementById("emergencyMonths").value = DEFAULT_ADVANCED.emergencyMonths;
         customReturnsEnabled = false;
+        renderMarketContext();
         if (shouldRecalc) recalculate();
       }
 
@@ -6426,6 +6012,11 @@
       ].forEach((id) => {
         document.getElementById(id).addEventListener("input", () => {
           setSampleState("edit");
+          if (id === "goalInflation") {
+            inflationFromLatestCpi = false;
+            const noteEl = document.getElementById("inflationSourceNote");
+            if (noteEl) noteEl.textContent = t("inflationNoteDefault");
+          }
           scheduleRecalculate();
         });
       });
@@ -6488,21 +6079,19 @@
       const earlyForm = document.getElementById("earlyAccessForm");
       const earlyEmail = document.getElementById("earlyEmail");
       const earlyConsent = document.getElementById("earlyConsent");
-      const earlyWebsite = document.getElementById("earlyWebsite");
+      const earlyGotcha = document.getElementById("_gotcha");
       const modalSubmitBtn = document.getElementById("modalSubmitBtn");
       const earlyFeedback = document.getElementById("earlyFeedback");
       let lastModalTrigger = null;
 
       function setModalFeedback(kind, message) {
         if (!kind || !message) {
-          earlyFeedback.hidden = true;
           earlyFeedback.textContent = "";
           earlyFeedback.className = "modal-feedback";
           return;
         }
         earlyFeedback.className = "modal-feedback " + kind;
         earlyFeedback.textContent = message;
-        earlyFeedback.hidden = false;
       }
 
       const openModal = (triggerEl) => {
@@ -6526,6 +6115,57 @@
 
       document.getElementById("earlyAccessBtn").addEventListener("click", (e) => openModal(e.currentTarget));
       document.getElementById("heroEarlyBtn").addEventListener("click", (e) => openModal(e.currentTarget));
+
+      const mobileMenuBtnEl = document.getElementById("mobileMenuBtn");
+      const mobileMenuDrawerEl = document.getElementById("mobileMenuDrawer");
+      const iconMenuOpen = document.getElementById("iconMenuOpen");
+      const iconMenuClose = document.getElementById("iconMenuClose");
+      const setMobileMenuOpen = (isOpen, restoreFocus) => {
+        if (!mobileMenuBtnEl || !mobileMenuDrawerEl) return;
+        mobileMenuDrawerEl.hidden = !isOpen;
+        mobileMenuBtnEl.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuBtnEl.setAttribute("aria-label", t(isOpen ? "ariaCloseMenu" : "ariaOpenMenu"));
+        if (iconMenuOpen) iconMenuOpen.toggleAttribute("hidden", isOpen);
+        if (iconMenuClose) iconMenuClose.toggleAttribute("hidden", !isOpen);
+        if (isOpen) {
+          const first = mobileMenuDrawerEl.querySelector("button:not([disabled])");
+          if (first) first.focus();
+        } else if (restoreFocus) {
+          mobileMenuBtnEl.focus();
+        }
+      };
+      if (mobileMenuBtnEl && mobileMenuDrawerEl) {
+        mobileMenuBtnEl.addEventListener("click", () => {
+          setMobileMenuOpen(mobileMenuDrawerEl.hidden, false);
+        });
+        document.getElementById("mobileSampleBtn").addEventListener("click", () => {
+          setProfile(SAMPLE_PROFILE, { action: "sample" });
+          setMobileMenuOpen(false, false);
+        });
+        document.getElementById("mobileEarlyAccessBtn").addEventListener("click", () => {
+          setMobileMenuOpen(false, false);
+          openModal(mobileMenuBtnEl);
+        });
+        mobileMenuDrawerEl.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.addEventListener("click", () => setMobileMenuOpen(false, true));
+        });
+        document.addEventListener("click", (e) => {
+          if (mobileMenuDrawerEl.hidden) return;
+          const hdr = document.querySelector(".site-header");
+          if (hdr && !hdr.contains(e.target)) setMobileMenuOpen(false, false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !mobileMenuDrawerEl.hidden && modal.hidden) {
+            e.preventDefault();
+            setMobileMenuOpen(false, true);
+          }
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 768 && !mobileMenuDrawerEl.hidden) {
+            setMobileMenuOpen(false, false);
+          }
+        });
+      }
       document.getElementById("closeModalBtn").addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
@@ -6559,8 +6199,13 @@
 
       earlyForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (earlyWebsite.value.trim() !== "") {
+        if (earlyGotcha && earlyGotcha.value.trim() !== "") {
           // Silent honeypot drop for automated spam
+          return;
+        }
+
+        if (Date.now() - PAGE_LOAD_MS < WAITLIST_MIN_MS) {
+          setModalFeedback("info", t("modalTooFast"));
           return;
         }
 
@@ -6758,7 +6403,46 @@
 
           _hasActiveAnimatingScene() {
             if (this.reducedMotion) return false;
+            if (typeof document !== "undefined" && document.hidden) return false;
             return Object.values(this.scenes).some((rec) => rec.isVisible);
+          },
+
+          isScenePaused(id) {
+            const rec = this.scenes[id];
+            if (!rec) return true;
+            if (this.reducedMotion) return true;
+            if (typeof document !== "undefined" && document.hidden) return true;
+            return !rec.isVisible;
+          },
+
+          getSceneTriangles(id) {
+            const rec = this.scenes[id];
+            if (!rec || !rec.scene) return 0;
+            let total = 0;
+            rec.scene.traverse((obj) => {
+              if (!obj || !obj.isMesh || !obj.geometry) return;
+              const geo = obj.geometry;
+              if (geo.index) {
+                total += Math.floor(geo.index.count / 3);
+              } else if (geo.attributes && geo.attributes.position) {
+                total += Math.floor(geo.attributes.position.count / 3);
+              }
+            });
+            return total;
+          },
+
+          setHeroProgress(p) {
+            const num = Number(p);
+            const clamped = Number.isFinite(num) ? Math.max(0, Math.min(1, num)) : 0;
+            this._pendingHeroProgress = clamped;
+            const rec = this.scenes.hero3dCanvas;
+            if (rec && rec.api && typeof rec.api.setProgress === "function") {
+              rec.api.setProgress(clamped);
+              if (rec.isVisible && (this.reducedMotion || this.rafId === null)) {
+                rec.renderOnce();
+              }
+            }
+            return clamped;
           },
 
           _startLoop() {
@@ -6805,10 +6489,99 @@
             if (!rec || !rec.container) return;
             const w = Math.max(1, Math.round(rec.container.clientWidth || rec.defaultW));
             const h = Math.max(1, Math.round(rec.container.clientHeight || rec.defaultH));
-            rec.camera.aspect = w / h;
-            rec.camera.updateProjectionMatrix();
+            if (rec.camera && typeof rec.camera.updateProjectionMatrix === "function") {
+              rec.camera.aspect = w / h;
+              rec.camera.updateProjectionMatrix();
+            }
             rec.renderer.setSize(w, h, false);
-            rec.renderOnce();
+            if (rec.isVisible) rec.renderOnce();
+          },
+
+          registerFallback2D(id, container, setup2DFn, opts) {
+            if (!container || typeof document === "undefined" || typeof document.createElement !== "function") {
+              return null;
+            }
+            if (this.scenes[id]) this.unregister(id);
+
+            const canvas = document.createElement("canvas");
+            const ctx = canvas && typeof canvas.getContext === "function" ? canvas.getContext("2d") : null;
+            if (!ctx) return null;
+
+            const defaultW = (opts && opts.width) || 280;
+            const defaultH = (opts && opts.height) || 200;
+            let curW = Math.max(1, Math.round(container.clientWidth || defaultW));
+            let curH = Math.max(1, Math.round(container.clientHeight || defaultH));
+            let curDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function applyCanvasSize(w, h) {
+              curW = Math.max(1, w);
+              curH = Math.max(1, h);
+              curDpr = Math.min(window.devicePixelRatio || 1, 2);
+              canvas.width = Math.round(curW * curDpr);
+              canvas.height = Math.round(curH * curDpr);
+              if (canvas.style) {
+                canvas.style.width = "100%";
+                canvas.style.height = "100%";
+                canvas.style.display = "block";
+              }
+            }
+            applyCanvasSize(curW, curH);
+            container.innerHTML = "";
+            container.appendChild(canvas);
+
+            const built = setup2DFn({
+              canvas,
+              ctx,
+              container,
+              getSize() {
+                return { w: curW, h: curH, dpr: curDpr };
+              },
+            }) || {};
+
+            const record = {
+              id,
+              container,
+              camera: null,
+              scene: null,
+              is2DFallback: true,
+              defaultW,
+              defaultH,
+              isVisible: true,
+              api: built,
+              onFrame: built.onFrame || null,
+              onStatic: built.onStatic || null,
+              cleanup: built.cleanup || null,
+              resizeObserver: null,
+              renderer: {
+                setSize(w, h) {
+                  applyCanvasSize(w, h);
+                },
+                dispose() {},
+                render() {
+                  ctx.save();
+                  ctx.setTransform(curDpr, 0, 0, curDpr, 0, 0);
+                  ctx.clearRect(0, 0, curW, curH);
+                  if (typeof built.draw === "function") built.draw(ctx, curW, curH);
+                  ctx.restore();
+                },
+              },
+              renderOnce() {
+                this.renderer.render();
+              },
+            };
+
+            if (typeof ResizeObserver === "function") {
+              record.resizeObserver = new ResizeObserver(() => this.resize(id));
+              record.resizeObserver.observe(container);
+            }
+
+            this.scenes[id] = record;
+            this._ensureObserver();
+            if (this.observer) this.observer.observe(container);
+
+            record.renderOnce();
+            this._startLoop();
+            return record;
           },
 
           register(id, container, setupFn, opts) {
@@ -6826,6 +6599,7 @@
                 alpha: true,
                 antialias: true,
                 powerPreference: "high-performance",
+                preserveDrawingBuffer: true,
               });
             } catch (_err) {
               return null;
@@ -6898,12 +6672,14 @@
           initHeroIsland(containerId) {
             const id = containerId || "hero3dCanvas";
             const container = document.getElementById(id);
-            if (!container || typeof THREE === "undefined") return null;
+            if (!container) return null;
 
-            return this.register(
-              id,
-              container,
-              ({ scene, camera }) => {
+            const glRec =
+              typeof THREE !== "undefined"
+                ? this.register(
+                    id,
+                    container,
+                    ({ scene, camera }) => {
                 camera.position.set(4.15, 2.95, 4.35);
                 camera.lookAt(0, 0.25, 0);
 
@@ -6959,13 +6735,34 @@
                 rimLines.position.copy(baseMesh.position);
                 islandGroup.add(rimLines);
 
+                const heroState = {
+                  targetProgress:
+                    typeof controller._pendingHeroProgress === "number"
+                      ? controller._pendingHeroProgress
+                      : 1,
+                  introStartTime: null,
+                  introComplete: Boolean(controller.reducedMotion),
+                };
+
+                function barScaleForProgress(p) {
+                  return 0.14 + 0.86 * Math.max(0, Math.min(1, p));
+                }
+
+                function applyBarTransform(bar, scaleY) {
+                  const s = Math.max(0.04, scaleY);
+                  bar.card.scale.y = s;
+                  bar.card.position.y = (bar.spec.h / 2 + 0.012) * s + 0.008;
+                  bar.topStrip.position.y = (bar.spec.h + 0.01) * s + 0.02;
+                }
+
                 // 2. Three translucent stacked glass cards for Low / Base / High return bands
                 const bandSpecs = [
                   { x: -0.72, z: -0.44, h: 0.54, color: 0xd4a373, accent: 0xfde68a, opacity: 0.78 },
                   { x: -0.22, z: -0.28, h: 0.84, color: 0xd97706, accent: 0xfbbf24, opacity: 0.82 },
                   { x: 0.28, z: -0.12, h: 1.14, color: 0x2f855a, accent: 0x6ee7b7, opacity: 0.86 },
                 ];
-                bandSpecs.forEach((spec) => {
+                const topStripGeo = new THREE.BoxGeometry(0.42, 0.045, 0.085);
+                const bandBars = bandSpecs.map((spec, idx) => {
                   const cardShape = createRoundedRectShape(0.46, spec.h, 0.05);
                   const cardGeo = new THREE.ExtrudeGeometry(cardShape, {
                     depth: 0.055,
@@ -6990,7 +6787,7 @@
                   islandGroup.add(card);
 
                   const topStrip = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.42, 0.045, 0.085),
+                    topStripGeo,
                     new THREE.MeshStandardMaterial({
                       color: spec.accent,
                       emissive: spec.accent,
@@ -7001,6 +6798,19 @@
                   topStrip.position.set(spec.x, spec.h + 0.03, spec.z);
                   topStrip.rotation.y = 0.18;
                   islandGroup.add(topStrip);
+
+                  const initialScale = heroState.introComplete
+                    ? barScaleForProgress(heroState.targetProgress)
+                    : 0.06;
+                  const bar = {
+                    card,
+                    topStrip,
+                    spec,
+                    delay: idx * 0.13,
+                    currentScale: initialScale,
+                  };
+                  applyBarTransform(bar, initialScale);
+                  return bar;
                 });
 
                 // 3. Upward-curving warm sage-emerald 3D spline trajectory + 3 milestone spheres
@@ -7046,7 +6856,7 @@
                 const milestones = milestoneTs.map((u, idx) => {
                   const pt = curve.getPointAt(u);
                   const r = 0.085 + idx * 0.02;
-                  const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 24), milestoneMat);
+                  const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), milestoneMat);
                   sphere.position.copy(pt);
                   islandGroup.add(sphere);
 
@@ -7098,18 +6908,59 @@
                 heroCard.addEventListener("pointermove", onPointerMove);
                 heroCard.addEventListener("pointerleave", onPointerLeave);
 
+                function snapBarsToTarget() {
+                  const goalScale = barScaleForProgress(heroState.targetProgress);
+                  bandBars.forEach((bar) => {
+                    bar.currentScale = goalScale;
+                    applyBarTransform(bar, goalScale);
+                  });
+                }
+
                 function onStatic() {
+                  heroState.introComplete = true;
                   pointerTargetX = 0;
                   pointerTargetY = 0;
                   currentTiltX = 0;
                   currentTiltY = 0;
+                  islandGroup.scale.setScalar(1);
                   islandGroup.position.y = 0;
                   islandGroup.rotation.set(0, baseRotY, 0);
                   rupeeEmblem.position.y = 0.62;
                   rupeeEmblem.rotation.y = 0.52;
+                  snapBarsToTarget();
                 }
 
                 function onFrame(t) {
+                  const goalScale = barScaleForProgress(heroState.targetProgress);
+                  if (!heroState.introComplete) {
+                    if (heroState.introStartTime === null) heroState.introStartTime = t;
+                    const introElapsed = Math.max(0, t - heroState.introStartTime);
+                    let allDone = true;
+                    bandBars.forEach((bar) => {
+                      const rawU = Math.max(0, Math.min(1, (introElapsed - bar.delay) / 0.85));
+                      if (rawU < 1) allDone = false;
+                      const eased = 1 - Math.pow(1 - rawU, 3);
+                      bar.currentScale = 0.06 + (goalScale - 0.06) * eased;
+                      applyBarTransform(bar, bar.currentScale);
+                    });
+                    const groupU = Math.max(0, Math.min(1, introElapsed / 0.9));
+                    const groupEased = 1 - Math.pow(1 - groupU, 3);
+                    islandGroup.scale.setScalar(0.92 + 0.08 * groupEased);
+                    if (allDone && groupU >= 1) {
+                      heroState.introComplete = true;
+                      islandGroup.scale.setScalar(1);
+                    }
+                  } else {
+                    islandGroup.scale.setScalar(1);
+                    bandBars.forEach((bar) => {
+                      bar.currentScale += (goalScale - bar.currentScale) * 0.14;
+                      if (Math.abs(goalScale - bar.currentScale) < 0.0008) {
+                        bar.currentScale = goalScale;
+                      }
+                      applyBarTransform(bar, bar.currentScale);
+                    });
+                  }
+
                   currentTiltX += (pointerTargetX - currentTiltX) * 0.08;
                   currentTiltY += (pointerTargetY - currentTiltY) * 0.08;
                   islandGroup.position.y = Math.sin(t * 1.25) * 0.06;
@@ -7123,16 +6974,222 @@
                   });
                 }
 
-                onStatic();
+                islandGroup.rotation.set(0, baseRotY, 0);
+                if (controller.reducedMotion) {
+                  onStatic();
+                } else {
+                  islandGroup.scale.setScalar(0.92);
+                }
+
                 return {
                   onFrame,
                   onStatic,
+                  setProgress(p) {
+                    const num = Number(p);
+                    heroState.targetProgress = Number.isFinite(num)
+                      ? Math.max(0, Math.min(1, num))
+                      : 0;
+                    if (controller.reducedMotion || controller.rafId === null) {
+                      if (heroState.introComplete || controller.reducedMotion) {
+                        snapBarsToTarget();
+                      }
+                    }
+                    return heroState.targetProgress;
+                  },
+                  getProgress() {
+                    return heroState.targetProgress;
+                  },
                   cleanup() {
                     heroCard.removeEventListener("pointermove", onPointerMove);
                     heroCard.removeEventListener("pointerleave", onPointerLeave);
+                    topStripGeo.dispose();
                   },
                 };
               },
+              { width: 280, height: 200 }
+            )
+                : null;
+            if (glRec) return glRec;
+            return this._initHeroIsland2D(id, container);
+          },
+
+          _initHeroIsland2D(id, container) {
+            const controller = this;
+            const state = {
+              targetProgress:
+                typeof controller._pendingHeroProgress === "number"
+                  ? controller._pendingHeroProgress
+                  : 1,
+              introStart: null,
+              introDone: Boolean(controller.reducedMotion),
+              barScales: [0.06, 0.06, 0.06],
+              time: 0,
+            };
+            const barTargetScale = (p) => 0.14 + 0.86 * Math.max(0, Math.min(1, p));
+            if (state.introDone) {
+              const s = barTargetScale(state.targetProgress);
+              state.barScales = [s, s, s];
+            }
+
+            return this.registerFallback2D(
+              id,
+              container,
+              () => ({
+                setProgress(p) {
+                  const num = Number(p);
+                  state.targetProgress = Number.isFinite(num)
+                    ? Math.max(0, Math.min(1, num))
+                    : 0;
+                  if (controller.reducedMotion || controller.rafId === null) {
+                    const s = barTargetScale(state.targetProgress);
+                    state.barScales = [s, s, s];
+                  }
+                  return state.targetProgress;
+                },
+                getProgress() {
+                  return state.targetProgress;
+                },
+                onStatic() {
+                  state.introDone = true;
+                  const s = barTargetScale(state.targetProgress);
+                  state.barScales = [s, s, s];
+                  state.time = 0;
+                },
+                onFrame(t) {
+                  state.time = t;
+                  const goal = barTargetScale(state.targetProgress);
+                  if (!state.introDone) {
+                    if (state.introStart === null) state.introStart = t;
+                    const el = Math.max(0, t - state.introStart);
+                    let allDone = true;
+                    for (let i = 0; i < 3; i += 1) {
+                      const rawU = Math.max(0, Math.min(1, (el - i * 0.13) / 0.85));
+                      if (rawU < 1) allDone = false;
+                      const eased = 1 - Math.pow(1 - rawU, 3);
+                      state.barScales[i] = 0.06 + (goal - 0.06) * eased;
+                    }
+                    if (allDone) state.introDone = true;
+                  } else {
+                    for (let i = 0; i < 3; i += 1) {
+                      state.barScales[i] += (goal - state.barScales[i]) * 0.14;
+                    }
+                  }
+                },
+                draw(ctx, w, h) {
+                  const isDark = controller.isDarkTheme;
+                  const floatY = controller.reducedMotion ? 0 : Math.sin(state.time * 1.3) * 3.5;
+                  const cx = w * 0.5;
+                  const cy = h * 0.68 + floatY;
+                  const rx = Math.min(w, h * 1.35) * 0.34;
+                  const ry = rx * 0.44;
+
+                  // Soft ambient glow
+                  const bgGlow = ctx.createRadialGradient(cx, cy - ry * 0.4, 8, cx, cy, rx * 1.35);
+                  bgGlow.addColorStop(0, isDark ? "rgba(245, 158, 11, 0.22)" : "rgba(251, 191, 36, 0.28)");
+                  bgGlow.addColorStop(1, "rgba(0,0,0,0)");
+                  ctx.fillStyle = bgGlow;
+                  ctx.fillRect(0, 0, w, h);
+
+                  // Isometric honey-sandstone frosted base deck + thickness rim
+                  ctx.beginPath();
+                  ctx.moveTo(cx, cy - ry + 11);
+                  ctx.lineTo(cx + rx, cy + 11);
+                  ctx.lineTo(cx, cy + ry + 11);
+                  ctx.lineTo(cx - rx, cy + 11);
+                  ctx.closePath();
+                  ctx.fillStyle = isDark ? "rgba(120, 53, 15, 0.72)" : "rgba(180, 83, 9, 0.38)";
+                  ctx.fill();
+
+                  const topGrad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+                  topGrad.addColorStop(0, isDark ? "rgba(217, 119, 6, 0.46)" : "rgba(253, 230, 138, 0.86)");
+                  topGrad.addColorStop(1, isDark ? "rgba(146, 64, 14, 0.56)" : "rgba(232, 184, 109, 0.82)");
+                  ctx.beginPath();
+                  ctx.moveTo(cx, cy - ry);
+                  ctx.lineTo(cx + rx, cy);
+                  ctx.lineTo(cx, cy + ry);
+                  ctx.lineTo(cx - rx, cy);
+                  ctx.closePath();
+                  ctx.fillStyle = topGrad;
+                  ctx.fill();
+                  ctx.strokeStyle = isDark ? "rgba(253, 230, 138, 0.35)" : "rgba(146, 64, 14, 0.35)";
+                  ctx.lineWidth = 1.25;
+                  ctx.stroke();
+
+                  // 3 stacked Low / Base / High isometric glass pillars scaled by p
+                  const barDefs = [
+                    { dx: -0.34, dy: -0.1, maxH: h * 0.25, col: "#d4a373", cap: "#fde68a" },
+                    { dx: -0.09, dy: -0.04, maxH: h * 0.37, col: "#d97706", cap: "#fbbf24" },
+                    { dx: 0.16, dy: 0.02, maxH: h * 0.50, col: "#2f855a", cap: "#6ee7b7" },
+                  ];
+                  const bw = Math.max(16, rx * 0.26);
+                  barDefs.forEach((b, i) => {
+                    const bx = cx + b.dx * rx;
+                    const by = cy + b.dy * ry;
+                    const bh = Math.max(6, b.maxH * state.barScales[i]);
+                    ctx.fillStyle = b.col;
+                    ctx.globalAlpha = 0.86;
+                    ctx.beginPath();
+                    ctx.roundRect(bx - bw / 2, by - bh, bw, bh, 4);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = b.cap;
+                    ctx.beginPath();
+                    ctx.roundRect(bx - bw / 2, by - bh - 3, bw, 5, 2.5);
+                    ctx.fill();
+                  });
+
+                  // Upward emerald spline + milestones
+                  const pts = [
+                    [cx - rx * 0.55, cy + ry * 0.16],
+                    [cx - rx * 0.18, cy - h * 0.08],
+                    [cx + rx * 0.18, cy - h * 0.24],
+                    [cx + rx * 0.54, cy - h * 0.44],
+                  ];
+                  ctx.beginPath();
+                  ctx.moveTo(pts[0][0], pts[0][1]);
+                  ctx.bezierCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1], pts[3][0], pts[3][1]);
+                  ctx.strokeStyle = "#2f855a";
+                  ctx.lineWidth = 4;
+                  ctx.lineCap = "round";
+                  ctx.stroke();
+
+                  [0.25, 0.6, 0.95].forEach((u, idx) => {
+                    const mu = 1 - u;
+                    const px = mu * mu * mu * pts[0][0] + 3 * mu * mu * u * pts[1][0] + 3 * mu * u * u * pts[2][0] + u * u * u * pts[3][0];
+                    const py = mu * mu * mu * pts[0][1] + 3 * mu * mu * u * pts[1][1] + 3 * mu * u * u * pts[2][1] + u * u * u * pts[3][1];
+                    const r = 4 + idx * 1.2;
+                    ctx.beginPath();
+                    ctx.arc(px, py, r * 1.7, 0, Math.PI * 2);
+                    ctx.strokeStyle = "rgba(253, 230, 138, 0.7)";
+                    ctx.lineWidth = 1.3;
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(px, py, r, 0, Math.PI * 2);
+                    ctx.fillStyle = "#48bb78";
+                    ctx.fill();
+                  });
+
+                  // Metallic amber ₹ emblem badge
+                  const coinBob = controller.reducedMotion ? 0 : Math.sin(state.time * 1.8) * 2.5;
+                  const rxCoin = cx + rx * 0.42;
+                  const ryCoin = cy - h * 0.24 + coinBob;
+                  const coinGrad = ctx.createLinearGradient(rxCoin - 13, ryCoin - 13, rxCoin + 13, ryCoin + 13);
+                  coinGrad.addColorStop(0, "#fbbf24");
+                  coinGrad.addColorStop(1, "#b45309");
+                  ctx.beginPath();
+                  ctx.arc(rxCoin, ryCoin, 14, 0, Math.PI * 2);
+                  ctx.fillStyle = coinGrad;
+                  ctx.fill();
+                  ctx.strokeStyle = "#fef3c7";
+                  ctx.lineWidth = 1.4;
+                  ctx.stroke();
+                  ctx.fillStyle = "#fffbeb";
+                  ctx.font = "800 15px system-ui, sans-serif";
+                  ctx.textAlign = "center";
+                  ctx.textBaseline = "middle";
+                  ctx.fillText("₹", rxCoin, ryCoin + 0.5);
+                },
+              }),
               { width: 280, height: 200 }
             );
           },
@@ -7170,7 +7227,7 @@
           initAllocationTorus(containerId) {
             const id = containerId || "allocTorus3d";
             const container = document.getElementById(id);
-            if (!container || typeof THREE === "undefined") return null;
+            if (!container) return null;
 
             const controller = this;
             const tipEl = document.getElementById("allocTorusTip");
@@ -7179,10 +7236,12 @@
               sipAmounts: { eqSip: 0, debtSip: 0, goldSip: 0 },
             };
 
-            return this.register(
-              id,
-              container,
-              ({ scene, camera }) => {
+            const glRec =
+              typeof THREE !== "undefined"
+                ? this.register(
+                    id,
+                    container,
+                    ({ scene, camera }) => {
                 camera.position.set(0, 0.35, 5.1);
                 camera.lookAt(0, 0, 0);
 
@@ -7443,6 +7502,86 @@
                 };
               },
               { width: 320, height: 170 }
+            )
+                : null;
+            if (glRec) return glRec;
+            return this._initAllocationTorus2D(id, container, initData);
+          },
+
+          _initAllocationTorus2D(id, container, initData) {
+            const controller = this;
+            const cur = {
+              equity: Number(initData.allocation.equity) || 55,
+              debt: Number(initData.allocation.debt) || 35,
+              gold: Number(initData.allocation.gold) || 10,
+            };
+            const target = { ...cur };
+            let rotOffset = -Math.PI * 0.65;
+
+            return this.registerFallback2D(
+              id,
+              container,
+              () => ({
+                setTarget(alloc) {
+                  if (!alloc) return;
+                  target.equity = Number(alloc.equity) || 0;
+                  target.debt = Number(alloc.debt) || 0;
+                  target.gold = Number(alloc.gold) || 0;
+                  if (controller.reducedMotion || controller.rafId === null) {
+                    Object.assign(cur, target);
+                  }
+                },
+                onStatic() {
+                  Object.assign(cur, target);
+                  rotOffset = -Math.PI * 0.65;
+                },
+                onFrame(t) {
+                  cur.equity += (target.equity - cur.equity) * 0.14;
+                  cur.debt += (target.debt - cur.debt) * 0.14;
+                  cur.gold += (target.gold - cur.gold) * 0.14;
+                  rotOffset = -Math.PI * 0.65 + Math.sin(t * 0.6) * 0.08;
+                },
+                draw(ctx, w, h) {
+                  const total = Math.max(1, cur.equity + cur.debt + cur.gold);
+                  const segs = [
+                    { frac: cur.equity / total, col: "#2f855a", rim: "#1c5439" },
+                    { frac: cur.debt / total, col: "#b45309", rim: "#78350f" },
+                    { frac: cur.gold / total, col: "#f59e0b", rim: "#b45309" },
+                  ];
+                  const cx = w * 0.5;
+                  const cy = h * 0.52;
+                  const R = Math.min(w * 0.28, h * 0.48);
+                  const r = R * 0.56;
+                  const tiltY = 0.58;
+                  const gap = 0.08;
+
+                  // Draw extruded 3D side rim (offset downward by 11px) and top face
+                  [11, 0].forEach((dy, layer) => {
+                    let ang = rotOffset;
+                    segs.forEach((s) => {
+                      const sweep = Math.max(0.05, s.frac * Math.PI * 2 - gap);
+                      const endA = ang + sweep;
+                      ctx.save();
+                      ctx.translate(cx, cy + dy);
+                      ctx.scale(1, tiltY);
+                      ctx.beginPath();
+                      ctx.arc(0, 0, R, ang, endA, false);
+                      ctx.arc(0, 0, r, endA, ang, true);
+                      ctx.closePath();
+                      ctx.fillStyle = layer === 0 ? s.rim : s.col;
+                      ctx.fill();
+                      if (layer === 1) {
+                        ctx.strokeStyle = "rgba(255, 253, 249, 0.45)";
+                        ctx.lineWidth = 1.4;
+                        ctx.stroke();
+                      }
+                      ctx.restore();
+                      ang = endA + gap;
+                    });
+                  });
+                },
+              }),
+              { width: 320, height: 170 }
             );
           },
 
@@ -7484,7 +7623,7 @@
           initHealthOrb(containerId) {
             const id = containerId || "healthOrb3d";
             const container = document.getElementById(id);
-            if (!container || typeof THREE === "undefined") return null;
+            if (!container) return null;
 
             const controller = this;
             const initialScore =
@@ -7492,9 +7631,11 @@
                 ? controller._pendingHealthScore
                 : 70;
 
-            return this.register(
-              id,
-              container,
+            const glRec =
+              typeof THREE !== "undefined"
+                ? this.register(
+                    id,
+                    container,
               ({ scene, camera }) => {
                 camera.position.set(0, 0.16, 4.9);
                 camera.lookAt(0, 0, 0);
@@ -7659,6 +7800,96 @@
                 };
               },
               { width: 160, height: 160 }
+            )
+                : null;
+            if (glRec) return glRec;
+            return this._initHealthOrb2D(id, container, initialScore);
+          },
+
+          _initHealthOrb2D(id, container, initialScore) {
+            const controller = this;
+            let curScore = initialScore;
+            let targetScore = initialScore;
+            let waveTime = 0;
+
+            return this.registerFallback2D(
+              id,
+              container,
+              () => ({
+                setTarget(score) {
+                  targetScore = Number.isFinite(Number(score))
+                    ? Math.max(0, Math.min(100, Number(score)))
+                    : 0;
+                  if (controller.reducedMotion || controller.rafId === null) curScore = targetScore;
+                },
+                onStatic() {
+                  curScore = targetScore;
+                  waveTime = 0;
+                },
+                onFrame(t) {
+                  curScore += (targetScore - curScore) * 0.14;
+                  waveTime = t;
+                },
+                draw(ctx, w, h) {
+                  const cx = w * 0.5;
+                  const cy = h * 0.5;
+                  const rad = Math.min(w, h) * 0.42;
+                  const fillFrac = Math.min(0.92, Math.max(0.04, (curScore / 100) * 0.92));
+                  const fillHex =
+                    curScore >= 75
+                      ? "rgba(47, 133, 90, 0.36)"
+                      : curScore >= 50
+                        ? "rgba(217, 119, 6, 0.36)"
+                        : "rgba(217, 93, 78, 0.36)";
+                  const topHex =
+                    curScore >= 75 ? "#2f855a" : curScore >= 50 ? "#d97706" : "#d95d4e";
+
+                  ctx.save();
+                  ctx.beginPath();
+                  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+                  ctx.clip();
+
+                  const bg = ctx.createRadialGradient(cx - rad * 0.25, cy - rad * 0.3, 4, cx, cy, rad);
+                  bg.addColorStop(0, "rgba(255, 251, 235, 0.42)");
+                  bg.addColorStop(1, "rgba(217, 119, 6, 0.10)");
+                  ctx.fillStyle = bg;
+                  ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+                  // Liquid wave
+                  const yLevel = cy + rad - fillFrac * rad * 2;
+                  ctx.beginPath();
+                  ctx.moveTo(cx - rad, cy + rad);
+                  for (let x = cx - rad; x <= cx + rad; x += 4) {
+                    const phase = controller.reducedMotion ? 0 : waveTime * 2.2;
+                    const dy = Math.sin((x - cx) * 0.08 + phase) * 3.5;
+                    ctx.lineTo(x, yLevel + dy);
+                  }
+                  ctx.lineTo(cx + rad, cy + rad);
+                  ctx.closePath();
+                  ctx.fillStyle = fillHex;
+                  ctx.fill();
+
+                  // Crisp top meniscus
+                  ctx.beginPath();
+                  for (let x = cx - rad; x <= cx + rad; x += 4) {
+                    const phase = controller.reducedMotion ? 0 : waveTime * 2.2;
+                    const dy = Math.sin((x - cx) * 0.08 + phase) * 3.5;
+                    if (x === cx - rad) ctx.moveTo(x, yLevel + dy);
+                    else ctx.lineTo(x, yLevel + dy);
+                  }
+                  ctx.strokeStyle = topHex;
+                  ctx.lineWidth = 2;
+                  ctx.stroke();
+                  ctx.restore();
+
+                  ctx.beginPath();
+                  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+                  ctx.strokeStyle = "rgba(180, 83, 9, 0.24)";
+                  ctx.lineWidth = 1.5;
+                  ctx.stroke();
+                },
+              }),
+              { width: 160, height: 160 }
             );
           },
 
@@ -7687,7 +7918,7 @@
           initWaterfallVaults(containerId) {
             const id = containerId || "waterfall3d";
             const container = document.getElementById(id);
-            if (!container || typeof THREE === "undefined") return null;
+            if (!container) return null;
 
             const controller = this;
             const initData = controller._pendingWaterfall || {
@@ -7700,9 +7931,11 @@
               surplus: 28000,
             };
 
-            return this.register(
-              id,
-              container,
+            const glRec =
+              typeof THREE !== "undefined"
+                ? this.register(
+                    id,
+                    container,
               ({ scene, camera }) => {
                 camera.position.set(0.05, 1.48, 5.75);
                 camera.lookAt(0, -0.05, 0);
@@ -7964,6 +8197,111 @@
                 };
               },
               { width: 520, height: 160 }
+            )
+                : null;
+            if (glRec) return glRec;
+            return this._initWaterfallVaults2D(id, container, initData);
+          },
+
+          _initWaterfallVaults2D(id, container, initData) {
+            const controller = this;
+            function computeLevels(cur) {
+              const d = cur || {};
+              const f1 = Math.max(0.05, Math.min(1, (Number(d.emergencyCoveragePct) || 0) / 100));
+              const f2 =
+                Number(d.sipBaseRounded) > 0
+                  ? Math.max(0.05, Math.min(1, (Number(d.goalSipAllocated) || 0) / Number(d.sipBaseRounded)))
+                  : 1;
+              const warn = (Number(d.sipShortfall) || 0) > 0 || (Number(d.shockShortfall) || 0) > 0;
+              const f3 = warn ? 0.35 : Number(d.unallocatedSurplus) > 0 ? Math.max(0.18, Math.min(1, Number(d.unallocatedSurplus) / Math.max(1, Number(d.surplus) || 1))) : 0.1;
+              return { f1, f2, f3, warn };
+            }
+            let curState = computeLevels(initData);
+            let targetState = { ...curState };
+            let tWave = 0;
+
+            return this.registerFallback2D(
+              id,
+              container,
+              () => ({
+                setTarget(data) {
+                  targetState = computeLevels(data);
+                  if (controller.reducedMotion || controller.rafId === null) {
+                    curState = { ...targetState };
+                  }
+                },
+                onStatic() {
+                  curState = { ...targetState };
+                  tWave = 0;
+                },
+                onFrame(t) {
+                  tWave = t;
+                  curState.f1 += (targetState.f1 - curState.f1) * 0.14;
+                  curState.f2 += (targetState.f2 - curState.f2) * 0.14;
+                  curState.f3 += (targetState.f3 - curState.f3) * 0.14;
+                  curState.warn = targetState.warn;
+                },
+                draw(ctx, w, h) {
+                  const isDark = controller.isDarkTheme;
+                  const tanks = [
+                    { x: w * 0.2, y: h * 0.18, frac: curState.f1, col: "#0ea5e9" },
+                    { x: w * 0.5, y: h * 0.27, frac: curState.f2, col: "#2f855a" },
+                    { x: w * 0.8, y: h * 0.36, frac: curState.f3, col: curState.warn ? "#d95d4e" : "#b45309" },
+                  ];
+                  const tw = Math.min(92, w * 0.21);
+                  const th = Math.min(82, h * 0.52);
+
+                  // Flow connector tubes
+                  for (let i = 0; i < 2; i += 1) {
+                    const a = tanks[i];
+                    const b = tanks[i + 1];
+                    ctx.beginPath();
+                    ctx.moveTo(a.x + tw * 0.5, a.y + th * 0.55);
+                    ctx.bezierCurveTo(
+                      a.x + tw * 0.9,
+                      a.y + th * 0.42,
+                      b.x - tw * 0.9,
+                      b.y + th * 0.25,
+                      b.x - tw * 0.5,
+                      b.y + th * 0.45
+                    );
+                    ctx.strokeStyle = isDark ? "rgba(251, 191, 36, 0.5)" : "rgba(180, 83, 9, 0.38)";
+                    ctx.lineWidth = 4;
+                    ctx.stroke();
+
+                    if (!controller.reducedMotion) {
+                      const u = (tWave * 0.55 + i * 0.45) % 1;
+                      const px = (1 - u) * (a.x + tw * 0.5) + u * (b.x - tw * 0.5);
+                      const py = (1 - u) * (a.y + th * 0.52) + u * (b.y + th * 0.45) - Math.sin(u * Math.PI) * 10;
+                      ctx.beginPath();
+                      ctx.arc(px, py, 4, 0, Math.PI * 2);
+                      ctx.fillStyle = a.col;
+                      ctx.fill();
+                    }
+                  }
+
+                  tanks.forEach((tk) => {
+                    const left = tk.x - tw / 2;
+                    const top = tk.y;
+                    ctx.fillStyle = isDark ? "rgba(255, 251, 235, 0.08)" : "rgba(255, 253, 249, 0.65)";
+                    ctx.strokeStyle = isDark ? "rgba(251, 191, 36, 0.35)" : "rgba(146, 64, 14, 0.28)";
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.roundRect(left, top, tw, th, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    const fillH = Math.max(4, (th - 8) * tk.frac);
+                    ctx.fillStyle = tk.col;
+                    ctx.globalAlpha = 0.78;
+                    ctx.beginPath();
+                    ctx.roundRect(left + 4, top + th - 4 - fillH, tw - 8, fillH, 5);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                  });
+                },
+              }),
+              { width: 520, height: 160 }
             );
           },
 
@@ -8008,12 +8346,39 @@
           themeQuery.addListener(onThemeChangeEvent);
         }
 
+        const onVisibilityChange = () => {
+          if (typeof document !== "undefined" && document.hidden) {
+            controller._stopLoopIfIdle();
+          } else {
+            controller._startLoop();
+          }
+        };
+        if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+          document.addEventListener("visibilitychange", onVisibilityChange);
+        }
+
+        controller._pendingHeroProgress = 1;
         window.FB3D = controller;
+        window.FBHero = {
+          setProgress(p) {
+            return controller.setHeroProgress(p);
+          },
+          getProgress() {
+            const rec = controller.scenes.hero3dCanvas;
+            return rec && rec.api && typeof rec.api.getProgress === "function"
+              ? rec.api.getProgress()
+              : controller._pendingHeroProgress;
+          },
+          getTriangleCount() {
+            return controller.getSceneTriangles("hero3dCanvas");
+          },
+        };
         return controller;
       })();
 
       FB3D.init();
       applyCopy("en");
+      loadMarketData();
       updateHeaderHeight();
       addChatMessage("bot", t("welcome"));
     </script>
@@ -8036,9 +8401,10 @@
           "Month-by-Month SIP Simulation (3 rates/periods within ₹1) & goal=0 Health Score",
           "Step-Up SIP Math & Closed-Form Parity (0% / 5% / 10% step-up + ₹10K FV within ₹1)",
           "Editable Inflation (4% / 8%) & Emergency Fund Months (3 / 6 / 9 / 12 × ₹57,000)",
-          "Advanced Settings Validation (step-up 0–25%, inflation 0–15%, months 3–12, Low≤Base≤High)",
+          "Advanced Settings Validation (step-up 0–25%, inflation 4–8%, months 3–12, Low≤Base≤High)",
           "Readable Money Helpers (formatIndianWords en / hi / te & unusual-amount warnings)",
           "Sample Profile Flag Lifecycle (init true, sample click true, edit/reset false, empty summary)",
+          "Hero 3D Progress (window.FBHero.setProgress clamp, min(1, surplus / sipBase), off-screen pause)",
         ];
 
         function simulateSipMonthByMonth(monthlySip, annualPct, months) {
@@ -8454,19 +8820,23 @@
 
           const advValid = validateInputs({ ...vBase, stepUpPct: 10, inflationPct: 7, emergencyMonths: 9, retLow: 7, retBase: 9, retHigh: 11 });
           const advStepBad = validateInputs({ ...vBase, stepUpPct: 26 });
-          const advInfBad = validateInputs({ ...vBase, inflationPct: 16 });
+          const advInfLow = validateInputs({ ...vBase, inflationPct: 3 });
+          const advInfBad = validateInputs({ ...vBase, inflationPct: 9 });
+          const advInfHigh = validateInputs({ ...vBase, inflationPct: 16 });
           const advEmgLow = validateInputs({ ...vBase, emergencyMonths: 2 });
           const advEmgFloat = validateInputs({ ...vBase, emergencyMonths: 6.5 });
           const advRetOrder = validateInputs({ ...vBase, retLow: 10, retBase: 9, retHigh: 11 });
           const advRetRange = validateInputs({ ...vBase, retLow: 5, retBase: 9, retHigh: 21 });
           tests.push({
             name: tn[16],
-            expected: "valid + 6 bound/order errors rejected",
-            actual: `valid=${advValid.valid}, stepErr=${!advStepBad.valid}, infErr=${!advInfBad.valid}, emgErr=${!advEmgLow.valid && !advEmgFloat.valid}, retOrdErr=${!advRetOrder.valid}, retRngErr=${!advRetRange.valid}`,
+            expected: "valid + bound/order errors rejected (inflation 4–8%)",
+            actual: `valid=${advValid.valid}, stepErr=${!advStepBad.valid}, infErr=${!advInfLow.valid && !advInfBad.valid && !advInfHigh.valid}, emgErr=${!advEmgLow.valid && !advEmgFloat.valid}, retOrdErr=${!advRetOrder.valid}, retRngErr=${!advRetRange.valid}`,
             pass:
               advValid.valid &&
               !advStepBad.valid &&
+              !advInfLow.valid &&
               !advInfBad.valid &&
+              !advInfHigh.valid &&
               !advEmgLow.valid &&
               !advEmgFloat.valid &&
               !advRetOrder.valid &&
@@ -8533,6 +8903,69 @@
               emptyZeroAll &&
               emptyBlankAll &&
               !nonEmptyOne,
+          });
+
+          const prevHeroProgress =
+            typeof window !== "undefined" && window.FBHero && typeof window.FBHero.getProgress === "function"
+              ? window.FBHero.getProgress()
+              : 1;
+          const hasHeroApi =
+            typeof window !== "undefined" &&
+            window.FBHero &&
+            typeof window.FBHero.setProgress === "function" &&
+            typeof window.FBHero.getProgress === "function";
+          let heroClampedLow = -1;
+          let heroClampedHigh = -1;
+          let heroMid = -1;
+          let heroNan = -1;
+          if (hasHeroApi) {
+            heroClampedLow = window.FBHero.setProgress(-0.4);
+            heroClampedHigh = window.FBHero.setProgress(1.8);
+            heroMid = window.FBHero.setProgress(0.42);
+            heroNan = window.FBHero.setProgress("bad");
+            window.FBHero.setProgress(prevHeroProgress);
+          }
+          const hpFull = computeHeroProgress(
+            evaluateScenario(
+              { ...SAMPLE_PROFILE, targetToday: SAMPLE_PROFILE.goalTarget, years: SAMPLE_PROFILE.goalYears },
+              { incomeStabilityScore: 3, drawdownComfortScore: 3, investingExperienceScore: 2, timelineFlexibilityScore: 3 },
+              "new",
+              "none"
+            )
+          );
+          const hpHalf = computeHeroProgress(
+            evaluateScenario(
+              { ...SAMPLE_PROFILE, income: 68198, targetToday: SAMPLE_PROFILE.goalTarget, years: SAMPLE_PROFILE.goalYears },
+              { incomeStabilityScore: 3, drawdownComfortScore: 3, investingExperienceScore: 2, timelineFlexibilityScore: 3 },
+              "new",
+              "none"
+            )
+          );
+          const hpZero = computeHeroProgress({ surplus: 0, sipBase: 22396, isIncomePaused: false });
+          const hpDeficit = computeHeroProgress({ surplus: -5000, sipBase: 22396, isIncomePaused: false });
+          const hpPaused = computeHeroProgress({ surplus: 28000, sipBase: 22396, isIncomePaused: true });
+          const hpNoGoal = computeHeroProgress({ surplus: 28000, sipBase: 0, isIncomePaused: false });
+          const triOk =
+            !window.FBHero ||
+            typeof window.FBHero.getTriangleCount !== "function" ||
+            window.FBHero.getTriangleCount() < 60000;
+          tests.push({
+            name: tn[19],
+            expected: "clamp [0,1], full=1, half≈0.50, zero/deficit/paused=0.15, noGoal=0, tris<60k",
+            actual: `api=${hasHeroApi}, clamp=(${heroClampedLow},${heroClampedHigh},${heroMid},${heroNan}), hp=(${hpFull.toFixed(2)},${hpHalf.toFixed(2)},${hpZero},${hpDeficit},${hpPaused},${hpNoGoal})`,
+            pass:
+              hasHeroApi &&
+              heroClampedLow === 0 &&
+              heroClampedHigh === 1 &&
+              Math.abs(heroMid - 0.42) < 1e-9 &&
+              heroNan === 0 &&
+              hpFull === 1 &&
+              Math.abs(hpHalf - 0.5) < 0.01 &&
+              hpZero === 0.15 &&
+              hpDeficit === 0.15 &&
+              hpPaused === 0.15 &&
+              hpNoGoal === 0 &&
+              triOk,
           });
 
           return tests;

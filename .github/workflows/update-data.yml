@@ -1,0 +1,96 @@
+name: Update Official Market Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (never commit; upload would-be market.json and log as artifact)"
+        type: boolean
+        required: false
+        default: true
+  # Keep the schedule trigger commented out until you verify the dry-run output
+  # and the first manual update commit.
+  # schedule:
+  #   - cron: '30 3 * * *' # Daily at 03:30 UTC (09:00 IST)
+
+# Prevent two runs from overlapping.
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
+# Minimum default permissions; contents: write is granted only to the commit job.
+permissions: {}
+
+jobs:
+  dry-run:
+    if: ${{ inputs.dry_run != false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Run MoSPI CPI updater in dry-run mode
+        env:
+          # Empty string when secret is not configured; script runs cleanly without it and never prints it.
+          MOSPI_API_TOKEN: ${{ secrets.MOSPI_API_TOKEN }}
+          ART_DIR: ${{ runner.temp }}/dry-run
+        run: |
+          set -o pipefail
+          mkdir -p "$ART_DIR"
+          python3 scripts/update_data.py \
+            --dry-run \
+            --dry-run-output "$ART_DIR/market.json" \
+            2>&1 | tee "$ART_DIR/update-data.log"
+
+      - name: Upload dry-run market.json and full log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: market-data-dry-run
+          path: ${{ runner.temp }}/dry-run
+          retention-days: 7
+          if-no-files-found: warn
+
+  update-and-commit:
+    if: ${{ inputs.dry_run == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Fetch MoSPI CPI and update data/market.json
+        env:
+          # Empty string when secret is not configured; script runs cleanly without it and never prints it.
+          MOSPI_API_TOKEN: ${{ secrets.MOSPI_API_TOKEN }}
+        run: python3 scripts/update_data.py
+
+      - name: Validate data/market.json before commit
+        run: python3 scripts/update_data.py --validate-only
+
+      - name: Commit data/market.json only if changed
+        run: |
+          if git diff --quiet -- data/market.json; then
+            echo "No changes to data/market.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.json
+          git commit -m "data: update MoSPI CPI in data/market.json"
+          git push

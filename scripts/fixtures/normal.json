@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "base_year": "2024=100",
+      "series": "Current_series_2024",
+      "state_code": "0",
+      "state_name": "All India",
+      "sector_code": "3",
+      "sector": "Combined",
+      "group_name": "General Index",
+      "year": 2026,
+      "month_code": 11,
+      "month": "November",
+      "index_value": 108.4,
+      "inflation_rate": 4.92
+    }
+  ]
+}
