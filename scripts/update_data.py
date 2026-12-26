@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Fetch and validate official MoSPI CPI inflation into data/market.json.
+"""Validate data/market.json and refresh stale flags (zero network calls).
 
-Source (no API key, at most 1 HTTP request per run):
-  - MoSPI CPI API: https://api.mospi.gov.in/api/cpi/getCPIIndex?Sector=3&State_code=0&Format=JSON
-
-RBI Policy Repo Rate is NOT fetched or parsed by this script.
-  - A separate workflow (.github/workflows/check-rbi-mpc.yml) watches
-    https://rbi.org.in/pressreleases_rss.xml and opens a GitHub issue.
-  - A person edits rbiRepoRate in data/market.json; this script preserves
-    and validates it and updates its stale flag.
+BOTH CPI inflation and the RBI Policy Repo Rate are entered manually from
+official publications:
+  - CPI inflation: monthly MoSPI/PIB press release (Base 2024=100, All-India Combined).
+    The MoSPI API (swagger_user_cpi.yaml v1.0.11) is NOT called because it accepts
+    only legacy base_year values "2012" and "2010" (ended December 2025).
+  - RBI Policy Repo Rate: official RBI DBIE / MPC press release.
+    A separate workflow (.github/workflows/check-rbi-mpc.yml) watches
+    https://rbi.org.in/pressreleases_rss.xml and opens a GitHub issue for review.
 
 Usage:
-  python3 scripts/update_data.py                 # fetch CPI, validate, atomically update
-  python3 scripts/update_data.py --dry-run       # fetch CPI, validate, print diff, write nothing
-  python3 scripts/update_data.py --dry-run --cpi-url https://... # test override (dry-run only)
-  python3 scripts/update_data.py --dry-run --dry-run-output /tmp/market.json # save would-be JSON
-  python3 scripts/update_data.py --validate-only # validate existing data/market.json only
+  python3 scripts/update_data.py                                   # validate & refresh stale flags
+  python3 scripts/update_data.py --validate-only                   # validate existing file without writing
+  python3 scripts/update_data.py --dry-run                         # print proposed diff, write nothing
+  python3 scripts/update_data.py --dry-run --cpi-fixture PATH      # test offline parser on a saved JSON fixture
 """
 
 from __future__ import annotations
@@ -30,21 +29,9 @@ import os
 import re
 import sys
 import tempfile
-import urllib.error
-import urllib.request
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-USER_AGENT = (
-    "FutureBuddy-Kairo-DataUpdater/1.0 "
-    "(+https://github.com/thumudeekshithareddy-ux/fintech; static planning tool)"
-)
-REQUEST_TIMEOUT_SECONDS = 15
-
-MOSPI_CPI_URL = (
-    "https://api.mospi.gov.in/api/cpi/getCPIIndex"
-    "?Sector=3&State_code=0&Format=JSON"
-)
 MOSPI_PUBLIC_SOURCE_URL = "https://esankhyiki.mospi.gov.in/"
 MOSPI_SOURCE_NAME = "MoSPI (eSankhyiki)"
 MOSPI_LICENCE = "GODL-India (verify exact wording on data.gov.in / mospi.gov.in)"
@@ -63,6 +50,9 @@ RBI_ATTRIBUTION = (
     "Source: Reserve Bank of India (RBI). Reproduced without modification "
     "for informational context."
 )
+
+ACTIVE_CPI_BASE_YEAR = "2024"
+LEGACY_CPI_BASE_YEARS = {"2012", "2010"}
 
 CPI_MIN = -5.0
 CPI_MAX = 20.0
@@ -112,13 +102,13 @@ REQUIRED_ITEM_KEYS = (
 )
 
 ALLOWED_HOSTS = {
-    "cpiInflation": {"mospi.gov.in", "esankhyiki.mospi.gov.in", "api.mospi.gov.in", "pib.gov.in"},
+    "cpiInflation": {"mospi.gov.in", "esankhyiki.mospi.gov.in", "pib.gov.in"},
     "rbiRepoRate": {"rbi.org.in", "www.rbi.org.in", "data.rbi.org.in"},
 }
 
 
 class DataValidationError(ValueError):
-    """Raised when fetched or existing market.json data fails validation."""
+    """Raised when market.json data or an offline fixture payload fails validation."""
 
 
 def utc_now() -> dt.datetime:
@@ -198,48 +188,13 @@ def compute_repo_stale(fetched_at: Optional[str], now: dt.datetime) -> bool:
     return (now.astimezone(dt.timezone.utc) - ts).total_seconds() > REPO_STALE_DAYS * 86400
 
 
-def _redact_secret(text: str) -> str:
-    """Redact the runtime MOSPI_API_TOKEN value from logs or errors if present."""
-    token = os.environ.get("MOSPI_API_TOKEN", "").strip()
-    if token and token in text:
-        return text.replace(token, "[REDACTED]")
-    return text
-
-
-def _is_mospi_api_url(url: str) -> bool:
-    match = re.match(r"^https://([^/:?#]+)", url.lower())
-    if not match:
-        return False
-    host = match.group(1)
-    return host == "api.mospi.gov.in" or host.endswith(".mospi.gov.in")
-
-
-def _http_get_text(url: str) -> str:
-    """Perform exactly one HTTPS GET with timeout and descriptive User-Agent.
-
-    Sends MOSPI_API_TOKEN as a Bearer header only if the env var is non-empty
-    and the target host is *.mospi.gov.in. Never logs the token.
-    """
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json",
-    }
-    token = os.environ.get("MOSPI_API_TOKEN", "").strip()
-    if token and _is_mospi_api_url(url):
-        headers["Authorization"] = f"Bearer {token}"
-
-    req = urllib.request.Request(url, method="GET", headers=headers)
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
-        status = getattr(resp, "status", 200)
-        if status < 200 or status >= 300:
-            raise RuntimeError(f"HTTP {status} from {url}")
-        charset = resp.headers.get_content_charset() or "utf-8"
-        raw = resp.read()
-    return raw.decode(charset, errors="replace")
-
-
 def _norm_key(key: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", key.lower())
+
+
+def _norm_base_year(raw: Any) -> str:
+    text = str(raw or "").strip()
+    return re.sub(r"=100$", "", text)
 
 
 def _extract_field(norm_row: Dict[str, Any], candidates: Tuple[str, ...]) -> Any:
@@ -263,27 +218,42 @@ def _parse_month_num(raw: Any) -> Optional[int]:
 
 
 def parse_mospi_cpi_payload(payload_text: str, now: dt.datetime) -> Dict[str, Any]:
-    """Parse MoSPI getCPIIndex JSON and read published YoY Inflation (%) directly.
+    """Offline parser for saved CPI JSON fixtures.
 
-    Never computes year-on-year inflation from index values, and never mixes
-    series across the February 2026 base-year revision (2012=100 -> 2024=100).
+    Strictly rejects any payload containing a baseyear other than "2024"
+    (including legacy "2012" and "2010" series) and never makes HTTP calls.
     """
     try:
         payload = json.loads(payload_text)
     except json.JSONDecodeError as exc:
-        raise DataValidationError(f"MoSPI CPI response is not valid JSON: {exc}") from exc
+        raise DataValidationError(f"CPI payload is not valid JSON: {exc}") from exc
 
     rows = payload.get("data") if isinstance(payload, dict) else payload
     if not isinstance(rows, list) or not rows:
-        raise DataValidationError("MoSPI CPI response contains no data rows")
+        msg = payload.get("msg") if isinstance(payload, dict) else None
+        if msg:
+            raise DataValidationError(f"CPI payload contains no data rows ({msg})")
+        raise DataValidationError("CPI payload contains no data rows")
 
     parsed_rows: List[Dict[str, Any]] = []
+    saw_legacy_series = False
     for row in rows:
         if not isinstance(row, dict):
             continue
         norm = {_norm_key(str(k)): v for k, v in row.items()}
 
-        # Filter to All-India Combined General Index when those fields exist.
+        base_raw = _extract_field(norm, ("baseyear",))
+        base_norm = _norm_base_year(base_raw)
+        if base_norm in LEGACY_CPI_BASE_YEARS:
+            saw_legacy_series = True
+            continue
+        if base_norm != ACTIVE_CPI_BASE_YEAR:
+            raise DataValidationError(
+                f"Rejected CPI row with unsupported baseyear {base_raw!r}; "
+                f"only {ACTIVE_CPI_BASE_YEAR!r} is allowed"
+            )
+
+        # Filter strictly to All-India Combined General headline rows.
         state = str(_extract_field(norm, ("statename", "state")) or "").strip().lower()
         state_code = str(_extract_field(norm, ("statecode",)) or "").strip()
         if state and state not in ("all india", "all-india", "india") and state_code != "0":
@@ -303,7 +273,6 @@ def parse_mospi_cpi_payload(payload_text: str, now: dt.datetime) -> Dict[str, An
 
         year_raw = _extract_field(norm, ("year",))
         month_raw = _extract_field(norm, ("monthcode", "month"))
-        # Strict documented MoSPI field names only (fail loudly if renamed).
         infl_raw = _extract_field(norm, ("inflation", "inflationrate"))
         if year_raw is None or month_raw is None or infl_raw is None:
             continue
@@ -316,37 +285,33 @@ def parse_mospi_cpi_payload(payload_text: str, now: dt.datetime) -> Dict[str, An
         if month is None or not math.isfinite(infl):
             continue
 
-        base_year = str(_extract_field(norm, ("baseyear", "series")) or "unspecified").strip()
         parsed_rows.append(
             {
                 "year": year,
                 "month": month,
                 "inflation": round(infl, 2),
-                "base_year": base_year,
+                "base_year": ACTIVE_CPI_BASE_YEAR,
             }
         )
 
     if not parsed_rows:
+        if saw_legacy_series:
+            raise DataValidationError(
+                "No All-India Combined headline CPI rows with published Inflation (%) found "
+                "(legacy series baseyear 2012/2010 rejected)"
+            )
         raise DataValidationError(
-            "No All-India Combined headline CPI rows with published Inflation (%) found in MoSPI payload"
+            "No All-India Combined headline CPI rows with published Inflation (%) found"
         )
 
-    # Pick the latest month strictly by (year, month, base_year) without cross-series math.
-    latest = max(parsed_rows, key=lambda r: (r["year"], r["month"], r["base_year"]))
-    active_base = latest["base_year"]
-
+    latest = max(parsed_rows, key=lambda r: (r["year"], r["month"]))
     month_end = dt.date(
         latest["year"],
         latest["month"],
         calendar.monthrange(latest["year"], latest["month"])[1],
     )
     month_label = month_end.strftime("%B %Y")
-    base_note = (
-        f"Base {active_base}"
-        if active_base and active_base != "unspecified"
-        else "base year unspecified"
-    )
-    ref_period = f"{month_label} ({base_note}, All-India Combined)"
+    ref_period = f"{month_label} (Base 2024=100, All-India Combined)"
     as_of = month_end.isoformat()
     fetched_at = format_iso_utc(now)
 
@@ -364,12 +329,22 @@ def parse_mospi_cpi_payload(payload_text: str, now: dt.datetime) -> Dict[str, An
     }
 
 
-def build_preserved_repo_entry(previous: Optional[Dict[str, Any]], now: dt.datetime) -> Dict[str, Any]:
-    """Preserve the human-maintained rbiRepoRate entry and recompute its stale flag."""
-    if previous and isinstance(previous.get("rbiRepoRate"), dict):
-        entry = dict(previous["rbiRepoRate"])
-        entry["stale"] = compute_repo_stale(entry.get("fetchedAt"), now)
-        return entry
+def build_default_cpi_entry() -> Dict[str, Any]:
+    return {
+        "value": None,
+        "unit": "% YoY",
+        "referencePeriod": "Not yet entered (Base 2024=100, All-India Combined; manual from MoSPI release)",
+        "asOf": None,
+        "fetchedAt": None,
+        "sourceName": MOSPI_SOURCE_NAME,
+        "sourceUrl": MOSPI_PUBLIC_SOURCE_URL,
+        "stale": True,
+        "licence": MOSPI_LICENCE,
+        "attributionText": MOSPI_ATTRIBUTION,
+    }
+
+
+def build_default_repo_entry() -> Dict[str, Any]:
     return {
         "value": None,
         "unit": "% p.a.",
@@ -421,15 +396,30 @@ def _validate_number_range(
         )
 
 
+def _validate_cpi_base_year(item: Dict[str, Any]) -> None:
+    ref = str(item.get("referencePeriod") or "")
+    # Never allow legacy 2012/2010 CPI series in market.json.
+    if re.search(r"\b(?:base\s*)?(2012|2010)(?:=100)?\b", ref, re.IGNORECASE):
+        raise DataValidationError(
+            f"cpiInflation.referencePeriod: legacy series referenced in {ref!r}; "
+            f"only base year {ACTIVE_CPI_BASE_YEAR} is accepted"
+        )
+    if item.get("value") is not None and not re.search(r"\b2024\b", ref):
+        raise DataValidationError(
+            f"cpiInflation.referencePeriod: must specify base year {ACTIVE_CPI_BASE_YEAR} "
+            f"when value is set, got {ref!r}"
+        )
+
+
 def validate_market_data(
     candidate: Dict[str, Any],
     previous: Optional[Dict[str, Any]] = None,
     *,
     now: Optional[dt.datetime] = None,
-    allow_null_cpi: bool = False,
+    allow_null_cpi: bool = True,
     allow_null_repo: bool = True,
 ) -> None:
-    """Validate structure, ranges, URLs, ISO dates, and non-regression vs previous."""
+    """Validate structure, ranges, base year, URLs, ISO dates, and non-regression."""
     current_now = (now or utc_now()).astimezone(dt.timezone.utc)
     max_allowed_date = current_now.date() + dt.timedelta(days=1)
 
@@ -470,11 +460,13 @@ def validate_market_data(
         if not isinstance(item["stale"], bool):
             raise DataValidationError(f"{key}.stale: must be a boolean")
 
+        if key == "cpiInflation":
+            _validate_cpi_base_year(item)
+
         if key == "rbiRepoRate":
             if "effectiveDate" not in item:
                 raise DataValidationError("rbiRepoRate.effectiveDate: missing required key")
             eff_raw = item["effectiveDate"]
-            new_eff: Optional[dt.date] = None
             if eff_raw is not None:
                 new_eff = parse_iso_date(eff_raw, "rbiRepoRate.effectiveDate")
                 if new_eff > max_allowed_date:
@@ -580,27 +572,38 @@ def atomic_write_json(path: Path, data: Dict[str, Any]) -> None:
 def run_update(
     path: Path = DEFAULT_MARKET_PATH,
     *,
-    cpi_fetcher: Callable[[str], str] = _http_get_text,
-    cpi_url: str = MOSPI_CPI_URL,
+    cpi_fixture_text: Optional[str] = None,
     now: Optional[dt.datetime] = None,
     dry_run: bool = False,
     dry_run_output: Optional[Path] = None,
 ) -> Tuple[Dict[str, Any], str]:
-    """Fetch MoSPI CPI (1 request), preserve manual RBI repo rate, validate, and optionally save."""
+    """Validate market.json and refresh stale flags (zero HTTP requests)."""
     if dry_run_output is not None and not dry_run:
         raise DataValidationError("--dry-run-output can only be used together with --dry-run")
-    if cpi_url != MOSPI_CPI_URL and not dry_run:
-        raise DataValidationError("--cpi-url can only be used together with --dry-run")
     if dry_run_output is not None and dry_run_output.resolve() == path.resolve():
         raise DataValidationError("--dry-run-output must be a different path than --path")
 
     current_now = (now or utc_now()).astimezone(dt.timezone.utc)
     previous, previous_text = load_json_file(path)
 
-    # Exactly one HTTP request per run (MoSPI CPI only; RBI repo rate is manual).
-    cpi_raw = cpi_fetcher(cpi_url)
-    cpi_entry = parse_mospi_cpi_payload(cpi_raw, current_now)
-    repo_entry = build_preserved_repo_entry(previous, current_now)
+    if cpi_fixture_text is not None:
+        cpi_entry = parse_mospi_cpi_payload(cpi_fixture_text, current_now)
+        allow_null_cpi = False
+    elif previous and isinstance(previous.get("cpiInflation"), dict):
+        cpi_entry = dict(previous["cpiInflation"])
+        cpi_entry["stale"] = compute_cpi_stale(
+            cpi_entry.get("referencePeriod"), cpi_entry.get("asOf"), current_now
+        )
+        allow_null_cpi = True
+    else:
+        cpi_entry = build_default_cpi_entry()
+        allow_null_cpi = True
+
+    if previous and isinstance(previous.get("rbiRepoRate"), dict):
+        repo_entry = dict(previous["rbiRepoRate"])
+        repo_entry["stale"] = compute_repo_stale(repo_entry.get("fetchedAt"), current_now)
+    else:
+        repo_entry = build_default_repo_entry()
 
     candidate: Dict[str, Any] = {
         "schemaVersion": 1,
@@ -612,7 +615,7 @@ def run_update(
         candidate,
         previous=previous,
         now=current_now,
-        allow_null_cpi=False,
+        allow_null_cpi=allow_null_cpi,
         allow_null_repo=True,
     )
     candidate_text = serialize_market_json(candidate)
@@ -620,14 +623,16 @@ def run_update(
     if dry_run:
         if dry_run_output is not None:
             atomic_write_json(dry_run_output, candidate)
-        return candidate, _redact_secret(format_dry_run_diff(previous_text, candidate_text, path))
+        return candidate, format_dry_run_diff(previous_text, candidate_text, path)
 
     atomic_write_json(path, candidate)
     return candidate, ""
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Update and validate data/market.json (MoSPI CPI only)")
+    parser = argparse.ArgumentParser(
+        description="Validate data/market.json and refresh stale flags (offline, manual CPI & RBI)"
+    )
     parser.add_argument(
         "--path",
         type=Path,
@@ -637,12 +642,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument(
         "--validate-only",
         action="store_true",
-        help="Validate existing market.json without making network requests",
+        help="Validate existing market.json without modifying it",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Fetch and validate, print what would change, and write nothing to --path",
+        help="Validate and refresh stale flags in memory, print diff, write nothing to --path",
     )
     parser.add_argument(
         "--dry-run-output",
@@ -651,22 +656,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Optional path to write the would-be JSON artifact (requires --dry-run)",
     )
     parser.add_argument(
-        "--cpi-url",
-        type=str,
-        default=None,
-        help="Test override URL for MoSPI CPI fetch (requires --dry-run)",
-    )
-    parser.add_argument(
         "--cpi-fixture",
         type=Path,
         default=None,
-        help="Read MoSPI CPI payload from a local JSON file instead of HTTP (for testing)",
+        help="Parse and validate a saved CPI JSON fixture offline (for testing)",
     )
     args = parser.parse_args(argv)
 
     try:
-        if args.cpi_url is not None and not args.dry_run:
-            raise DataValidationError("--cpi-url can only be used together with --dry-run")
         if args.dry_run_output is not None and not args.dry_run:
             raise DataValidationError("--dry-run-output can only be used together with --dry-run")
 
@@ -683,42 +680,34 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"OK: {args.path} passed validation.")
             return 0
 
-        fetcher: Callable[[str], str] = _http_get_text
+        fixture_text: Optional[str] = None
         if args.cpi_fixture is not None:
-            fixture_path = args.cpi_fixture
-            fetcher = lambda _url: fixture_path.read_text(encoding="utf-8")
+            fixture_text = args.cpi_fixture.read_text(encoding="utf-8")
 
-        target_url = args.cpi_url if args.cpi_url is not None else MOSPI_CPI_URL
         updated, diff_out = run_update(
             args.path,
-            cpi_fetcher=fetcher,
-            cpi_url=target_url,
+            cpi_fixture_text=fixture_text,
             dry_run=args.dry_run,
             dry_run_output=args.dry_run_output,
         )
         if args.dry_run:
             print(diff_out)
             if args.dry_run_output is not None:
-                print(f"DRY RUN: wrote candidate JSON artifact to {args.dry_run_output} (did not touch {args.path}).")
+                print(
+                    f"DRY RUN: wrote candidate JSON artifact to {args.dry_run_output} "
+                    f"(did not touch {args.path})."
+                )
             return 0
 
         print(
-            f"OK: updated {args.path} | "
-            f"CPI={updated['cpiInflation']['value']}% ({updated['cpiInflation']['asOf']}, stale={updated['cpiInflation']['stale']}) | "
-            f"Repo={updated['rbiRepoRate']['value']} (manual, stale={updated['rbiRepoRate']['stale']})"
+            f"OK: validated {args.path} | "
+            f"CPI={updated['cpiInflation']['value']} (stale={updated['cpiInflation']['stale']}) | "
+            f"Repo={updated['rbiRepoRate']['value']} (stale={updated['rbiRepoRate']['stale']})"
         )
         return 0
-    except (
-        urllib.error.URLError,
-        TimeoutError,
-        OSError,
-        RuntimeError,
-        DataValidationError,
-        json.JSONDecodeError,
-    ) as exc:
-        safe_err = _redact_secret(str(exc))
+    except (OSError, RuntimeError, DataValidationError, json.JSONDecodeError) as exc:
         print(
-            f"ERROR: update_data failed — previous {args.path} kept unchanged: {safe_err}",
+            f"ERROR: update_data failed — previous {args.path} kept unchanged: {exc}",
             file=sys.stderr,
         )
         return 1

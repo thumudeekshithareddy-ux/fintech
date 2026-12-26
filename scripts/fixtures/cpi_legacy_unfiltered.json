@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "baseyear": "2012",
+      "year": 2025,
+      "month": "December",
+      "state": "All India",
+      "sector": "Rural",
+      "group": "Consumer Food Price",
+      "subgroup": null,
+      "index": "188.2",
+      "inflation": "-3.03",
+      "status": "F"
+    },
+    {
+      "baseyear": "2012",
+      "year": 2025,
+      "month": "December",
+      "state": "All India",
+      "sector": "Rural",
+      "group": "Miscellaneous",
+      "subgroup": null,
+      "index": "194.1",
+      "inflation": null,
+      "status": "F"
+    },
+    {
+      "baseyear": "2012",
+      "year": 2025,
+      "month": "December",
+      "state": "All India",
+      "sector": "Rural",
+      "group": "Fuel and Light",
+      "subgroup": null,
+      "index": "175.0",
+      "inflation": "1.10",
+      "status": "F"
+    },
+    {
+      "baseyear": "2012",
+      "year": 2025,
+      "month": "December",
+      "state": "All India",
+      "sector": "Rural",
+      "group": "Housing",
+      "subgroup": null,
+      "index": null,
+      "inflation": null,
+      "status": "F"
+    }
+  ],
+  "meta_data": {
+    "page": 1,
+    "totalRecords": 413436,
+    "totalPages": 41344,
+    "recordPerPage": 10
+  },
+  "msg": "Data Fetched Successfully",
+  "statusCode": true
+}

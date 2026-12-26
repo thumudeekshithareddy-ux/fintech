@@ -1,4 +1,4 @@
-name: Update Official Market Data
+name: Validate Market Data and Refresh Stale Flags
 
 on:
   workflow_dispatch:
@@ -8,8 +8,8 @@ on:
         type: boolean
         required: false
         default: true
-  # Keep the schedule trigger commented out until you verify the dry-run output
-  # and the first manual update commit.
+  # Keep the schedule trigger commented out until manual CPI and RBI entries
+  # are verified against official pages and signed off in VERIFY.md.
   # schedule:
   #   - cron: '30 3 * * *' # Daily at 03:30 UTC (09:00 IST)
 
@@ -37,18 +37,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run MoSPI CPI updater in dry-run mode
+      - name: Run offline tests and dry-run validation (no network API calls)
         env:
-          # Empty string when secret is not configured; script runs cleanly without it and never prints it.
-          MOSPI_API_TOKEN: ${{ secrets.MOSPI_API_TOKEN }}
           ART_DIR: ${{ runner.temp }}/dry-run
         run: |
           set -o pipefail
           mkdir -p "$ART_DIR"
-          python3 scripts/update_data.py \
-            --dry-run \
-            --dry-run-output "$ART_DIR/market.json" \
-            2>&1 | tee "$ART_DIR/update-data.log"
+          {
+            python3 scripts/test_update_data.py
+            python3 scripts/update_data.py \
+              --dry-run \
+              --dry-run-output "$ART_DIR/market.json"
+          } 2>&1 | tee "$ART_DIR/update-data.log"
 
       - name: Upload dry-run market.json and full log
         if: always()
@@ -74,13 +74,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch MoSPI CPI and update data/market.json
-        env:
-          # Empty string when secret is not configured; script runs cleanly without it and never prints it.
-          MOSPI_API_TOKEN: ${{ secrets.MOSPI_API_TOKEN }}
+      - name: Validate data/market.json and refresh stale flags (no network API calls)
         run: python3 scripts/update_data.py
 
-      - name: Validate data/market.json before commit
+      - name: Re-validate data/market.json before commit
         run: python3 scripts/update_data.py --validate-only
 
       - name: Commit data/market.json only if changed
@@ -92,5 +89,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/market.json
-          git commit -m "data: update MoSPI CPI in data/market.json"
+          git commit -m "data: refresh stale flags in data/market.json"
           git push
